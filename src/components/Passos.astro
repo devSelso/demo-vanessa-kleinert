@@ -6,6 +6,8 @@ import { passos } from '../data/site';
     <div class="passos__texto">
       <h2 data-linhas>A primeira consulta, passo a passo</h2>
       <p class="apoio">Você sabe o que vai acontecer antes de chegar.</p>
+      <div class="lista-wrap">
+      <span class="trilha" aria-hidden="true"></span>
       <ol class="lista-passos">
         {passos.map(([t, d], i) => (
           <li class="passo" data-passo={i}>
@@ -14,6 +16,7 @@ import { passos } from '../data/site';
           </li>
         ))}
       </ol>
+      </div>
       <p class="levar" data-revela><b>O que levar:</b> documento, exames e laudos anteriores, lista dos remédios que você usa (ou as caixas) e as dúvidas anotadas.</p>
     </div>
     <div class="passos__cena"><div class="slot slot--passos" data-slot="passos" aria-hidden="true"></div></div>
