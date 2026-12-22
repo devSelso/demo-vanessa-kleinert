@@ -1,6 +1,6 @@
 # Consultório Kleinert (clínica médica, Porto Alegre)
 
-Site institucional da Splash Sistemas, com cena 3D na home. CRM e RQE `00000`, `noindex`.
+Modelo de site institucional da Splash Sistemas, com cena 3D na home. CRM e RQE `00000`, `noindex`.
 Astro, sem tema. Three.js (cena 3D), GSAP + ScrollTrigger e Lenis. Tudo auto-hospedado, sem CDN.
 
 ## Como rodar

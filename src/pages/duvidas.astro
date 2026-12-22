@@ -26,7 +26,7 @@ const faqLd = {
       </nav>
       {faq.map((g) => (
         <section class="faq-grupo" id={g.id} aria-labelledby={g.id + '-t'}>
-          <h2 id={g.id + '-t'}>{g.t} <span class="faq-grupo__n">{g.itens.length}</span></h2>
+          <h2 id={g.id + '-t'}>{g.t} <span class="faq-grupo__n" aria-hidden="true">{g.itens.length}</span><span class="sr"> ({g.itens.length} perguntas)</span></h2>
           <div class="faq">
             {g.itens.map(([q, r]) => (
               <details>

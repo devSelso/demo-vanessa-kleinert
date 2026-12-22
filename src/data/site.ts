@@ -115,7 +115,7 @@ export const faq: Faq[] = [
     ['Como chego de ônibus ou aplicativo?', 'Há paradas de ônibus próximas, e o endereço funciona em qualquer aplicativo de transporte. Veja detalhes em <a href="/contato">Contato</a>.'],
   ] },
   { id: 'privacidade', t: 'Privacidade', itens: [
-    ['O que o site faz com os meus dados?', 'Este site mede visitas sem cookies e sem identificar você. Não há formulário e o site não coleta dados de saúde. Ao clicar no WhatsApp, você fala com a Splash Sistemas, que criou este site, e a conversa segue a política do WhatsApp. Não envie exames, fotos nem a descrição de sintomas por lá.'],
+    ['O que o site faz com os meus dados?', 'Este site não usa cookies. Não há formulário e o site não coleta dados de saúde. Ao clicar no WhatsApp, você fala com a Splash Sistemas, que criou este site, e a conversa segue a política do WhatsApp. Não envie exames, fotos nem a descrição de sintomas por lá.'],
     ['Por quanto tempo guardam a minha conversa e o meu prontuário?', 'A conversa feita pelo WhatsApp deste site é guardada pela Splash por até 12 meses após o último contato. O prontuário é guardado pelo prazo exigido por lei. Mais detalhes na <a href="/privacidade">política de privacidade</a>.'],
   ] },
 ];
@@ -139,8 +139,6 @@ export const clinicaLd = {
       '@type': 'MedicalClinic',
       '@id': '#consultorio',
       name: 'Consultório Kleinert',
-      medicalSpecialty: 'InternalMedicine',
-      telephone: '+55 51 98213-5882',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Rua Felipe Camarão, 380, sala 904, 9º andar',
@@ -156,7 +154,7 @@ export const clinicaLd = {
     {
       '@type': 'Physician',
       name: 'Dra. Vanessa Kleinert',
-      medicalSpecialty: 'InternalMedicine',
+      address: { '@type': 'PostalAddress', streetAddress: 'Rua Felipe Camarão, 380, sala 904, 9º andar', addressLocality: 'Porto Alegre', addressRegion: 'RS', postalCode: '90035-140', addressCountry: 'BR' },
       worksFor: { '@id': '#consultorio' },
     },
   ],

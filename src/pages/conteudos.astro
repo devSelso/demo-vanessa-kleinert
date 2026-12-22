@@ -9,7 +9,10 @@ const ld = artigos.map((a) => ({
   headline: a.titulo,
   inLanguage: 'pt-BR',
   datePublished: a.data,
-  author: { '@type': 'Person', name: 'Dra. Vanessa Kleinert' },
+  url: `/conteudos#${a.id}`,
+  mainEntityOfPage: `/conteudos#${a.id}`,
+  image: '/medica-retrato.webp',
+  author: { '@type': 'Person', name: 'Vanessa Kleinert' },
 }));
 const [a1, a2, a3] = artigos;
 ---
@@ -53,8 +56,8 @@ const [a1, a2, a3] = artigos;
           <li>Costuma-se evitar café, cigarro e exercício nos 30 minutos antes.</li>
           <li>Costuma-se medir com a bexiga vazia.</li>
         </ul>
-        <p><b>Durante a medida.</b> Apoie o braço na altura do coração, não fale e respire normalmente.</p>
-        <p><b>Anote.</b> Escreva a data, a hora e os valores. Leve as anotações à consulta.</p>
+        <p><b>Durante a medida.</b> Costuma-se apoiar o braço na altura do coração, sem falar e respirando normalmente.</p>
+        <p><b>Anote.</b> Registrar a data, a hora e os valores costuma ajudar. Leve as anotações à consulta.</p>
         <p><b>Atenção.</b> Um valor isolado costuma dizer pouco. Quem interpreta o conjunto das medidas é a médica. Se você sentir dor forte no peito, falta de ar intensa, fraqueza de um lado do corpo ou dificuldade para falar, procure um pronto atendimento ou ligue 192 (SAMU), sem esperar a consulta.</p>
         <p class="artigo__nota">Conteúdo informativo. Não substitui consulta médica.</p>
       </article>
