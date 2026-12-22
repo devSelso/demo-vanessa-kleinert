@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Heroi from '../components/Heroi.astro';
+import Faixa from '../components/Faixa.astro';
+import Motivos from '../components/Motivos.astro';
+import Passos from '../components/Passos.astro';
+import Medica from '../components/Medica.astro';
+import Duvidas from '../components/Duvidas.astro';
+import Onde from '../components/Onde.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Rodape from '../components/Rodape.astro';
+import { WA } from '../data/site';
+---
+<Base>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="progresso" aria-hidden="true"></div>
+  <Cabecalho />
+  <main id="conteudo">
+    <Heroi />
+    <Faixa />
+    <Motivos />
+    <Passos />
+    <Medica />
+    <Duvidas />
+    <Onde />
+    <CtaFinal />
+  </main>
+  <Rodape />
+  <div class="barra-wa"><a class="btn btn--ambar" href={WA} data-wa-click="barra" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
+  <div class="slot-canto" data-slot="canto" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__pt"></span><span class="cursor__anel"><i></i></span></div>
+</Base>

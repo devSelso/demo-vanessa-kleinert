@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { TITULO, DESCRICAO } from '../data/site';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{TITULO}</title>
+    <meta name="description" content={DESCRICAO} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0F2A44" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={TITULO} />
+    <meta property="og:description" content={DESCRICAO} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

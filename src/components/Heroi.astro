@@ -1,0 +1,30 @@
+---
+import { WA, CRED } from '../data/site';
+const palavras = (s: string) => s.split(' ');
+const h1a = palavras('Não sabe qual médico procurar?');
+const h1b = palavras('Comece por aqui.');
+---
+<section class="heroi dark" data-cena-secao="heroi">
+  <div class="heroi__fundo" aria-hidden="true"></div>
+  <div class="w heroi__grade">
+    <div class="heroi__texto">
+      <span class="selo"><i aria-hidden="true"></i>Clínica médica · Porto Alegre</span>
+      <h1>
+        {h1a.map((p, i) => <><span class="hw"><span style={`--i:${i}`}>{p}</span></span>{' '}</>)}
+        <em>{h1b.map((p, i) => <><span class="hw"><span style={`--i:${h1a.length + i}`}>{p}</span></span>{i < h1b.length - 1 ? ' ' : ''}</>)}</em>
+      </h1>
+      <p class="lead">Uma consulta de clínica médica com tempo para ouvir você, examinar e explicar o que pode estar acontecendo. Se for o caso, a Dra. Vanessa indica o especialista adequado ao seu caso.</p>
+      <div class="heroi__acao">
+        <a class="btn btn--ambar btn--grande" data-magnetico data-cursor="Agendar" href={WA} data-wa-click="heroi" target="_blank" rel="noopener"><span>Agendar consulta pelo WhatsApp</span></a>
+      </div>
+      <p class="cred"><strong>{CRED}</strong></p>
+      <p class="nota">Resposta em horário comercial. Para agendar, basta dizer que quer uma consulta. Os detalhes ficam para a consulta.</p>
+    </div>
+    <div class="heroi__cena">
+      <div class="slot slot--heroi" data-slot="heroi">
+        <img class="cena-img" src="/cena-estatica.svg" width="640" height="640" alt="" decoding="async" />
+      </div>
+      <p class="legenda">Ilustração abstrata.<span class="so-mouse"> Mova o mouse: ela acompanha.</span></p>
+    </div>
+  </div>
+</section>

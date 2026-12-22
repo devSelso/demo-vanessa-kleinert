@@ -1,0 +1,29 @@
+---
+import { motivos } from '../data/site';
+---
+<section class="secao claro" id="comecar" data-cena-secao="motivos">
+  <div class="w motivos">
+    <div class="motivos__lado">
+      <h2 data-linhas>Quando procurar um clínico?</h2>
+      <p class="apoio">A clínica médica é a porta de entrada. Estes são motivos comuns de consulta. Só uma avaliação médica diz o que acontece no seu caso.</p>
+      <ul class="contas" aria-label="Resumo da página">
+        <li><b class="num" data-ate="6">6</b><span>motivos comuns</span></li>
+        <li><b class="num" data-ate="4">4</b><span>passos na consulta</span></li>
+        <li><b class="num" data-ate="1">1</b><span>combinado final</span></li>
+      </ul>
+      <div class="slot slot--motivos" data-slot="motivos" aria-hidden="true"></div>
+    </div>
+    <div class="motivos__cartoes">
+      {motivos.map(([t, d], i) => (
+        <article class="cartao tilt" data-revela>
+          <span class="cartao__n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="w">
+    <p class="aviso" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
+  </div>
+</section>

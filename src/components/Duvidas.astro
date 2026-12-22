@@ -1,0 +1,16 @@
+---
+import { duvidas } from '../data/site';
+---
+<section class="secao branco" id="duvidas" data-cena-secao="canto">
+  <div class="w duvidas">
+    <h2 data-linhas>Dúvidas comuns</h2>
+    <div class="faq">
+      {duvidas.map(([q, r]) => (
+        <details data-revela>
+          <summary>{q}</summary>
+          <div class="faq__r"><p>{r}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import { passos } from '../data/site';
+---
+<section class="secao escuro dark passos" id="consulta" data-cena-secao="passos">
+  <div class="w passos__grade">
+    <div class="passos__texto">
+      <h2 data-linhas>A primeira consulta, passo a passo</h2>
+      <p class="apoio">Você sabe o que vai acontecer antes de chegar.</p>
+      <ol class="lista-passos">
+        {passos.map(([t, d], i) => (
+          <li class="passo" data-passo={i}>
+            <span class="passo__n"><b class="num" data-ate={i + 1}>{i + 1}</b></span>
+            <div><h3>{t}</h3><p>{d}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="levar" data-revela><b>O que levar:</b> documento, exames e laudos anteriores, lista dos remédios que você usa (ou as caixas) e as dúvidas anotadas.</p>
+    </div>
+    <div class="passos__cena"><div class="slot slot--passos" data-slot="passos" aria-hidden="true"></div></div>
+  </div>
+</section>

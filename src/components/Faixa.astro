@@ -1,0 +1,8 @@
+---
+const itens = ['Consulta particular', 'Hora marcada', 'Tempo para conversar', 'Explicação em português'];
+---
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilho">
+    {[0, 1, 2].map(() => <ul>{itens.map((t) => <li>{t}</li>)}</ul>)}
+  </div>
+</div>
