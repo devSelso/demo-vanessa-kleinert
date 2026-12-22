@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import '../styles/interna.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import CtaInterno from '../components/CtaInterno.astro';
+import { paginas, pag, waPag } from '../data/site';
+
+// Layout das paginas internas: SEM cena 3D, SEM GSAP, SEM Lenis. So menu e cabecalho (JS < 10 KB).
+interface Props { slug: string }
+const { slug } = Astro.props;
+const p = pag(slug);
+const wa = waPag(p.nome);
+const migalhas = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: '/' },
+    { '@type': 'ListItem', position: 2, name: p.nome, item: p.href },
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{p.titulo}</title>
+    <meta name="description" content={p.desc} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0F2A44" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={p.titulo} />
+    <meta property="og:description" content={p.desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(migalhas)} />
+  </head>
+  <body class="interna">
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <Cabecalho atual={p.href} wa={wa} waRotulo={`cabecalho-${slug}`} />
+    <main id="conteudo">
+      <slot />
+      <CtaInterno wa={wa} rotulo={`cta-${slug}`} />
+    </main>
+    <Rodape wa={wa} waRotulo={`rodape-${slug}`} />
+    <div class="barra-wa"><a class="btn btn--ambar" href={wa} data-wa-click={`barra-${slug}`} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
+    <script>
+      import '../scripts/interna.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+---
+// Mini-esfera: o desenho da cena 3D da home, em SVG estatico (~2 KB). Mesmo desenho base, muda o conteudo por pagina.
+interface Props { v: 'orbita' | 'linha' | 'monograma' | 'tres' | 'interrogacao' | 'mapa' }
+const { v } = Astro.props;
+---
+<div class="ms" aria-hidden="true">
+  <svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+    <defs>
+      <radialGradient id="ms-n" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe6ad" /><stop offset="1" stop-color="#F2B84B" /></radialGradient>
+    </defs>
+    <circle class="ms__halo" cx="100" cy="80" r="66" />
+    {v === 'linha' ? (
+      <>
+        <path class="ms__fio" d="M30 76 H170" />
+        <g class="ms__pts">
+          <circle cx="30" cy="76" r="11" /><circle cx="77" cy="76" r="11" /><circle cx="123" cy="76" r="11" /><circle class="ms__ult" cx="170" cy="76" r="11" />
+        </g>
+        <g class="ms__num"><text x="30" y="80.5">1</text><text x="77" y="80.5">2</text><text x="123" y="80.5">3</text><text x="170" y="80.5">4</text></g>
+        <g class="ms__et"><text x="30" y="108">conversa</text><text x="77" y="108">exame</text><text x="123" y="108">exames</text><text x="170" y="108">final</text></g>
+      </>
+    ) : v === 'mapa' ? (
+      <>
+        <g class="ms__vias"><path d="M10 120 L190 100" /><path d="M60 20 L80 150" /><path d="M140 15 L128 150" /></g>
+        <path class="ms__fio ms__trac" d="M62 84 C90 60 118 98 148 62" />
+        <g class="ms__anel"><ellipse cx="62" cy="84" rx="38" ry="14" transform="rotate(-18 62 84)" /></g>
+        <circle class="ms__nucleo" cx="62" cy="84" r="20" />
+        <circle class="ms__pino" cx="148" cy="62" r="8" /><circle class="ms__pino2" cx="148" cy="62" r="3" />
+      </>
+    ) : (
+      <>
+        <g class="ms__anel"><ellipse cx="100" cy="80" rx="76" ry="26" transform="rotate(-20 100 80)" /></g>
+        <circle class="ms__nucleo" cx="100" cy="80" r={v === 'monograma' || v === 'interrogacao' ? 34 : 26} />
+        {v === 'monograma' && <text class="ms__mono" x="100" y="89" >VK</text>}
+        {v === 'interrogacao' && <text class="ms__mono" x="100" y="92">?</text>}
+        {v === 'orbita' && (
+          <g class="ms__et">
+            <text x="100" y="16">cansaço</text><text x="165" y="56">pressão</text><text x="160" y="140">exames</text><text x="40" y="140">receita</text><text x="38" y="48">dor de cabeça</text>
+          </g>
+        )}
+        {v === 'tres' && (
+          <g class="ms__et">
+            <text x="100" y="18">exames</text><text x="160" y="138">receitas</text><text x="40" y="138">recibos</text>
+          </g>
+        )}
+      </>
+    )}
+  </svg>
+</div>

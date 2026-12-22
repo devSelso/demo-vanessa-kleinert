@@ -1,0 +1,70 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+import { INFO_REAL } from '../data/site';
+const passos = [
+  ['Conversa', 'A Dra. Vanessa ouve a sua história: o que você sente, desde quando, o que já tentou e que remédios usa. É o momento de contar o que você achar importante, mesmo que pareça pouco.'],
+  ['Exame físico', 'Medida de pressão, ausculta e o exame que fizer sentido para o motivo da consulta. Se algo for necessário, ela explica o que vai fazer antes de fazer.'],
+  ['Exames, se precisar', 'Só quando ajudam a esclarecer o caso. Nem toda consulta termina com pedido de exame.'],
+  ['Combinado final', 'Você sai entendendo o que foi encontrado e quais são os próximos passos, inclusive um encaminhamento, se for o caso.'],
+] as const;
+---
+<Interna slug="consulta">
+  <CabInterno atual="A consulta" selo="A consulta" esfera="linha">
+    <h1>Como é a consulta</h1>
+    <p class="abertura">Você sabe o que vai acontecer antes de chegar.</p>
+    <p class="abertura">Esta página mostra cada etapa, o que levar e o que acontece depois.</p>
+  </CabInterno>
+
+  <section class="secao escuro dark passos passos--int">
+    <div class="w passos__grade">
+      <div class="passos__texto">
+        <h2>A primeira consulta, passo a passo</h2>
+        <div class="lista-wrap">
+          <span class="trilha" aria-hidden="true"></span>
+          <ol class="lista-passos">
+            {passos.map(([t, d], i) => (
+              <li class="passo is-ativo" data-passo={i}>
+                <span class="passo__n"><b>{i + 1}</b></span>
+                <div><h3>{t}</h3><p>{d}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--claro">
+    <div class="w duas-col">
+      <div class="cart" data-revela>
+        <h2>Antes de vir</h2>
+        <ul class="lista-ponto lista-check">
+          <li>Documento com foto.</li>
+          <li>Exames, laudos e receitas anteriores, mesmo antigos.</li>
+          <li>Lista dos remédios que você usa (ou as caixas).</li>
+          <li>As suas dúvidas anotadas.</li>
+          <li>Se quiser, um acompanhante. <span class="sem-info">{INFO_REAL}: política de acompanhante.</span></li>
+        </ul>
+      </div>
+      <div class="cart" data-revela>
+        <h2>Depois da consulta</h2>
+        <ul class="lista-ponto">
+          <li>Receita ou pedido de exames, quando a médica entender que fazem sentido para o seu caso.</li>
+          <li>Encaminhamento para um especialista, se o seu caso pedir.</li>
+          <li>Retorno: se for indicado, a data é combinada na própria consulta. Nem toda consulta tem retorno.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--branco">
+    <div class="w">
+      <h2>Pagamento e recibo</h2>
+      <p class="prosa">O atendimento é particular. Os valores não são divulgados no site: pergunte pelo WhatsApp na hora de agendar. O consultório fornece recibo. Veja mais em <a href="/exames-e-documentos">Exames e documentos</a>.</p>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="consulta" /></div>
+</Interna>

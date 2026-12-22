@@ -1,0 +1,49 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+---
+<Interna slug="medica">
+  <CabInterno atual="A médica" selo="A médica" esfera="monograma">
+    <h1>Dra. Vanessa Kleinert</h1>
+    <p class="cred-int">CRM-RS 00000 · Clínica Médica, RQE 00000</p>
+    <p class="abertura">Médica clínica. Atende adultos, com tempo para ouvir e explicar em linguagem simples.</p>
+  </CabInterno>
+
+  <section class="sec sec--claro">
+    <div class="w id-medica">
+      <div>
+        <div class="retrato" role="img" aria-label="Monograma VK"><b>VK</b><i class="retrato__a"></i><i class="retrato__b"></i></div>
+        <p class="legenda">Retrato: monograma. Nenhuma foto de pessoa é usada nesta demonstração.</p>
+      </div>
+      <div>
+        <ul class="registro">
+          <li><b>CRM-RS 00000</b></li>
+          <li><b>Clínica Médica · RQE 00000</b></li>
+        </ul>
+        <p class="formacao">Formação: Medicina, universidade (RS); residência em Clínica Médica, hospital de ensino (RS).</p>
+        <blockquote class="citacao">“Boa consulta é a que termina com você entendendo o que fazer depois.”</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--branco">
+    <div class="w">
+      <h2>Como ela atende</h2>
+      <div class="grid-cartoes grid-cartoes--3">
+        <article class="cart" data-revela><h3>Ouve primeiro.</h3><p>A consulta começa pela sua história.</p></article>
+        <article class="cart" data-revela><h3>Explica com calma.</h3><p>Termos técnicos vêm com explicação em português, na mesma frase.</p></article>
+        <article class="cart" data-revela><h3>Combina o próximo passo com você.</h3><p>Exames, retornos e encaminhamentos são conversados, e não apenas entregues.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--claro">
+    <div class="w">
+      <h2>Para quem é o atendimento</h2>
+      <p class="prosa">Adultos que querem uma avaliação geral, acompanhar uma condição de longa duração, rever exames e receitas ou ter um primeiro passo quando não sabem qual especialista procurar. Para crianças, a indicação é o pediatra.</p>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="medica" /></div>
+</Interna>

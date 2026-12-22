@@ -1,11 +1,34 @@
 ---
+import { paginas, WA } from '../data/site';
+interface Props { wa?: string; waRotulo?: string }
+const { wa = WA, waRotulo = 'rodape' } = Astro.props;
 ---
 <footer class="rodape dark">
   <div class="w">
-    <p><b>Dra. Vanessa Kleinert</b> · CRM-RS 00000 · Clínica Médica, RQE 00000 · Diretora técnica: Dra. Vanessa Kleinert, CRM-RS 00000</p>
-    <p>Rua Felipe Camarão, 380, sala 904, Rio Branco, Porto Alegre, RS · Seg a sex, 8h às 18h</p>
-    <p>Este site mede visitas sem cookies e sem identificar você. Ao clicar no WhatsApp, a conversa passa a seguir a política do WhatsApp. Usamos seus dados apenas para agendar e atender.</p>
-    <p>Atendimento particular. Este site é informativo e não substitui consulta médica.</p>
+    <div class="rodape__cols">
+      <div>
+        <h2>Identificação</h2>
+        <p><b>Dra. Vanessa Kleinert</b> · CRM-RS 00000 · Clínica Médica, RQE 00000 · Diretora técnica: Dra. Vanessa Kleinert, CRM-RS 00000</p>
+      </div>
+      <nav aria-label="Páginas do site">
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="/">Início</a></li>
+          {paginas.map((p) => <li><a href={p.href}>{p.nome}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h2>Contato</h2>
+        <p>Rua Felipe Camarão, 380, sala 904, Rio Branco, Porto Alegre, RS</p>
+        <p>Seg a sex, 8h às 18h, com hora marcada</p>
+        <a class="btn btn--ambar btn--sm" href={wa} data-wa-click={waRotulo} target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <p>Este site mede visitas sem cookies e sem identificar você. Não há formulário e o site não coleta dados de saúde. Ao clicar no WhatsApp, a conversa é com a Splash Sistemas, autora desta demonstração, e segue a política do WhatsApp.</p>
+        <p>Atendimento particular. Este site é informativo e não substitui consulta médica.</p>
+      </div>
+    </div>
     <p class="rodape__demo">Site demonstrativo criado pela <a href="https://splashsistemas.com.br">Splash Sistemas</a>.</p>
   </div>
 </footer>

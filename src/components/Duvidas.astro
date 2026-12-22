@@ -5,12 +5,13 @@ import { duvidas } from '../data/site';
   <div class="w duvidas">
     <h2 data-linhas>Dúvidas comuns</h2>
     <div class="faq">
-      {duvidas.map(([q, r]) => (
+      {duvidas.slice(0, 3).map(([q, r]) => (
         <details data-revela>
           <summary>{q}</summary>
           <div class="faq__r"><p>{r}</p></div>
         </details>
       ))}
     </div>
+    <p class="mais"><a href="/duvidas">Ver todas as dúvidas</a></p>
   </div>
 </section>

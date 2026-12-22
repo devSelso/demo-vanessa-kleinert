@@ -1,0 +1,75 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+import { INFO_REAL, waPag } from '../data/site';
+const wa = waPag('Dúvidas');
+const reembolso = 'O atendimento é particular. O consultório fornece recibo. Se o seu plano tem reembolso, quem define se há devolução e como pedir é o plano: confirme com ele antes de agendar.';
+// [pergunta, resposta, nota "Informacao do projeto real" opcional]
+const grupos: { id: string; t: string; itens: [string, string, string?][] }[] = [
+  { id: 'agendar', t: 'Agendar', itens: [
+    ['Como eu agendo?', 'Pelo WhatsApp. Basta dizer que você quer uma consulta. Respondemos em horário comercial com os horários disponíveis.'],
+    ['Posso remarcar ou cancelar?', 'Sim. Avise pelo WhatsApp com antecedência, para outra pessoa poder usar o horário.', 'prazo e regra de remarcação.'],
+    ['Atendem crianças?', 'O atendimento é de adultos. Para crianças, a indicação é o pediatra.'],
+  ] },
+  { id: 'a-consulta', t: 'A consulta', itens: [
+    ['A clínica médica serve para qualquer problema?', 'Serve para avaliar o quadro como um todo. Quando o caso pede um especialista, você recebe o encaminhamento.'],
+    ['Quanto tempo dura a consulta?', 'O tempo é pensado para conversa, exame e explicação. A duração exata é informada na hora de agendar.'],
+    ['Posso ir acompanhado?', 'Pode. Avise ao agendar.', 'política de acompanhante.'],
+    ['Precisa de jejum?', 'Para a consulta, não. Se a médica pedir exames de sangue, ela explica o preparo de cada um.'],
+    ['Atende por vídeo?', 'O atendimento é presencial, com hora marcada.'],
+  ] },
+  { id: 'exames-e-receitas', t: 'Exames e receitas', itens: [
+    ['Preciso levar exames para a primeira consulta?', 'Não é obrigatório. Se tiver exames anteriores, leve. A médica decide na consulta se precisa de outros.'],
+    ['Posso pedir uma receita sem consulta?', 'A receita é emitida depois de avaliação médica, quando a médica entender que faz sentido para o seu caso. Ela não é emitida por mensagem.'],
+    ['Posso mandar meus exames pelo WhatsApp antes?', 'Prefira levar na consulta. Dados de saúde são sensíveis e a conversa de agendamento serve só para marcar o horário.'],
+  ] },
+  { id: 'pagamento', t: 'Pagamento', itens: [
+    ['Quanto custa a consulta?', 'Os valores não são divulgados no site. Pergunte pelo WhatsApp na hora de agendar.'],
+    ['Atendem por plano de saúde?', reembolso],
+  ] },
+  { id: 'privacidade', t: 'Privacidade', itens: [
+    ['O que o site faz com os meus dados?', 'Este site mede visitas sem cookies e sem identificar você. Não há formulário e o site não coleta dados de saúde. Ao clicar no WhatsApp, a conversa é com a Splash Sistemas, autora desta demonstração, e segue a política do WhatsApp. Não envie exames, fotos nem a descrição de sintomas por lá.'],
+    ['Por quanto tempo guardam a minha conversa?', 'Na demonstração, a conversa é com a Splash e é usada apenas para responder sobre o site. Em projeto real, prazo de guarda e quem acessa a conversa constam na política de privacidade da clínica.'],
+  ] },
+];
+---
+<Interna slug="duvidas">
+  <CabInterno atual="Dúvidas" selo="Dúvidas" esfera="interrogacao">
+    <h1>Dúvidas comuns</h1>
+    <p class="abertura">As perguntas que mais aparecem antes de marcar a consulta. Se a sua não estiver aqui, chame no WhatsApp.</p>
+  </CabInterno>
+
+  <section class="sec sec--branco">
+    <div class="w">
+      <nav aria-label="Assuntos">
+        <ul class="faq-idx">
+          {grupos.map((g) => <li><a href={'#' + g.id}>{g.t}</a></li>)}
+        </ul>
+      </nav>
+      {grupos.map((g) => (
+        <section class="faq-grupo" id={g.id} aria-labelledby={g.id + '-t'}>
+          <h2 id={g.id + '-t'}>{g.t}</h2>
+          <div class="faq">
+            {g.itens.map(([q, r, nota]) => (
+              <details>
+                <summary>{q}</summary>
+                <div class="faq__r"><p>{r}{nota && <> <span class="sem-info">{INFO_REAL}: {nota}</span></>}</p></div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec sec--claro">
+    <div class="w">
+      <h2>Não achou a sua dúvida?</h2>
+      <p class="prosa">Chame no WhatsApp e pergunte como agendar.</p>
+      <p class="contato-botoes"><a class="btn btn--azul" href={wa} data-wa-click="duvidas-bloco" target="_blank" rel="noopener">Agendar consulta pelo WhatsApp</a></p>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="duvidas" /></div>
+</Interna>

@@ -1,0 +1,57 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+const grupos = [
+  ['Você sente algo e não sabe qual médico procurar', [
+    'Um incômodo que você não sabe a que especialidade pertence.',
+    'Vários sintomas ao mesmo tempo e nenhuma ideia de por onde começar.',
+    'Algo que mudou na sua rotina e você quer conversar sobre isso.',
+  ]],
+  ['Você quer fazer um acompanhamento', [
+    'Acompanhar pressão, glicose, colesterol ou outra condição de longa duração, com retornos combinados conforme o seu caso.',
+    'Conversar sobre os remédios que você usa, com avaliação do conjunto, em consulta.',
+    'Organizar o seu histórico de saúde em um só lugar.',
+  ]],
+  ['Você tem exames, receitas ou documentos', [
+    'Você fez exames e quer entender o que eles dizem junto com a sua história.',
+    'Sua receita está acabando e você precisa de uma avaliação para renová-la.',
+    'Você precisa de um encaminhamento ou de um atestado, depois de avaliação médica.',
+  ]],
+  ['Você quer uma avaliação geral ou uma segunda conversa', [
+    'Uma conversa sobre o seu momento, o seu histórico e os seus hábitos, com exame físico e pedido de exames quando fizerem sentido.',
+    'Você já passou por outros médicos e quer rever o conjunto com calma.',
+    'Você está há tempo sem ir ao médico e quer retomar.',
+  ]],
+] as const;
+---
+<Interna slug="quando-procurar">
+  <CabInterno atual="Quando procurar" selo="Quando procurar" esfera="orbita">
+    <h1>Quando procurar um clínico?</h1>
+    <p class="abertura">A clínica médica é a porta de entrada. Estes são motivos comuns de consulta. Só uma avaliação médica diz o que acontece no seu caso.</p>
+  </CabInterno>
+
+  <section class="sec sec--claro">
+    <div class="w grid-cartoes">
+      {grupos.map(([t, itens], i) => (
+        <article class="cart" data-revela>
+          <span class="cart__n">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{t}</h2>
+          <ul class="lista-ponto">
+            {itens.map((it) => <li>{it}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec sec--branco">
+    <div class="w">
+      <h2>O que a clínica médica não substitui</h2>
+      <p class="prosa">Algumas situações pedem outro tipo de atendimento. Crianças são atendidas pelo pediatra. Quando o seu caso pede um especialista, a Dra. Vanessa indica o profissional adequado ao seu caso. Em emergência, procure um pronto atendimento ou ligue 192 (SAMU).</p>
+      <p class="aviso aviso--int" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="quando-procurar" /></div>
+</Interna>

@@ -1,6 +1,7 @@
 // Interacoes da pagina. O que e leve roda ja; GSAP, ScrollTrigger e Lenis entram por import()
 // depois do primeiro quadro, em fatias, para nao criar tarefa longa. A cena 3D (Three.js) entra
 // depois, quando o slot do heroi esta perto da tela e o navegador esta ocioso.
+import { iniciaMenu, fechaMenu } from './menu.js';
 const html = document.documentElement;
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mouseFino = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -15,22 +16,7 @@ const proxQuadro = () => new Promise((ok) => requestAnimationFrame(() => setTime
 
 /* ---------- cabecalho, menu, barra de progresso (sem ler layout na rolagem) ---------- */
 const topo = $('[data-topo]');
-const menuBtn = $('.menu-btn');
-const menu = $('#menu');
-function fechaMenu() {
-  menu.classList.remove('is-aberto');
-  topo.classList.remove('menu-aberto');
-  menuBtn.setAttribute('aria-expanded', 'false');
-}
-menuBtn.addEventListener('click', () => {
-  const abre = menuBtn.getAttribute('aria-expanded') !== 'true';
-  menuBtn.setAttribute('aria-expanded', String(abre));
-  menu.classList.toggle('is-aberto', abre);
-  topo.classList.toggle('menu-aberto', abre);
-});
-document.addEventListener('keydown', (e) => e.key === 'Escape' && fechaMenu());
-// fecha ao tocar num item, com ou sem animacoes (movimento reduzido, GSAP ainda nao carregado)
-$$('#menu a').forEach((a) => a.addEventListener('click', fechaMenu));
+iniciaMenu();
 
 const barra = $('.progresso');
 let maxRolagem = 1; // scrollHeight - innerHeight, em cache: so muda no resize / ao fim do carregamento

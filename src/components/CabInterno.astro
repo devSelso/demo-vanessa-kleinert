@@ -1,0 +1,23 @@
+---
+import MiniEsfera from './MiniEsfera.astro';
+interface Props { atual: string; selo: string; esfera: 'orbita' | 'linha' | 'monograma' | 'tres' | 'interrogacao' | 'mapa' }
+const { atual, selo, esfera } = Astro.props;
+---
+<header class="int-cab dark">
+  <div class="int-cab__fundo" aria-hidden="true"></div>
+  <div class="w">
+    <nav class="mig" aria-label="Você está em">
+      <ol>
+        <li><a href="/">Início</a></li>
+        <li aria-current="page">{atual}</li>
+      </ol>
+    </nav>
+    <div class="int-cab__grade">
+      <div class="int-cab__texto">
+        <span class="selo"><i aria-hidden="true"></i>{selo}</span>
+        <slot />
+      </div>
+      <MiniEsfera v={esfera} />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,21 @@
+---
+import { proximo } from '../data/site';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const n = proximo[slug];
+---
+<div class="w">
+  {n ? (
+    <a class="prox" href={`/${n.slug}`} data-revela>
+      <span class="prox__r">Próximo</span>
+      <span class="prox__t"><strong>{n.nome}</strong>{n.frase}</span>
+      <span class="prox__seta" aria-hidden="true">→</span>
+    </a>
+  ) : (
+    <a class="prox" href="/" data-revela>
+      <span class="prox__r">Fim</span>
+      <span class="prox__t"><strong>Voltar ao início</strong></span>
+      <span class="prox__seta" aria-hidden="true">→</span>
+    </a>
+  )}
+</div>

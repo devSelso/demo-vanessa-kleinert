@@ -1,0 +1,59 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+import Mapa from '../components/MapaIlustrativo.astro';
+import { INFO_REAL, MAPS, waPag } from '../data/site';
+const wa = waPag('Contato');
+---
+<Interna slug="contato">
+  <CabInterno atual="Contato" selo="Contato" esfera="mapa">
+    <h1>Contato e como chegar</h1>
+    <p class="abertura">Consultório em Porto Alegre, com hora marcada.</p>
+  </CabInterno>
+
+  <section class="sec sec--claro">
+    <div class="w">
+      <h2>Como agendar, em 3 passos</h2>
+      <ol class="passos3">
+        <li data-revela>Chame no WhatsApp e diga que quer uma consulta.</li>
+        <li data-revela>Receba os horários disponíveis, em horário comercial.</li>
+        <li data-revela>Confirme o horário e leve documento e exames anteriores no dia.</li>
+      </ol>
+      <p class="prosa">Não é preciso contar sintomas na mensagem. Os detalhes ficam para a consulta.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--branco">
+    <div class="w contato-grade">
+      <div class="contato-card">
+        <h2>Consultório em Porto Alegre</h2>
+        <p>Rua Felipe Camarão, 380, sala 904, Rio Branco, Porto Alegre, RS<br />Seg a sex, 8h às 18h, com hora marcada<br />WhatsApp (51) 98213-5882 (da Splash)</p>
+        <div class="contato-botoes">
+          <a class="btn btn--ambar" href={wa} data-wa-click="contato-agendar" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+          <a class="btn btn--azul" href={MAPS} target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+      <Mapa />
+    </div>
+  </section>
+
+  <section class="sec sec--claro">
+    <div class="w">
+      <h2>Como chegar</h2>
+      <ul class="chegar">
+        <li>Acesso: <span class="sem-info">{INFO_REAL}.</span></li>
+        <li>Estacionamento: <span class="sem-info">{INFO_REAL}.</span></li>
+        <li>Transporte: <span class="sem-info">{INFO_REAL}.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--branco">
+    <div class="w">
+      <p class="aviso aviso--int" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="contato" /></div>
+</Interna>

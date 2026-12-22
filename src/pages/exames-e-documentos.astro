@@ -1,0 +1,40 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+import { INFO_REAL } from '../data/site';
+---
+<Interna slug="exames-e-documentos">
+  <CabInterno atual="Exames e documentos" selo="Exames e documentos" esfera="tres">
+    <h1>Exames, receitas e recibos</h1>
+    <p class="abertura">Aqui estão as respostas para as dúvidas de papel e de rotina: o que a médica pede, o que você recebe e o que levar.</p>
+  </CabInterno>
+
+  <section class="sec sec--claro">
+    <div class="w grid-cartoes">
+      <article class="cart" data-revela>
+        <h2>Exames</h2>
+        <p>Os exames são pedidos quando ajudam a esclarecer o seu caso. Nem toda consulta termina com pedido de exame. Quando houver, você faz no laboratório ou no serviço que preferir e leva o resultado para a médica analisar com você. O resultado de um exame é lido junto com a sua história e o seu exame físico.</p>
+        <p>Se você já tem exames anteriores, leve todos, mesmo os antigos.</p>
+      </article>
+      <article class="cart" data-revela>
+        <h2>Receitas, atestados e encaminhamentos</h2>
+        <p>Receitas, atestados e encaminhamentos são emitidos depois de avaliação médica, quando a médica entender que fazem sentido para o seu caso. Eles não são enviados por mensagem sem consulta.</p>
+      </article>
+      <article class="cart" data-revela>
+        <h2>Recibo e reembolso</h2>
+        <p>O atendimento é particular. O consultório fornece recibo. Se o seu plano tem reembolso, quem define se há devolução e como pedir é o plano: confirme com ele antes de agendar.</p>
+      </article>
+      <article class="cart" data-revela>
+        <h2>Seus dados e seus documentos</h2>
+        <p>Dados de saúde são sensíveis. Por isso, na mensagem de agendamento, basta dizer que você quer uma consulta. Não envie exames, fotos nem a descrição de sintomas por lá: leve tudo para a consulta. Este site mede visitas sem cookies e sem identificar você.</p>
+        <p class="sem-info">{INFO_REAL}: guarda e entrega de cópia do prontuário.</p>
+      </article>
+    </div>
+    <div class="w">
+      <p class="nota-int" role="note">Não mande exames nem sintomas na mensagem de agendamento.</p>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="exames-e-documentos" /></div>
+</Interna>
