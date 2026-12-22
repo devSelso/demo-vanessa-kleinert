@@ -51,5 +51,5 @@ export function iniciaMenu() {
   });
   // tocar fora dos links (area vazia da folha) fecha; escolher um link fecha
   menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) fechaMenu(); });
-  addEventListener('resize', () => { if (innerWidth >= 1280) fechaMenu(); }, { passive: true });
+  addEventListener('resize', () => { if (innerWidth >= 1440) fechaMenu(); }, { passive: true });
 }

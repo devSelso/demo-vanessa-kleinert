@@ -257,7 +257,7 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
 .cursor.is-rotulo .cursor__pt { opacity: 0; }
 
 /* ---------- responsivo ---------- */
-@media (max-width: 1279px) {
+@media (max-width: 1439px) {
   .nav { position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: flex-start; gap: 2px; background: var(--noite); padding: 96px 24px 32px; display: none; margin: 0; overflow-y: auto; overscroll-behavior: contain; }
   .nav.is-aberto { display: flex; }
   .nav a { font: 600 22px/1.2 var(--f-titulo); min-height: 56px; padding: 12px 16px; border-radius: 16px; color: #fff; }
@@ -275,7 +275,7 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
   .topo.is-rolou { backdrop-filter: none; background: rgba(15, 42, 68, 0.97); }
   html.menu-on { overflow: hidden; }
 }
-@media (min-width: 1280px) { .nav__fim { display: none; } }
+@media (min-width: 1440px) { .nav__fim { display: none; } }
 @media (max-width: 1023px) {
   .heroi__grade, .motivos, .passos__grade, .medica__grade, .onde__grade { grid-template-columns: minmax(0, 1fr); }
   .heroi { padding: 104px 0 56px; min-height: 0; }
@@ -291,7 +291,7 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
   .slot-canto { display: none; }
   .retrato { max-width: 260px; }
 }
-@media (min-width: 1280px) and (max-width: 1439px) { .nav a { padding-inline: 8px; font-size: 14.5px; } .nav { gap: 2px; } .topo__in { gap: 16px; } }
+@media (min-width: 1440px) and (max-width: 1599px) { .nav a { padding-inline: 8px; font-size: 14.5px; } .nav { gap: 2px; } .topo__in { gap: 16px; } }
 @media (max-width: 420px) { .marca__pre { display: none; } }
 @media (max-width: 520px) {
   body { font-size: 16px; }
@@ -347,3 +347,7 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chips li { padding: 14px 24px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); border-bottom: 3px solid var(--agua); font: 700 1.05rem var(--f-titulo); }
 @media (max-width: 1023px) { .blocos__cartoes { grid-template-columns: minmax(0, 1fr); } .blocos__2 { grid-template-columns: minmax(0, 1fr); } }
+/* cabecalho: nada quebra linha; container mais largo no desktop */
+.marca, .marca span, .nav a, .topo__cta, .topo__cta span { white-space: nowrap; }
+.topo__cta { flex: none; }
+@media (min-width: 1440px) { .topo .topo__in { width: min(1360px, 100% - 48px); } }

@@ -10,7 +10,7 @@ iniciaRetrato();
 /* cabecalho: fundo ao rolar; no celular some ao descer e volta ao subir */
 let ultimo = 0;
 let espera = false;
-const celular = matchMedia('(max-width: 1279px)');
+const celular = matchMedia('(max-width: 1439px)');
 function pinta() {
   espera = false;
   const y = scrollY;
