@@ -119,6 +119,8 @@ async function iniciaAnimacoes() {
     const { default: Lenis } = await import('lenis');
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
+    // menu aberto (folha de tela cheia): a pagina de tras nao rola
+    document.addEventListener('menu', (e) => (e.detail ? lenis.stop() : lenis.start()));
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     await cede();

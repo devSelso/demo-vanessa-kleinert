@@ -7,11 +7,11 @@ const home = !atual;
 <header class="topo" data-topo>
   <div class="w topo__in">
     <a class="marca" href={home ? '#conteudo' : '/'} aria-label="Consultório Kleinert, início"><span class="marca__ico" aria-hidden="true"></span><span><span class="marca__pre">Consultório </span>Kleinert</span></a>
-    <nav class="nav" id="menu" aria-label="Principal">
+    <nav class="nav" id="menu" data-lenis-prevent aria-label="Principal">
       {nav.map(([h, t]) => <a href={h} aria-current={atual === h ? 'page' : undefined}>{t}</a>)}
       <div class="nav__fim">
         <a class="btn btn--ambar" href={wa} data-wa-click={`${waRotulo}-menu`} target="_blank" rel="noopener">Agendar consulta</a>
-        <span class="nav__tel">WhatsApp (51) 98213-5882</span>
+        <span class="nav__tel">WhatsApp (51) 98213-5882 (da Splash)</span>
       </div>
     </nav>
     <a class="btn btn--ambar btn--sm topo__cta" href={wa} data-wa-click={waRotulo} target="_blank" rel="noopener"><span class="so-desk">Agendar consulta</span><span class="so-cel">Agendar</span></a>
