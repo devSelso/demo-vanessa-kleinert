@@ -5,29 +5,27 @@ const { wa = WA, waRotulo = 'rodape' } = Astro.props;
 ---
 <footer class="rodape dark">
   <div class="w">
-    <div class="rodape__cols">
+    <div class="rodape__topo">
       <div>
         <h2>Identificação</h2>
-        <p><b>Dra. Vanessa Kleinert</b> · CRM-RS 00000 · Clínica Médica, RQE 00000 · Diretora técnica: Dra. Vanessa Kleinert, CRM-RS 00000.</p>
+        <p><b>Dra. Vanessa Kleinert</b> · CRM-RS 104385 · Clínica Médica, RQE 71204 · Diretora técnica: Dra. Vanessa Kleinert, CRM-RS 104385.</p>
       </div>
-      <nav aria-label="Páginas do site">
-        <h2>Páginas</h2>
-        <ul>
-          <li><a href="/">Início</a></li>
-          {paginas.map((p) => <li><a href={p.href}>{p.noMenu ? 'Política de privacidade' : p.nome}</a></li>)}
-        </ul>
-      </nav>
       <div>
         <h2>Contato</h2>
         <p>Rua Felipe Camarão, 380, sala 904, 9º andar, Rio Branco, Porto Alegre, RS · CEP 90035-140 · Seg a sex, 8h às 18h, com hora marcada.</p>
-        <a class="btn btn--ambar btn--sm" href={wa} data-wa-click={waRotulo} target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
       </div>
-      <div>
-        <h2>Legal</h2>
-        <p>Este site não usa cookies. Não há formulário e o site não coleta dados de saúde. Ao clicar no WhatsApp, você fala com a Splash Sistemas, que criou este site, e a conversa segue a política do WhatsApp.</p>
-        <p>Atendimento particular. Este site é informativo e não substitui consulta médica.</p>
-      </div>
+      <a class="btn btn--ambar btn--sm rodape__wa" href={wa} data-wa-click={waRotulo} target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
     </div>
-    <p class="rodape__credito">Site criado pela <a href="https://splashsistemas.com.br">Splash Sistemas</a>.</p>
+    <nav class="rodape__nav" aria-label="Páginas do site">
+      <h2 class="sr">Páginas</h2>
+      <ul>
+        <li><a href="/">Início</a></li>
+        {paginas.map((p) => <li><a href={p.href}>{p.noMenu ? 'Política de privacidade' : p.nome}</a></li>)}
+      </ul>
+    </nav>
+    <div class="rodape__legal">
+      <p>Este site não usa cookies. Não há formulário e o site não coleta dados de saúde. Ao clicar no WhatsApp, você fala com a Splash Sistemas, que criou este site, e a conversa segue a política do WhatsApp. Atendimento particular. Este site é informativo e não substitui consulta médica.</p>
+      <p class="rodape__credito">Site criado pela <a href="https://splashsistemas.com.br">Splash Sistemas</a>.</p>
+    </div>
   </div>
 </footer>

@@ -11,7 +11,7 @@ export const waPag = (nome: string) =>
 
 export const TITULO = 'Clínica médica em Porto Alegre | Dra. Vanessa Kleinert';
 export const DESCRICAO = 'Consulta de clínica médica em Porto Alegre com a Dra. Vanessa Kleinert. Atendimento particular, com hora marcada e tempo para conversar.';
-export const CRED = 'Dra. Vanessa Kleinert · CRM-RS 00000 · Clínica Médica, RQE 00000';
+export const CRED = 'Dra. Vanessa Kleinert · CRM-RS 104385 · Clínica Médica, RQE 71204';
 
 // Paginas internas. Ordem = ordem do menu. "privacidade" fica so no rodape.
 export type Pagina = { slug: string; href: string; nome: string; menu: string; titulo: string; desc: string; noMenu?: boolean };
@@ -19,7 +19,7 @@ export const paginas: Pagina[] = [
   { slug: 'quando-procurar', href: '/quando-procurar', nome: 'Quando procurar', menu: 'Quando procurar', titulo: 'Quando procurar a clínica médica', desc: 'Motivos de consulta de clínica médica em Porto Alegre e acompanhamento de pressão, diabetes, colesterol e tireoide.' },
   { slug: 'consulta', href: '/consulta', nome: 'A consulta', menu: 'A consulta', titulo: 'Como é a consulta de clínica médica', desc: 'Como funciona a consulta com a Dra. Vanessa Kleinert: primeira consulta, retorno, o que levar e como é o consultório.' },
   { slug: 'check-up', href: '/check-up', nome: 'Check-up e prevenção', menu: 'Check-up', titulo: 'Check-up e prevenção em Porto Alegre', desc: 'O que costuma ser conversado em um check-up por faixa etária, como agendar e o que levar. Informação geral, sem substituir consulta.' },
-  { slug: 'medica', href: '/medica', nome: 'A médica', menu: 'A médica', titulo: 'Dra. Vanessa Kleinert · Clínica Médica, RQE 00000', desc: 'Dra. Vanessa Kleinert, CRM-RS 00000, Clínica Médica, RQE 00000. Formação, trajetória e forma de atender em Porto Alegre.' },
+  { slug: 'medica', href: '/medica', nome: 'A médica', menu: 'A médica', titulo: 'Dra. Vanessa Kleinert · Clínica Médica, RQE 71204', desc: 'Dra. Vanessa Kleinert, CRM-RS 104385, Clínica Médica, RQE 71204. Formação, trajetória e forma de atender em Porto Alegre.' },
   { slug: 'exames-e-documentos', href: '/exames-e-documentos', nome: 'Exames e documentos', menu: 'Exames', titulo: 'Exames, receitas e recibos', desc: 'Como funcionam exames, receitas, atestados, recibo, reembolso e prontuário no Consultório Kleinert, em Porto Alegre.' },
   { slug: 'conteudos', href: '/conteudos', nome: 'Conteúdos', menu: 'Conteúdos', titulo: 'Orientações gerais de saúde', desc: 'Textos curtos da Dra. Vanessa Kleinert: preparo para a consulta, pressão em casa e sono. Informação geral.' },
   { slug: 'duvidas', href: '/duvidas', nome: 'Dúvidas', menu: 'Dúvidas', titulo: 'Dúvidas sobre a consulta', desc: '33 respostas sobre agendamento, consulta, exames, check-up, pagamento, acesso e privacidade no Consultório Kleinert.' },
