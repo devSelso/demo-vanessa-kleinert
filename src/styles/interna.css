@@ -20,7 +20,7 @@
 .mig ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0; font-size: 14px; color: var(--apoio-claro); }
 .mig li { display: inline-flex; align-items: center; min-height: 44px; }
 .mig li + li::before { content: '›'; margin-inline: 10px; color: var(--agua); }
-.mig a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; margin-inline: -4px; color: #fff; text-underline-offset: 3px; }
+.mig a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-inline: 4px; margin-inline: -4px; color: #fff; text-underline-offset: 3px; }
 .mig [aria-current='page'] { color: var(--apoio-claro); }
 
 /* mini-esfera (SVG estatico, giro lento so em CSS) */
@@ -48,6 +48,7 @@
 .sec--branco { background: #fff; }
 .sec h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 800; letter-spacing: -0.025em; }
 .sec h2 + p, .sec h2 + ul, .sec h2 + ol { margin-top: 16px; }
+.sec h2 + .grid-cartoes, .sec h2 + .faixas { margin-top: 24px; }
 .prosa { max-width: 44em; color: var(--apoio); font-size: 1.06rem; }
 .prosa p + p { margin-top: 14px; }
 .sem-info { color: #596a7b; }
@@ -138,7 +139,8 @@
 @media (max-width: 767px) {
   .int-cab { padding-top: 84px; }
   .int-cab__grade { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .int-cab__grade .ms { order: -1; width: 120px; margin-inline: 0; }
+  .int-cab__grade .ms { order: -1; width: 190px; margin-inline: 0; }
+  .ms__et text { font-size: 12.5px; }
   .grid-cartoes, .duas-col { grid-template-columns: minmax(0, 1fr); }
   .prox { grid-template-columns: minmax(0, 1fr) auto; }
   .prox__r { grid-column: 1 / -1; }

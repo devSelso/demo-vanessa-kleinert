@@ -111,7 +111,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .slot--heroi { aspect-ratio: 1; max-width: 640px; margin-inline: auto; }
 .cena-img { width: 100%; height: auto; transition: opacity 0.8s; }
 html.webgl .cena-img { opacity: 0; }
-.slot--motivos { height: clamp(200px, 30vh, 300px); }
+.slot--motivos { height: clamp(200px, 30vh, 300px); margin-top: 36px; }
 .slot--passos { height: clamp(300px, 56vh, 520px); }
 .slot--cta { height: clamp(220px, 34vh, 320px); margin-bottom: 8px; }
 .slot-canto { position: fixed; right: 18px; bottom: 18px; width: 150px; height: 150px; pointer-events: none; z-index: -1; visibility: hidden; }
@@ -145,7 +145,7 @@ html.webgl canvas.cena { opacity: 1; }
 .contas { display: flex; gap: 28px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--linha); }
 .contas li { display: flex; flex-direction: column; }
 .contas b { font: 800 clamp(2rem, 3vw, 2.6rem)/1 var(--f-titulo); color: var(--agua-escuro); font-variant-numeric: tabular-nums; }
-.contas span { font-size: 13px; color: var(--apoio); margin-top: 6px; max-width: 8em; line-height: 1.3; }
+.contas span { min-height: 2.6em; font-size: 13px; color: var(--apoio); margin-top: 6px; max-width: 8em; line-height: 1.3; }
 .motivos__cartoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; perspective: 1200px; }
 .cartao { position: relative; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 28px 26px 30px; transform-style: preserve-3d; box-shadow: 0 1px 2px rgba(15, 42, 68, 0.04); transition: box-shadow 0.3s, border-color 0.3s; overflow: hidden; }
 .cartao::before { content: ''; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(31, 181, 166, 0.16), transparent 70%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
@@ -164,7 +164,7 @@ html.webgl canvas.cena { opacity: 1; }
 .lista-wrap { margin-top: 44px; position: relative; }
 .lista-wrap::before { content: ''; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 2px; background: rgba(255, 255, 255, 0.14); }
 .lista-wrap .trilha { position: absolute; left: 27px; top: 10px; width: 2px; height: calc(100% - 20px); background: linear-gradient(var(--agua), var(--ambar)); transform: scaleY(0); transform-origin: 50% 0; }
-.passo { display: grid; grid-template-columns: 56px 1fr; gap: 24px; padding: 18px 0 clamp(28px, 7vh, 72px); opacity: 0.5; transition: opacity 0.5s; position: relative; }
+.passo { display: grid; grid-template-columns: 56px 1fr; gap: 24px; padding: 18px 0 clamp(28px, 7vh, 72px); opacity: 0.74; transition: opacity 0.5s; position: relative; }
 .passo.is-ativo { opacity: 1; }
 .passo__n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--noite-2); border: 2px solid rgba(255, 255, 255, 0.2); font: 800 20px var(--f-titulo); transition: background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s; position: relative; z-index: 1; }
 .passo.is-ativo .passo__n { background: var(--ambar); color: var(--noite); border-color: var(--ambar); box-shadow: 0 0 0 8px rgba(242, 184, 75, 0.18); }
@@ -231,7 +231,7 @@ details[open] summary::after { transform: rotate(135deg); background-color: var(
 .rodape p + p { margin-top: 10px; }
 .rodape ul { display: grid; gap: 2px; }
 .rodape li a { display: inline-flex; align-items: center; min-height: 44px; }
-.rodape .btn { color: var(--noite); margin-top: 14px; min-height: 48px; }
+.rodape .btn { color: var(--noite); margin-top: 14px; min-height: 48px; white-space: nowrap; }
 .rodape b { color: #fff; }
 .rodape a { color: #fff; text-underline-offset: 3px; }
 .rodape .btn { text-decoration: none; }
@@ -279,11 +279,13 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
 @media (max-width: 1023px) {
   .heroi__grade, .motivos, .passos__grade, .medica__grade, .onde__grade { grid-template-columns: minmax(0, 1fr); }
   .heroi { padding: 104px 0 56px; min-height: 0; }
-  .slot--heroi { max-width: 420px; }
+  .slot--heroi { max-width: 300px; }
+  html.webgl .cena-img { opacity: 1; }
+  .heroi__cena .legenda { display: none; }
   .motivos__lado, .passos__cena { position: static; }
   .passos__cena { order: -1; }
-  .slot--passos { height: 280px; }
-  .slot--motivos { height: 220px; }
+  .slot--passos, .slot--cta { height: 150px; background: url(/cena-estatica.svg) center / contain no-repeat; }
+  .slot--motivos { display: none; }
   .motivos__cartoes { grid-template-columns: minmax(0, 1fr); }
   .contas { gap: 20px; }
   .so-mouse { display: none; }
@@ -351,3 +353,9 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
 .marca, .marca span, .nav a, .topo__cta, .topo__cta span { white-space: nowrap; }
 .topo__cta { flex: none; }
 @media (min-width: 1440px) { .topo .topo__in { width: min(1360px, 100% - 48px); } }
+
+/* acabamento: quebras e toque */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+.prosa a, .faq__r a, .politica a, .nota-int a { display: inline-block; padding-block: 12px; margin-block: -12px; }
