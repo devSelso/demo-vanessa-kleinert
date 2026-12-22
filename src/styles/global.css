@@ -187,6 +187,11 @@ html.webgl canvas.cena { opacity: 1; }
 .retrato b { visibility: hidden; }
 .retrato:has(.sem-foto) b { visibility: visible; }
 .retrato__a, .retrato__b { z-index: 4; }
+/* com foto: formas atras do retrato (so uma borda aparece) e sem 3D, para o z-index valer */
+.retrato:has(.retrato__foto:not(.sem-foto)) { transform-style: flat; }
+.retrato:has(.retrato__foto:not(.sem-foto)) .retrato__a, .retrato:has(.retrato__foto:not(.sem-foto)) .retrato__b { z-index: 1; }
+.retrato:has(.retrato__foto:not(.sem-foto)) .retrato__a { right: -9%; top: -7%; }
+.retrato:has(.retrato__foto:not(.sem-foto)) .retrato__b { left: -5%; bottom: -4%; }
 .registro { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .registro li { padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-size: 15px; }
 .registro b { font-weight: 700; }
