@@ -29,6 +29,8 @@ menuBtn.addEventListener('click', () => {
   topo.classList.toggle('menu-aberto', abre);
 });
 document.addEventListener('keydown', (e) => e.key === 'Escape' && fechaMenu());
+// fecha ao tocar num item, com ou sem animacoes (movimento reduzido, GSAP ainda nao carregado)
+$$('#menu a').forEach((a) => a.addEventListener('click', fechaMenu));
 
 const barra = $('.progresso');
 let maxRolagem = 1; // scrollHeight - innerHeight, em cache: so muda no resize / ao fim do carregamento

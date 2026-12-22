@@ -28,8 +28,9 @@ export async function iniciar({ celular }) {
 
   /* 1) Worker com OffscreenCanvas */
   if (typeof Worker !== 'undefined' && 'transferControlToOffscreen' in canvas) {
+    let worker = null;
     try {
-      const worker = new Worker(new URL('./scene.worker.js', import.meta.url), { type: 'module' });
+      worker = new Worker(new URL('./scene.worker.js', import.meta.url), { type: 'module' });
 
       const off = canvas.transferControlToOffscreen();
 
@@ -43,13 +44,15 @@ export async function iniciar({ celular }) {
       });
       worker.postMessage({ t: 'init', canvas: off, celular, w: innerWidth, h: innerHeight, dpr: dpr(), nRot, fonte: new URL(interUrl, location.href).href }, [off]);
 
-      await pronto;
+      // tempo limite de 8 s: se o Worker nao responder, cai no plano B
+      await Promise.race([pronto, new Promise((_, ko) => setTimeout(() => ko(new Error('tempo esgotado')), 8000))]);
 
       envia = (m) => worker.postMessage(m);
       limpa = () => worker.postMessage({ t: 'limpa' });
       redimensiona = () => worker.postMessage({ t: 'resize', w: innerWidth, h: innerHeight, dpr: dpr() });
       usouWorker = true;
     } catch {
+      if (worker) worker.terminate(); // encerra o Worker para ele nao segurar o contexto WebGL
       canvas.remove(); // o canvas transferido nao serve mais: cria outro para o plano B
       canvas = novoCanvas();
     }

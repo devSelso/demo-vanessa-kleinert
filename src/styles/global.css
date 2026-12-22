@@ -85,7 +85,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .heroi h1 { font-size: clamp(2.35rem, 5.3vw, 4.7rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; }
 .heroi h1 em { font-style: normal; color: var(--agua); }
 .hw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
-.hw > span { display: inline-block; animation: subir 0.9s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 60ms); }
+.hw > span { display: inline-block; animation: subir 0.9s var(--ease) both; animation-delay: 60ms; }
+.hw > .hw-1 { animation-delay: 130ms; }
+.hw > .hw-2 { animation-delay: 200ms; }
+.hw > .hw-3 { animation-delay: 270ms; }
+.hw > .hw-4 { animation-delay: 340ms; }
+.hw > .hw-5 { animation-delay: 410ms; }
+.hw > .hw-6 { animation-delay: 480ms; }
+.hw > .hw-7 { animation-delay: 550ms; }
 @keyframes subir { from { transform: translateY(105%); } to { transform: none; } }
 .lead { margin-top: 28px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--apoio-claro); max-width: 36em; animation: subir-leve 0.9s var(--ease) 0.5s both; }
 @keyframes subir-leve { from { transform: translateY(18px); } to { transform: none; } }
