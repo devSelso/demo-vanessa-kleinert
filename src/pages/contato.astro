@@ -3,10 +3,16 @@ import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
 import Proximo from '../components/Proximo.astro';
 import Mapa from '../components/MapaIlustrativo.astro';
-import { INFO_REAL, MAPS, waPag } from '../data/site';
+import { MAPS, waPag, clinicaLd } from '../data/site';
 const wa = waPag('Contato');
+const chegar = [
+  ['De carro', 'O prédio tem estacionamento pago no subsolo, com vagas rotativas e acesso direto ao elevador. Há estacionamentos pagos nas ruas próximas.'],
+  ['De ônibus', 'Há paradas de ônibus a poucos quarteirões, nas avenidas próximas ao bairro. Consulte o aplicativo de transporte da sua preferência.'],
+  ['De aplicativo de transporte', 'Informe o endereço e peça para descer na portaria do prédio.'],
+  ['A pé', 'Quem mora ou trabalha no bairro chega a pé em poucos minutos. A portaria fica aberta no horário de atendimento.'],
+] as const;
 ---
-<Interna slug="contato">
+<Interna slug="contato" ld={[clinicaLd]}>
   <CabInterno atual="Contato" selo="Contato" esfera="mapa">
     <h1>Contato e como chegar</h1>
     <p class="abertura">Consultório em Porto Alegre, com hora marcada.</p>
@@ -28,7 +34,12 @@ const wa = waPag('Contato');
     <div class="w contato-grade">
       <div class="contato-card">
         <h2>Consultório em Porto Alegre</h2>
-        <p>Rua Felipe Camarão, 380, sala 904, Rio Branco, Porto Alegre, RS<br />Seg a sex, 8h às 18h, com hora marcada<br />WhatsApp (51) 98213-5882 (da Splash)</p>
+        <dl class="fatos">
+          <dt>Endereço</dt><dd>Rua Felipe Camarão, 380, sala 904, 9º andar, bairro Rio Branco, Porto Alegre, RS. CEP 90035-140.</dd>
+          <dt>Horário de atendimento</dt><dd>Segunda a sexta, 8h às 18h, com hora marcada. Sem atendimento em sábados, domingos e feriados.</dd>
+          <dt>Secretaria (WhatsApp)</dt><dd>Segunda a sexta, 8h às 12h e 13h30 às 18h.</dd>
+          <dt>WhatsApp</dt><dd>(51) 98213-5882 (da Splash)</dd>
+        </dl>
         <div class="contato-botoes">
           <a class="btn btn--ambar" href={wa} data-wa-click="contato-agendar" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
           <a class="btn btn--azul" href={MAPS} target="_blank" rel="noopener">Como chegar</a>
@@ -38,18 +49,43 @@ const wa = waPag('Contato');
     </div>
   </section>
 
-  <section class="sec sec--claro">
+  <section class="sec sec--claro" aria-labelledby="chg-t">
     <div class="w">
-      <h2>Como chegar</h2>
-      <ul class="chegar">
-        <li>Acesso: <span class="sem-info">{INFO_REAL}.</span></li>
-        <li>Estacionamento: <span class="sem-info">{INFO_REAL}.</span></li>
-        <li>Transporte: <span class="sem-info">{INFO_REAL}.</span></li>
-      </ul>
+      <h2 id="chg-t">Como chegar</h2>
+      <dl class="chegar-lista">
+        {chegar.map(([t, d]) => <div class="cart" data-revela><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
     </div>
   </section>
 
   <section class="sec sec--branco">
+    <div class="w duas-col">
+      <div>
+        <h2>Ao chegar</h2>
+        <p class="prosa">Informe o seu nome na portaria e suba ao 9º andar, sala 904. A recepção já tem o seu horário. Pedimos que você chegue com 10 minutos de antecedência na primeira consulta.</p>
+      </div>
+      <div>
+        <h2>Acessibilidade</h2>
+        <p class="prosa">Elevador do prédio, rampa na entrada, porta ampla na sala, banheiro adaptado e atendimento prioritário para idosos, gestantes, pessoas com mobilidade reduzida e pessoas com deficiência. Se você precisa de algum apoio, avise ao agendar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--claro">
+    <div class="w duas-col">
+      <div>
+        <h2>Pagamento</h2>
+        <p class="prosa">O atendimento é particular. O pagamento é feito no dia, por Pix, cartão de débito, cartão de crédito ou dinheiro. O consultório fornece recibo. Os valores não são divulgados no site: pergunte pelo WhatsApp.</p>
+      </div>
+      <div>
+        <h2>Perguntas rápidas</h2>
+        <ul class="lista-ponto">
+          <li>Posso ir com um acompanhante? Pode. Avise ao agendar.</li>
+          <li>Tem wi-fi? Sim, na sala de espera.</li>
+          <li>Aceitam animal de serviço? Sim, cão de assistência é bem-vindo.</li>
+        </ul>
+      </div>
+    </div>
     <div class="w">
       <p class="aviso" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
     </div>

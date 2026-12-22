@@ -2,7 +2,13 @@
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
 import Proximo from '../components/Proximo.astro';
-import { INFO_REAL } from '../data/site';
+const recebe = [
+  ['Receita', 'Emitida depois da avaliação médica, quando fizer sentido para o seu caso. Entregue impressa ou em arquivo.'],
+  ['Pedido de exames', 'Com orientação de preparo, quando houver, como jejum ou horário de coleta.'],
+  ['Atestado', 'Emitido depois de avaliação médica, com os dados necessários.'],
+  ['Encaminhamento', 'Quando o caso pede um especialista, com um resumo para o profissional que vai atender você.'],
+  ['Recibo', 'Fornecido no dia da consulta, com os dados que o plano de saúde costuma pedir para reembolso.'],
+] as const;
 ---
 <Interna slug="exames-e-documentos">
   <CabInterno atual="Exames e documentos" selo="Exames e documentos" esfera="tres">
@@ -25,14 +31,42 @@ import { INFO_REAL } from '../data/site';
         <h2>Recibo e reembolso</h2>
         <p>O atendimento é particular. O consultório fornece recibo. Se o seu plano tem reembolso, quem define se há devolução e como pedir é o plano: confirme com ele antes de agendar.</p>
       </article>
-      <article class="cart" data-revela>
-        <h2>Seus dados e seus documentos</h2>
-        <p>Dados de saúde são sensíveis. Por isso, na mensagem de agendamento, basta dizer que você quer uma consulta. Não envie exames, fotos nem a descrição de sintomas por lá: leve tudo para a consulta. Este site mede visitas sem cookies e sem identificar você.</p>
-        <p class="sem-info">{INFO_REAL}: guarda e entrega de cópia do prontuário.</p>
-      </article>
     </div>
+  </section>
+
+  <section class="sec sec--branco" aria-labelledby="rec-t">
     <div class="w">
-      <p class="nota-int" role="note">Não mande exames nem sintomas na mensagem de agendamento.</p>
+      <h2 id="rec-t">Documentos que você recebe</h2>
+      <ul class="grid-cartoes grid-cartoes--3 docs-lista">
+        {recebe.map(([t, d]) => <li class="cart" data-revela><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--claro" aria-labelledby="trz-t">
+    <div class="w duas-col">
+      <div>
+        <h2 id="trz-t">Documentos que você deve trazer</h2>
+        <ul class="lista-ponto lista-check">
+          <li>Documento oficial com foto.</li>
+          <li>Cartão do plano de saúde, se for pedir reembolso.</li>
+          <li>Exames, laudos e receitas anteriores, mesmo antigos.</li>
+          <li>Cartão de vacinas, se tiver.</li>
+          <li>Lista de remédios e suplementos que usa, com as doses.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Prontuário e cópia dos seus documentos</h2>
+        <p class="prosa">A consulta gera um prontuário, o registro da sua saúde no consultório. Ele fica guardado de forma segura, com acesso restrito à equipe autorizada, pelo prazo que a lei determina. Você pode pedir uma cópia ou um resumo. O pedido é feito na consulta ou pelo WhatsApp, sem enviar dados de saúde por mensagem. Veja a <a href="/privacidade">política de privacidade</a>.</p>
+        <p class="mais"><a href="/privacidade">Política de privacidade</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--branco" aria-labelledby="wpp-t">
+    <div class="w">
+      <h2 id="wpp-t">Dados de saúde pelo WhatsApp</h2>
+      <p class="nota-int" role="note">Para agendar, basta dizer que você quer uma consulta. Não envie exames, fotos nem a descrição de sintomas por lá: leve tudo para a consulta.</p>
     </div>
   </section>
 

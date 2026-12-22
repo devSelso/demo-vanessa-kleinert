@@ -1,0 +1,77 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+import { artigos } from '../data/site';
+const ld = artigos.map((a) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.titulo,
+  inLanguage: 'pt-BR',
+  datePublished: a.data,
+  author: { '@type': 'Person', name: 'Dra. Vanessa Kleinert' },
+}));
+const [a1, a2, a3] = artigos;
+---
+<Interna slug="conteudos" ld={ld}>
+  <CabInterno atual="Conteúdos" selo="Conteúdos" esfera="tres">
+    <h1>Orientações gerais, em português</h1>
+    <p class="abertura">Textos curtos para você chegar à consulta mais tranquilo. São informações gerais, escritas para ajudar na conversa com a médica, e não substituem uma avaliação.</p>
+  </CabInterno>
+
+  <section class="sec sec--claro">
+    <div class="w">
+      <nav aria-label="Índice dos artigos">
+        <ol class="num-lista num-lista--chips">
+          {artigos.map((a) => <li><a href={`#${a.id}`}>{a.titulo.replace(': orientações gerais', '').replace(': o que vale conversar na consulta', '')}</a></li>)}
+        </ol>
+      </nav>
+
+      <article class="artigo" id={a1.id} aria-labelledby={`${a1.id}-t`}>
+        <h2 id={`${a1.id}-t`}>{a1.titulo}</h2>
+        <p class="artigo__meta">Por Dra. Vanessa Kleinert · publicado em <time datetime={a1.data}>{a1.dataTxt}</time> · leitura de {a1.min} minutos</p>
+        <p>Chegar à consulta com algumas informações em mãos ajuda a conversa a render. Veja o que costuma ser útil.</p>
+        <p><b>Anote o que você sente e desde quando.</b> Um caderno ou uma nota no celular bastam. Escreva o que mudou, quando começou e o que você já tentou.</p>
+        <p><b>Leve os remédios.</b> A lista com o nome e a dose, ou as próprias caixas, evita esquecimentos. Inclua vitaminas e suplementos.</p>
+        <p><b>Reúna os exames anteriores.</b> Mesmo os antigos podem ajudar a médica a ver a sua história ao longo do tempo.</p>
+        <p><b>Pense no histórico da família.</b> Doenças que se repetem entre parentes próximos costumam ser parte da conversa.</p>
+        <p><b>Anote as suas dúvidas.</b> Na hora da consulta, é comum esquecer. Uma lista curta ajuda.</p>
+        <p><b>Se você quiser, leve um acompanhante.</b> Uma segunda pessoa pode ajudar a lembrar das orientações.</p>
+        <p><b>Na hora de agendar,</b> diga apenas que quer uma consulta. Os detalhes de saúde ficam para o consultório.</p>
+        <p class="artigo__nota">Conteúdo informativo. Não substitui consulta médica.</p>
+      </article>
+
+      <article class="artigo" id={a2.id} aria-labelledby={`${a2.id}-t`}>
+        <h2 id={`${a2.id}-t`}>{a2.titulo}</h2>
+        <p class="artigo__meta">Por Dra. Vanessa Kleinert · publicado em <time datetime={a2.data}>{a2.dataTxt}</time> · leitura de {a2.min} minutos</p>
+        <p>Algumas pessoas medem a pressão em casa. Se a sua médica pediu ou se você quer acompanhar, estas são orientações gerais.</p>
+        <p><b>Por que algumas pessoas medem em casa.</b> Medidas feitas em casa, em momentos tranquilos, podem dar uma ideia de como a pressão se comporta no dia a dia. A médica decide se isso faz sentido para você.</p>
+        <p><b>Como costuma ser feito.</b> Em geral, costuma-se orientar o seguinte. A médica pode orientar de outro jeito para o seu caso.</p>
+        <ul class="lista-ponto">
+          <li>O aparelho costuma ser de braço, com braçadeira do tamanho do braço.</li>
+          <li>Costuma-se medir sentado, com as costas apoiadas e os pés no chão, depois de alguns minutos de descanso.</li>
+          <li>Costuma-se evitar café, cigarro e exercício nos 30 minutos antes.</li>
+          <li>Costuma-se medir com a bexiga vazia.</li>
+        </ul>
+        <p><b>Durante a medida.</b> Apoie o braço na altura do coração, não fale e respire normalmente.</p>
+        <p><b>Anote.</b> Escreva a data, a hora e os valores. Leve as anotações à consulta.</p>
+        <p><b>Atenção.</b> Um valor isolado costuma dizer pouco. Quem interpreta o conjunto das medidas é a médica. Se você sentir dor forte no peito, falta de ar intensa, fraqueza de um lado do corpo ou dificuldade para falar, procure um pronto atendimento ou ligue 192 (SAMU), sem esperar a consulta.</p>
+        <p class="artigo__nota">Conteúdo informativo. Não substitui consulta médica.</p>
+      </article>
+
+      <article class="artigo" id={a3.id} aria-labelledby={`${a3.id}-t`}>
+        <h2 id={`${a3.id}-t`}>{a3.titulo}</h2>
+        <p class="artigo__meta">Por Dra. Vanessa Kleinert · publicado em <time datetime={a3.data}>{a3.dataTxt}</time> · leitura de {a3.min} minutos</p>
+        <p>Dormir é parte da saúde, e o sono pode ser assunto da consulta. Estas são orientações gerais.</p>
+        <p><b>O que costuma entrar na conversa.</b> Quantas horas você dorme, a que horas deita e acorda, se acorda à noite, se acorda cansado e se faz uso de remédios para dormir.</p>
+        <p><b>Rotina do dia.</b> Horários de refeições, cafeína, telas antes de dormir, atividade física e estresse podem influenciar o sono. Uma observação de alguns dias ajuda a médica a entender o seu padrão.</p>
+        <p><b>Quando vale procurar a consulta.</b> Se o sono está atrapalhando o seu dia há várias semanas, se alguém nota que você ronca muito ou faz pausas na respiração durante o sono, ou se o humor mudou, converse com a médica.</p>
+        <p><b>O que levar.</b> Anotações do seu sono por 7 a 14 dias, se puder, e a lista de remédios que usa.</p>
+        <p><b>Atenção.</b> Não use remédios para dormir sem orientação médica.</p>
+        <p class="artigo__nota">Conteúdo informativo. Não substitui consulta médica.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="conteudos" /></div>
+</Interna>

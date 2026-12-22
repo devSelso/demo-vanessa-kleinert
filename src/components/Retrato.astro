@@ -1,0 +1,11 @@
+---
+// Retrato da medica. Arquivos em /public: medica-retrato.webp (800x1000) e medica-retrato-sm.webp (400x500).
+// Se a imagem nao existir ou falhar, o monograma "VK" continua aparecendo (retrato.js esconde o <img>).
+interface Props { eager?: boolean; classe?: string }
+const { eager = false, classe = '' } = Astro.props;
+---
+<div class={`retrato ${classe}`.trim()}>
+  <b aria-hidden="true">VK</b>
+  <img class="retrato__foto" src="/medica-retrato.webp" srcset="/medica-retrato-sm.webp 480w, /medica-retrato.webp 800w" sizes="(max-width: 1023px) 260px, 320px" width="800" height="1000" alt="Retrato da Dra. Vanessa Kleinert" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  <i class="retrato__a" aria-hidden="true"></i><i class="retrato__b" aria-hidden="true"></i>
+</div>

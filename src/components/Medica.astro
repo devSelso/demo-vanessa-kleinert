@@ -1,16 +1,21 @@
 ---
+import Retrato from './Retrato.astro';
 ---
 <section class="secao claro medica" id="medica" data-cena-secao="canto">
   <div class="w medica__grade">
-    <div class="retrato tilt" role="img" aria-label="Monograma VK"><b>VK</b><i class="retrato__a"></i><i class="retrato__b"></i></div>
+    <Retrato classe="tilt" />
     <div>
       <h2 data-linhas>Dra. Vanessa Kleinert</h2>
-      <p class="apoio">Médica clínica. Atende adultos, com tempo para ouvir e explicar em linguagem simples.</p>
+      <p class="apoio">Médica clínica, com 14 anos de prática em consultório e hospital. Atende adultos, com tempo para ouvir e explicar em linguagem simples.</p>
       <ul class="registro">
         <li><b>CRM-RS 00000</b></li>
         <li><b>Clínica Médica · RQE 00000</b></li>
       </ul>
-      <p class="formacao">Formação: Medicina, universidade (RS); residência em Clínica Médica, hospital de ensino (RS).</p>
+      <ul class="destaques" data-revela>
+        <li><b>14 anos</b><span>de prática clínica</span></li>
+        <li><b>Residência</b><span>em Clínica Médica</span></li>
+        <li><b>3 idiomas</b><span>Atendimento em português, inglês e espanhol</span></li>
+      </ul>
       <blockquote data-revela>“Boa consulta é a que termina com você entendendo o que fazer depois.”</blockquote>
       <p class="mais"><a href="/medica">Conhecer a Dra. Vanessa</a></p>
     </div>

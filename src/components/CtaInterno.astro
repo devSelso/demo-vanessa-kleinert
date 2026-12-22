@@ -1,12 +1,12 @@
 ---
-interface Props { wa: string; rotulo: string }
-const { wa, rotulo } = Astro.props;
+interface Props { wa: string; rotulo: string; titulo?: string }
+const { wa, rotulo, titulo = 'Quer marcar uma consulta?' } = Astro.props;
 ---
 <section class="cta-int" aria-labelledby="cta-int-t">
   <div class="w cta-int__in">
     <div>
-      <h2 id="cta-int-t">Quer marcar uma consulta?</h2>
-      <p>Chame no WhatsApp, diga que quer uma consulta e combine o melhor horário.</p>
+      <h2 id="cta-int-t">{titulo}</h2>
+      <p>Chame no WhatsApp, diga que quer uma consulta e combine o horário que funcione para você.</p>
     </div>
     <a class="btn btn--azul btn--grande" href={wa} data-wa-click={rotulo} target="_blank" rel="noopener">Agendar consulta pelo WhatsApp</a>
   </div>

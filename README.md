@@ -1,6 +1,6 @@
-# Demo: Consultório Kleinert (clínica médica, Porto Alegre)
+# Consultório Kleinert (clínica médica, Porto Alegre)
 
-Landing page de demonstração da Splash Sistemas. Dados fictícios (CRM e RQE `00000`), `noindex`.
+Site institucional da Splash Sistemas, com cena 3D na home. CRM e RQE `00000`, `noindex`.
 Astro, sem tema. Three.js (cena 3D), GSAP + ScrollTrigger e Lenis. Tudo auto-hospedado, sem CDN.
 
 ## Como rodar
@@ -39,10 +39,12 @@ de copyright (`legalComments`).
 ## Desempenho (Lighthouse móvel, build de produção)
 Meta: 90 ou mais. Última medição do Caio: mediana 93 a 100, TBT abaixo de 300 ms.
 
-## Versão institucional (7 páginas)
+## Páginas (9 mais a política de privacidade)
 
-- Home (`/`) com a cena 3D. Internas: `/quando-procurar`, `/consulta`, `/exames-e-documentos`, `/medica`, `/duvidas`, `/contato`.
-- As internas usam `src/layouts/Interna.astro`: sem Three.js, GSAP nem Lenis (só `interna.js` + `menu.js`, cerca de 1 KB gzip). A regra "3D só na home" vem da estrutura, não de `if`.
-- Dados e textos: `src/data/site.ts` (páginas, mensagens de WhatsApp por página, fluxo "Próximo"). Estilos das internas: `src/styles/interna.css`.
+- Home (`/`) com a cena 3D. Internas: `/quando-procurar`, `/consulta`, `/check-up`, `/medica`, `/exames-e-documentos`, `/conteudos`, `/duvidas`, `/contato` e `/privacidade` (só no rodapé).
+- As internas usam `src/layouts/Interna.astro`: sem Three.js, GSAP nem Lenis (só `interna.js`, `menu.js` e `retrato.js`, poucos KB). A regra "3D só na home" vem da estrutura, não de `if`.
+- Dados e textos: `src/data/site.ts` (páginas, 33 perguntas, artigos, mensagens de WhatsApp por página, fluxo "Próximo", JSON-LD de clínica e médica). Estilos das internas: `src/styles/interna.css`.
+- Retrato: `public/medica-retrato.webp` (800x1000) e `public/medica-retrato-sm.webp` (480x600), no componente `Retrato.astro`. Se o arquivo falhar, aparece o monograma "VK".
+- Menu completo (8 links) a partir de 1280 px; abaixo disso, folha de tela cheia.
 - Entradas dos blocos nas internas: CSS puro (`animation-timeline: view()`); troca de página: View Transitions entre documentos (CSS). Ambos desligam em `prefers-reduced-motion`.
-- JSON-LD `BreadcrumbList` usa caminhos relativos (a demo é `noindex`). Em projeto real, definir `site` no `astro.config.mjs` e trocar por URLs absolutas.
+- JSON-LD: `MedicalClinic` e `Physician` (home e Contato), `FAQPage` (Dúvidas), `Article` (Conteúdos) e `BreadcrumbList` com caminhos relativos. Em produção, definir `site` no `astro.config.mjs` e usar URLs absolutas.

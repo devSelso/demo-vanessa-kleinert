@@ -1,0 +1,83 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+const indice = ['Quem somos', 'Que dados tratamos', 'Para que usamos', 'Base legal', 'Com quem compartilhamos', 'Por quanto tempo guardamos', 'Como protegemos', 'Seus direitos', 'Cookies e medição', 'Crianças e adolescentes', 'Mudanças', 'Contato do encarregado'];
+---
+<Interna slug="privacidade">
+  <CabInterno atual="Privacidade" selo="Privacidade" esfera="interrogacao">
+    <h1>Política de privacidade</h1>
+    <p class="cred-int">Atualizada em 22 de dezembro de 2026</p>
+    <p class="abertura">Este texto explica, em português, que dados este site e o consultório tratam, por quê, por quanto tempo e quais são os seus direitos. A política segue a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+  </CabInterno>
+
+  <section class="sec sec--claro">
+    <div class="w politica">
+      <nav aria-label="Índice da política">
+        <ol class="num-lista num-lista--chips">
+          {indice.map((t, i) => <li><a href={`#p${i + 1}`}>{t}</a></li>)}
+        </ol>
+      </nav>
+
+      <section id="p1" class="politica__sec"><h2>1. Quem somos</h2>
+        <p>O controlador dos dados é o Consultório Kleinert, da Dra. Vanessa Kleinert (CRM-RS 00000), com endereço na Rua Felipe Camarão, 380, sala 904, Rio Branco, Porto Alegre, RS, CNPJ 00.000.000/0001-00. O número de WhatsApp deste site é atendido pela Splash Sistemas, empresa que criou o site. As mensagens enviadas a esse número são tratadas pela Splash, que responde por esse tratamento.</p></section>
+
+      <section id="p2" class="politica__sec"><h2>2. Que dados tratamos</h2>
+        <ul class="lista-ponto">
+          <li><b>Ao visitar o site:</b> dados de acesso, como tipo de navegador, página visitada e país, medidos de forma agregada, sem cookies e sem identificar você.</li>
+          <li><b>Ao escrever no WhatsApp deste site:</b> o seu nome, o seu número de telefone e a mensagem que você enviar, tratados pela Splash. Pedimos que você não envie dados de saúde por lá.</li>
+          <li><b>Na consulta:</b> dados pessoais e dados de saúde, como histórico, exames, diagnóstico e receitas. Estes dados são sensíveis e ficam no prontuário.</li>
+          <li><b>Para o recibo:</b> nome, CPF e valor, quando você pede o recibo.</li>
+        </ul></section>
+
+      <section id="p3" class="politica__sec"><h2>3. Para que usamos</h2>
+        <ul class="lista-ponto">
+          <li>Responder a mensagens de agendamento e combinar horários.</li>
+          <li>Realizar a consulta e manter o prontuário, como a ética médica e a lei determinam.</li>
+          <li>Emitir recibo, receita, atestado, encaminhamento e pedidos de exame.</li>
+          <li>Cumprir obrigações legais e regulatórias.</li>
+          <li>Entender, de forma agregada, quantas pessoas visitam o site.</li>
+        </ul>
+        <p>Não usamos seus dados para enviar propaganda sem o seu pedido.</p></section>
+
+      <section id="p4" class="politica__sec"><h2>4. Base legal</h2>
+        <p>Tratamos dados com as bases da LGPD: <b>execução de contrato ou de procedimentos preliminares</b> (agendar e atender), <b>tutela da saúde, em procedimento realizado por profissional de saúde</b> (dados do prontuário), <b>cumprimento de obrigação legal</b> (guarda de prontuário e recibos) e <b>legítimo interesse</b> (medição agregada de visitas, sem identificar você).</p></section>
+
+      <section id="p5" class="politica__sec"><h2>5. Com quem compartilhamos</h2>
+        <p>Não vendemos dados. Compartilhamos apenas o necessário com:</p>
+        <ul class="lista-ponto">
+          <li><b>WhatsApp (Meta):</b> quando você nos escreve, a conversa passa pelo WhatsApp e segue a política dele.</li>
+          <li><b>Provedor de hospedagem e medição de visitas:</b> o site fica em um provedor de hospedagem e mede visitas sem cookies. Esse provedor pode ficar fora do Brasil. Nesse caso, a transferência segue a LGPD.</li>
+          <li><b>Laboratórios e especialistas:</b> só quando você pede ou aceita um exame ou um encaminhamento, e com as informações necessárias.</li>
+          <li><b>Autoridades:</b> quando a lei exigir.</li>
+        </ul></section>
+
+      <section id="p6" class="politica__sec"><h2>6. Por quanto tempo guardamos</h2>
+        <ul class="lista-ponto">
+          <li><b>Conversa pelo WhatsApp deste site:</b> guardada pela Splash por até 12 meses após o último contato. Depois disso, é apagada.</li>
+          <li><b>Prontuário:</b> pelo prazo que a lei determina, que hoje é de no mínimo 20 anos a partir do último registro.</li>
+          <li><b>Recibos:</b> pelo prazo exigido pela legislação fiscal.</li>
+          <li><b>Dados de visitas ao site:</b> só em forma agregada.</li>
+        </ul></section>
+
+      <section id="p7" class="politica__sec"><h2>7. Como protegemos</h2>
+        <p>Usamos acesso restrito, senhas individuais, cópias de segurança e equipamentos atualizados. Só a equipe autorizada acessa o prontuário. Se acontecer um incidente de segurança que possa afetar você, avisaremos você e a Autoridade Nacional de Proteção de Dados (ANPD), como a lei determina.</p></section>
+
+      <section id="p8" class="politica__sec"><h2>8. Seus direitos</h2>
+        <p>A lei garante a você: confirmar que tratamos seus dados, acessar, corrigir, pedir anonimização ou eliminação de dados desnecessários, pedir a portabilidade, saber com quem compartilhamos, retirar o consentimento, quando houver, e reclamar à ANPD. Alguns pedidos têm limites legais: por exemplo, o prontuário não pode ser apagado antes do prazo mínimo de guarda. Você pode pedir uma cópia do seu prontuário. Confirmamos o recebimento do seu pedido logo que o recebemos e damos a resposta completa em até 15 dias.</p></section>
+
+      <section id="p9" class="politica__sec"><h2>9. Cookies e medição</h2>
+        <p>Este site <b>não usa cookies</b> e não tem banner de cookies. Medimos visitas com uma ferramenta que não usa cookies e não identifica você. Não há formulário. O clique no botão do WhatsApp não é medido.</p></section>
+
+      <section id="p10" class="politica__sec"><h2>10. Crianças e adolescentes</h2>
+        <p>O consultório atende adultos. O site não é dirigido a crianças e não coleta dados de menores de forma intencional.</p></section>
+
+      <section id="p11" class="politica__sec"><h2>11. Mudanças</h2>
+        <p>Podemos atualizar esta política. A data da última atualização fica no topo da página.</p></section>
+
+      <section id="p12" class="politica__sec"><h2>12. Contato do encarregado</h2>
+        <p>Para pedir qualquer dos direitos acima ou tirar uma dúvida sobre esta política: pelo WhatsApp do site. A conversa é atendida pela Splash Sistemas, que responde pelo tratamento das mensagens recebidas nesse número.</p></section>
+    </div>
+  </section>
+
+  <div class="prox-area"><div class="w"><a class="prox" href="/" data-revela><span class="prox__r">Fim</span><span class="prox__t"><strong>Voltar ao início</strong></span><span class="prox__seta" aria-hidden="true">→</span></a></div></div>
+</Interna>

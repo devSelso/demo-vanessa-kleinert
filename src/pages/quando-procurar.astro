@@ -24,6 +24,12 @@ const grupos = [
     'Você está há tempo sem ir ao médico e quer retomar.',
   ]],
 ] as const;
+const cronicas = [
+  ['Pressão alta (hipertensão)', 'a pressão arterial fica acima do recomendado de forma repetida. Muitas vezes não dá sintoma. A medida da pressão faz parte da avaliação clínica.', 'medida da pressão, conversa sobre hábitos e histórico da família, revisão dos remédios que você usa e pedido de exames quando fizerem sentido.', 'anotações da pressão medida em casa, se você medir, e a lista dos remédios.'],
+  ['Diabetes', 'condição em que o corpo tem dificuldade de usar o açúcar do sangue. O acompanhamento envolve consultas e exames combinados com a médica.', 'conversa sobre alimentação, atividade física e remédios, exame físico e revisão dos resultados de exames.', 'exames de glicose anteriores, anotações de medidas feitas em casa, se houver, e a lista dos remédios.'],
+  ['Colesterol e gorduras no sangue', 'níveis de gorduras no sangue fora do que se considera adequado. Em geral, são identificadas em exame de sangue.', 'leitura do exame junto com a sua história, a sua idade e os seus hábitos, e conversa sobre os próximos passos.', 'os exames de sangue mais recentes e os anteriores, para comparar ao longo do tempo.'],
+  ['Tireoide', 'a tireoide é uma glândula do pescoço que participa do ritmo do corpo. Alterações são avaliadas com exame físico e exames de sangue.', 'conversa sobre sintomas e histórico, exame físico do pescoço e leitura dos exames, quando houver.', 'exames de tireoide anteriores e os remédios que usa.'],
+] as const;
 ---
 <Interna slug="quando-procurar">
   <CabInterno atual="Quando procurar" selo="Quando procurar" esfera="orbita">
@@ -50,6 +56,34 @@ const grupos = [
       <h2>O que a clínica médica não substitui</h2>
       <p class="prosa">Algumas situações pedem outro tipo de atendimento. Crianças são atendidas pelo pediatra. Quando o seu caso pede um especialista, a Dra. Vanessa indica o profissional adequado ao seu caso. Em emergência, procure um pronto atendimento ou ligue 192 (SAMU).</p>
       <p class="aviso" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
+    </div>
+  </section>
+
+  <section class="sec sec--claro" aria-labelledby="cron-t">
+    <div class="w">
+      <h2 id="cron-t">Condições de longa duração que a Dra. Vanessa acompanha</h2>
+      <p class="prosa">Muitas pessoas procuram o consultório para acompanhar uma condição que dura anos. Abaixo, o que costuma fazer parte do acompanhamento. As informações são gerais: o plano de cada pessoa é definido pela médica, na consulta.</p>
+      <div class="grid-cartoes cron">
+        {cronicas.map(([t, o, c, v]) => (
+          <article class="cart" data-revela>
+            <h3>{t}</h3>
+            <dl class="def">
+              <dt>O que é</dt><dd>{o.charAt(0).toUpperCase() + o.slice(1)}</dd>
+              <dt>O que costuma entrar na consulta</dt><dd>{c.charAt(0).toUpperCase() + c.slice(1)}</dd>
+              <dt>O que você pode trazer</dt><dd>{v.charAt(0).toUpperCase() + v.slice(1)}</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p class="nota-int" role="note">Isto não é uma lista de diagnósticos. Se você tem uma dessas condições ou desconfia de uma, o caminho é a consulta. Cada pessoa precisa de um acompanhamento próprio.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--branco" aria-labelledby="acomp-t">
+    <div class="w">
+      <h2 id="acomp-t">Como funciona um acompanhamento</h2>
+      <p class="prosa">O acompanhamento é combinado entre você e a médica. Depois da primeira consulta, ela indica se e quando você deve voltar, e quais exames levar. Alguns retornos são mais espaçados, outros mais próximos: depende do seu caso. Veja como é a primeira consulta e o retorno em A consulta.</p>
+      <p class="mais"><a href="/consulta#primeira-e-retorno">Primeira consulta e retorno</a></p>
     </div>
   </section>
 

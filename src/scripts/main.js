@@ -2,6 +2,7 @@
 // depois do primeiro quadro, em fatias, para nao criar tarefa longa. A cena 3D (Three.js) entra
 // depois, quando o slot do heroi esta perto da tela e o navegador esta ocioso.
 import { iniciaMenu, fechaMenu } from './menu.js';
+import { iniciaRetrato } from './retrato.js';
 const html = document.documentElement;
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mouseFino = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -17,6 +18,7 @@ const proxQuadro = () => new Promise((ok) => requestAnimationFrame(() => setTime
 /* ---------- cabecalho, menu, barra de progresso (sem ler layout na rolagem) ---------- */
 const topo = $('[data-topo]');
 iniciaMenu();
+iniciaRetrato();
 
 const barra = $('.progresso');
 let maxRolagem = 1; // scrollHeight - innerHeight, em cache: so muda no resize / ao fim do carregamento

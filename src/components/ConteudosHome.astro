@@ -1,0 +1,15 @@
+---
+import { artigos } from '../data/site';
+---
+<section class="secao branco blocos" data-cena-secao="canto" aria-labelledby="cont-t">
+  <div class="w">
+    <h2 id="cont-t" data-linhas>Orientações gerais, em português</h2>
+    <p class="apoio">Textos curtos para você chegar à consulta mais tranquilo. São informações gerais e não substituem uma avaliação médica.</p>
+    <ul class="blocos__cartoes">
+      {artigos.map((a) => (
+        <li class="cartao" data-revela><h3><a class="cartao__link" href={`/conteudos#${a.id}`}>{a.titulo}</a></h3><p>{a.min} min</p></li>
+      ))}
+    </ul>
+    <p class="mais"><a href="/conteudos">Ver os conteúdos</a></p>
+  </div>
+</section>

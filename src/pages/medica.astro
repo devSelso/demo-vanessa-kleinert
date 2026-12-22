@@ -2,32 +2,60 @@
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
 import Proximo from '../components/Proximo.astro';
+import Retrato from '../components/Retrato.astro';
+const marcos = [
+  ['2005', 'Início da graduação em Medicina', 'Entra na faculdade de Medicina, no Rio Grande do Sul.'],
+  ['2011', 'Formatura', 'Conclui o curso e recebe o registro no Conselho Regional de Medicina do RS (CRM-RS 00000).'],
+  ['2012 a 2014', 'Residência em Clínica Médica', 'Dois anos de formação em enfermaria e ambulatório de um hospital de ensino de Porto Alegre.'],
+  ['2015', 'Título de especialista', 'Obtém o título em Clínica Médica (RQE 00000).'],
+  ['2015 a 2018', 'Hospital', 'Trabalha na equipe de clínica médica de um hospital da capital, acompanhando pacientes internados e em ambulatório.'],
+  ['2018', 'Consultório', 'Abre o consultório particular, no bairro Rio Branco.'],
+  ['2021', 'Atualização', 'Faz curso de atualização em hipertensão arterial e diabetes.'],
+  ['2023', 'Comunicação em saúde', 'Curso de comunicação com o paciente, para explicar exames e orientações em linguagem simples.'],
+  ['2025', 'Consultório ampliado', 'Reorganiza o espaço para receber pacientes com mais conforto e acessibilidade.'],
+] as const;
 ---
 <Interna slug="medica">
   <CabInterno atual="A médica" selo="A médica" esfera="monograma">
     <h1>Dra. Vanessa Kleinert</h1>
     <p class="cred-int">CRM-RS 00000 · Clínica Médica, RQE 00000</p>
-    <p class="abertura">Médica clínica. Atende adultos, com tempo para ouvir e explicar em linguagem simples.</p>
+    <p class="abertura">Médica clínica, com 14 anos de prática. Atende adultos, com tempo para ouvir e explicar em linguagem simples.</p>
   </CabInterno>
 
   <section class="sec sec--claro">
     <div class="w id-medica">
-      <div>
-        <div class="retrato" role="img" aria-label="Monograma VK"><b>VK</b><i class="retrato__a"></i><i class="retrato__b"></i></div>
-        <p class="legenda">Retrato: monograma. Nenhuma foto de pessoa é usada nesta demonstração.</p>
-      </div>
+      <Retrato eager={true} />
       <div>
         <ul class="registro">
           <li><b>CRM-RS 00000</b></li>
           <li><b>Clínica Médica · RQE 00000</b></li>
         </ul>
-        <p class="formacao">Formação: Medicina, universidade (RS); residência em Clínica Médica, hospital de ensino (RS).</p>
-        <blockquote class="citacao">“Boa consulta é a que termina com você entendendo o que fazer depois.”</blockquote>
+        <dl class="fatos">
+          <dt>Formação</dt><dd>Medicina em faculdade do Rio Grande do Sul, concluída em 2011. Residência em Clínica Médica em hospital de ensino de Porto Alegre, de 2012 a 2014.</dd>
+          <dt>Título de especialista</dt><dd>Clínica Médica, RQE 00000.</dd>
+          <dt>Experiência</dt><dd>14 anos de prática, entre enfermaria hospitalar e consultório particular.</dd>
+          <dt>Idiomas</dt><dd>Português, inglês e espanhol.</dd>
+          <dt>Atualização</dt><dd>Participa de cursos e congressos de atualização em clínica médica, hipertensão e diabetes.</dd>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="sec sec--branco">
+  <section class="sec sec--branco" aria-labelledby="traj-t">
+    <div class="w">
+      <h2 id="traj-t">Trajetória</h2>
+      <ol class="linha-tempo">
+        {marcos.map(([ano, t, d]) => (
+          <li data-revela>
+            <span class="linha-tempo__ano">{ano}</span>
+            <div class="linha-tempo__cartao"><h3>{t}</h3><p>{d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--claro">
     <div class="w">
       <h2>Como ela atende</h2>
       <div class="grid-cartoes grid-cartoes--3">
@@ -38,10 +66,18 @@ import Proximo from '../components/Proximo.astro';
     </div>
   </section>
 
-  <section class="sec sec--claro">
+  <section class="sec sec--branco">
     <div class="w">
       <h2>Para quem é o atendimento</h2>
       <p class="prosa">Adultos que querem uma avaliação geral, acompanhar uma condição de longa duração, rever exames e receitas ou ter um primeiro passo quando não sabem qual especialista procurar. Para crianças, a indicação é o pediatra.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--claro">
+    <div class="w">
+      <h2>Em uma frase</h2>
+      <blockquote class="citacao">“Boa consulta é a que termina com você entendendo o que fazer depois.”</blockquote>
+      <p class="nota-int" role="note">Informações profissionais: Dra. Vanessa Kleinert, CRM-RS 00000, Clínica Médica, RQE 00000. Diretora técnica do consultório.</p>
     </div>
   </section>
 

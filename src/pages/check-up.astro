@@ -1,0 +1,103 @@
+---
+import Interna from '../layouts/Interna.astro';
+import CabInterno from '../components/CabInterno.astro';
+import Proximo from '../components/Proximo.astro';
+const faixas = [
+  ['18 a 29 anos', [
+    'Hábitos: sono, alimentação, atividade física, uso de álcool e tabaco.',
+    'Saúde mental: estresse, ansiedade, humor.',
+    'Vacinas: revisão do cartão.',
+    'Saúde sexual e prevenção de infecções.',
+    'Histórico da família: condições que se repetem.',
+  ]],
+  ['30 a 44 anos', [
+    'Medida de pressão arterial e peso.',
+    'Hábitos e rotina de trabalho, sono e atividade física.',
+    'Vacinas: revisão do cartão.',
+    'Exames de sangue de rotina, quando a médica entender que fazem sentido.',
+    'Conversa sobre saúde da mulher e do homem, com encaminhamento ao especialista, quando indicado.',
+  ]],
+  ['45 a 59 anos', [
+    'Pressão arterial, glicose e colesterol: conversa sobre exames e acompanhamento.',
+    'Saúde do coração: histórico, hábitos e fatores de risco.',
+    'Rastreamento de câncer: conversa sobre quais exames fazem sentido para o seu histórico, com encaminhamento quando indicado.',
+    'Sono, peso e saúde dos ossos e articulações.',
+    'Revisão dos remédios que você usa.',
+  ]],
+  ['60 anos ou mais', [
+    'Revisão de todos os remédios, para ver se o conjunto faz sentido.',
+    'Pressão arterial, glicose, colesterol e saúde dos rins.',
+    'Memória, sono e humor.',
+    'Visão, audição e risco de queda.',
+    'Vacinas: revisão do cartão e conversa sobre o que a sua idade e o seu histórico pedem.',
+    'Rastreamento: conversa conforme o seu histórico, com encaminhamento quando indicado.',
+  ]],
+] as const;
+---
+<Interna slug="check-up" ctaTitulo="Quer conversar sobre o seu check-up?">
+  <CabInterno atual="Check-up e prevenção" selo="Check-up e prevenção" esfera="orbita">
+    <h1>Check-up e prevenção</h1>
+    <p class="abertura">Cuidar da saúde também é conversar antes de sentir alguma coisa. Esta página mostra, de forma geral, o que costuma ser abordado em cada fase da vida. Quem decide o que faz sentido para você é a médica, na consulta.</p>
+  </CabInterno>
+
+  <section class="sec sec--claro" aria-labelledby="oq-t">
+    <div class="w">
+      <h2 id="oq-t">O que é um check-up</h2>
+      <p class="prosa">Check-up é uma consulta para olhar o conjunto da sua saúde. Ela inclui conversa sobre a sua história, hábitos e histórico da família, exame físico e, quando fizer sentido, exames. Não existe um check-up igual para todos: o que entra depende da sua idade, do seu histórico e do que você já faz.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--branco" aria-labelledby="faixa-t">
+    <div class="w">
+      <h2 id="faixa-t">O que costuma ser conversado em cada faixa etária</h2>
+      <div class="grid-cartoes faixas">
+        {faixas.map(([t, itens], i) => (
+          <article class="cart" data-revela>
+            <span class="cart__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t}</h3>
+            <ul class="lista-ponto">{itens.map((x) => <li>{x}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p class="nota-int" role="note">Estas listas são apenas orientação geral sobre temas de conversa. Elas não são recomendação de exame. Cada pessoa tem um caminho próprio, definido pela médica.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--claro" aria-labelledby="como-t">
+    <div class="w duas-col">
+      <div>
+        <h2 id="como-t">Como funciona o check-up no consultório</h2>
+        <ol class="num-lista">
+          <li>Você agenda uma consulta, pelo WhatsApp, e diz que quer um check-up.</li>
+          <li>Traz os exames e documentos que já tem.</li>
+          <li>A médica conversa, examina e explica o que faz sentido para o seu caso.</li>
+          <li>Se houver pedido de exames, você os faz onde preferir e volta para ver os resultados, conforme combinado.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>O que levar</h2>
+        <ul class="lista-ponto lista-check">
+          <li>Exames anteriores, mesmo antigos.</li>
+          <li>Lista de remédios e suplementos.</li>
+          <li>Cartão de vacinas, se tiver.</li>
+          <li>Informações sobre doenças na família.</li>
+          <li>Suas dúvidas anotadas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--branco" aria-labelledby="nao-t">
+    <div class="w">
+      <h2 id="nao-t">O que um check-up não é</h2>
+      <ul class="lista-ponto">
+        <li>Não é uma garantia de que está tudo bem para sempre.</li>
+        <li>Não é uma lista fixa de exames para todos.</li>
+        <li>Não substitui o pronto atendimento quando há sintomas de urgência.</li>
+      </ul>
+      <p class="aviso" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
+    </div>
+  </section>
+
+  <div class="prox-area"><Proximo slug="check-up" /></div>
+</Interna>

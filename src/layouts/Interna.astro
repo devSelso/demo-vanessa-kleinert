@@ -9,8 +9,8 @@ import CtaInterno from '../components/CtaInterno.astro';
 import { paginas, pag, waPag } from '../data/site';
 
 // Layout das paginas internas: SEM cena 3D, SEM GSAP, SEM Lenis. So menu e cabecalho (JS < 10 KB).
-interface Props { slug: string }
-const { slug } = Astro.props;
+interface Props { slug: string; ld?: object[]; ctaTitulo?: string }
+const { slug, ld = [], ctaTitulo } = Astro.props;
 const p = pag(slug);
 const wa = waPag(p.nome);
 const migalhas = {
@@ -37,13 +37,14 @@ const migalhas = {
     <meta property="og:description" content={p.desc} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(migalhas)} />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
   <body class="interna">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <Cabecalho atual={p.href} wa={wa} waRotulo={`cabecalho-${slug}`} />
     <main id="conteudo">
       <slot />
-      <CtaInterno wa={wa} rotulo={`cta-${slug}`} />
+      <CtaInterno wa={wa} rotulo={`cta-${slug}`} titulo={ctaTitulo} />
     </main>
     <Rodape wa={wa} waRotulo={`rodape-${slug}`} />
     <div class="barra-wa"><a class="btn btn--ambar" href={wa} data-wa-click={`barra-${slug}`} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>

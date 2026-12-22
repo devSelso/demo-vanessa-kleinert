@@ -1,14 +1,16 @@
 // Paginas internas: so o essencial (menu, cabecalho ao rolar, barra fixa do celular).
 // Sem Three.js, GSAP nem Lenis. As entradas dos blocos sao CSS puro (animation-timeline).
 import { iniciaMenu } from './menu.js';
+import { iniciaRetrato } from './retrato.js';
 const $ = (s, r = document) => r.querySelector(s);
 const topo = $('[data-topo]');
 iniciaMenu();
+iniciaRetrato();
 
 /* cabecalho: fundo ao rolar; no celular some ao descer e volta ao subir */
 let ultimo = 0;
 let espera = false;
-const celular = matchMedia('(max-width: 1099px)');
+const celular = matchMedia('(max-width: 1279px)');
 function pinta() {
   espera = false;
   const y = scrollY;

@@ -176,12 +176,17 @@ html.webgl canvas.cena { opacity: 1; }
 
 /* medica */
 .medica__grade { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.retrato { position: relative; aspect-ratio: 1; max-width: 380px; width: 100%; border-radius: 36px; background: linear-gradient(150deg, var(--noite-2), var(--noite) 70%); display: grid; place-items: center; box-shadow: 0 40px 70px -30px rgba(15, 42, 68, 0.6); transform-style: preserve-3d; }
+.retrato { position: relative; aspect-ratio: 4 / 5; max-width: 380px; width: 100%; border-radius: 36px; background: linear-gradient(150deg, var(--noite-2), var(--noite) 70%); display: grid; place-items: center; box-shadow: 0 40px 70px -30px rgba(15, 42, 68, 0.6); transform-style: preserve-3d; }
 .retrato b { font: 800 clamp(4rem, 9vw, 7rem)/1 var(--f-titulo); color: #fff; letter-spacing: -0.05em; transform: translateZ(60px); }
 .retrato__a, .retrato__b { position: absolute; border-radius: 50%; }
 .retrato__a { width: 46%; height: 46%; right: -8%; top: -8%; background: var(--agua); opacity: 0.9; transform: translateZ(30px); mix-blend-mode: normal; z-index: -0; filter: none; }
 .retrato__b { width: 18%; height: 18%; left: 10%; bottom: 10%; background: var(--ambar); transform: translateZ(90px); }
 .retrato b { position: relative; z-index: 2; }
+.retrato__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; z-index: 3; }
+.retrato__foto.sem-foto { display: none; }
+.retrato b { visibility: hidden; }
+.retrato:has(.sem-foto) b { visibility: visible; }
+.retrato__a, .retrato__b { z-index: 4; }
 .registro { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .registro li { padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-size: 15px; }
 .registro b { font-weight: 700; }
@@ -227,8 +232,8 @@ details[open] summary::after { transform: rotate(135deg); background-color: var(
 .rodape .btn { text-decoration: none; }
 @media (max-width: 1023px) { .rodape__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 640px) { .rodape__cols { grid-template-columns: minmax(0, 1fr); } }
-.rodape__demo a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; margin-inline: -6px; }
-.rodape__demo { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: #9fb2c5; }
+.rodape__credito a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; margin-inline: -6px; }
+.rodape__credito { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: #9fb2c5; }
 
 .barra-wa { display: none; position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(15, 42, 68, 0.9) 40%); }
 .barra-wa .btn { width: 100%; }
@@ -247,7 +252,7 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
 .cursor.is-rotulo .cursor__pt { opacity: 0; }
 
 /* ---------- responsivo ---------- */
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
   .nav { position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: flex-start; gap: 2px; background: var(--noite); padding: 96px 24px 32px; display: none; margin: 0; overflow-y: auto; overscroll-behavior: contain; }
   .nav.is-aberto { display: flex; }
   .nav a { font: 600 22px/1.2 var(--f-titulo); min-height: 56px; padding: 12px 16px; border-radius: 16px; color: #fff; }
@@ -265,7 +270,7 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
   .topo.is-rolou { backdrop-filter: none; background: rgba(15, 42, 68, 0.97); }
   html.menu-on { overflow: hidden; }
 }
-@media (min-width: 1100px) { .nav__fim { display: none; } }
+@media (min-width: 1280px) { .nav__fim { display: none; } }
 @media (max-width: 1023px) {
   .heroi__grade, .motivos, .passos__grade, .medica__grade, .onde__grade { grid-template-columns: minmax(0, 1fr); }
   .heroi { padding: 104px 0 56px; min-height: 0; }
@@ -281,7 +286,7 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
   .slot-canto { display: none; }
   .retrato { max-width: 260px; }
 }
-@media (min-width: 1100px) and (max-width: 1240px) { .nav a { padding-inline: 9px; font-size: 14px; } .topo__in { gap: 14px; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .nav a { padding-inline: 8px; font-size: 14.5px; } .nav { gap: 2px; } .topo__in { gap: 16px; } }
 @media (max-width: 420px) { .marca__pre { display: none; } }
 @media (max-width: 520px) {
   body { font-size: 16px; }
@@ -321,3 +326,19 @@ html.cursor-on .cursor { display: block; position: fixed; left: 0; top: 0; z-ind
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 150ms; }
 }
+
+/* ---------- home: destaques da medica e blocos novos ---------- */
+.destaques { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.destaques li { flex: 1 1 150px; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--linha); border-top: 3px solid var(--agua); }
+.destaques b { display: block; font: 800 1.25rem/1.1 var(--f-titulo); color: var(--noite); }
+.destaques span { display: block; margin-top: 6px; font-size: 14px; color: var(--apoio); line-height: 1.35; }
+.blocos h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); max-width: 18em; }
+.blocos__cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.blocos__cartoes .cartao { padding: 24px 24px 26px; }
+.blocos__cartoes .cartao h3 { font-size: 1.15rem; }
+.cartao__link { text-decoration: none; }
+.cartao__link::after { content: ''; position: absolute; inset: 0; }
+.blocos__2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chips li { padding: 14px 24px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); border-bottom: 3px solid var(--agua); font: 700 1.05rem var(--f-titulo); }
+@media (max-width: 1023px) { .blocos__cartoes { grid-template-columns: minmax(0, 1fr); } .blocos__2 { grid-template-columns: minmax(0, 1fr); } }

@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Demo de portfolio: noindex, sem sitemap. Tudo auto-hospedado (CSP 'self').
+// Site institucional: noindex, sem sitemap. Tudo auto-hospedado (CSP self).
 export default defineConfig({
   output: 'static',
   trailingSlash: 'never',

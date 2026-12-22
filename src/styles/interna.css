@@ -153,3 +153,89 @@
 }
 .prosa + .aviso, .prosa + .contato-botoes { margin-top: 28px; }
 .passos3 + .prosa { margin-top: 22px; }
+
+/* ---------- institucional ampliado ---------- */
+.def { margin: 16px 0 0; display: grid; gap: 4px; }
+.def dt { font: 700 12px var(--f-titulo); letter-spacing: 0.1em; text-transform: uppercase; color: var(--agua-escuro); margin-top: 12px; }
+.def dd { margin: 0; color: var(--apoio); }
+.cron .cart h3 { font-size: 1.3rem; }
+.nota-int { margin-top: 32px; }
+.fatos { margin: 22px 0 0; display: grid; gap: 14px; }
+.fatos dt { font: 700 12px var(--f-titulo); letter-spacing: 0.1em; text-transform: uppercase; color: var(--agua-escuro); }
+.fatos dd { margin: 2px 0 0; color: var(--apoio); max-width: 36em; }
+.contato-card .fatos { margin-top: 18px; }
+.id-medica .retrato { max-width: 340px; }
+.retrato--grande { max-width: 380px; }
+
+/* consultorio */
+.ambientes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+.ambientes .cart h3 { font-size: 1.12rem; margin-top: 14px; }
+.ambientes__ico { fill: none; stroke: var(--agua-escuro); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; padding: 12px; box-sizing: content-box; width: 28px; height: 28px; border-radius: 14px; background: rgba(31, 181, 166, 0.12); }
+.equipe { margin-top: 26px; }
+.pr .cart h3 { font-size: 1.35rem; }
+
+/* linha do tempo (so CSS) */
+.linha-tempo { position: relative; margin-top: 34px; display: grid; gap: 22px; padding-left: 34px; }
+.linha-tempo::before { content: ''; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: linear-gradient(var(--agua), var(--ambar)); }
+.linha-tempo li { position: relative; }
+.linha-tempo li::before { content: ''; position: absolute; left: -34px; top: 6px; width: 21px; height: 21px; border-radius: 50%; background: #fff; border: 4px solid var(--agua); }
+.linha-tempo li:last-child::before { border-color: var(--ambar); }
+.linha-tempo__ano { display: inline-block; font: 800 14px var(--f-titulo); letter-spacing: 0.06em; color: var(--agua-escuro); margin-bottom: 8px; }
+.linha-tempo__cartao { background: var(--gelo); border: 1px solid var(--linha); border-radius: 18px; padding: 18px 22px 20px; }
+.linha-tempo__cartao h3 { font-size: 1.12rem; letter-spacing: -0.01em; }
+.linha-tempo__cartao p { margin-top: 6px; color: var(--apoio); }
+@media (min-width: 1024px) {
+  .linha-tempo { padding-left: 0; gap: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; }
+  .linha-tempo::before { left: 50%; margin-left: -1.5px; }
+  .linha-tempo li { padding-bottom: 28px; }
+  .linha-tempo li:nth-child(odd) { grid-column: 1; text-align: right; }
+  .linha-tempo li:nth-child(even) { grid-column: 2; margin-top: 60px; margin-bottom: -60px; }
+  .linha-tempo li::before { top: 8px; }
+  .linha-tempo li:nth-child(odd)::before { left: auto; right: -42px; }
+  .linha-tempo li:nth-child(even)::before { left: -42px; }
+  .linha-tempo li:nth-child(odd) .linha-tempo__cartao { text-align: left; }
+}
+
+/* check-up, listas numeradas e indices */
+.faixas .cart h3 { font-size: 1.45rem; }
+.num-lista { counter-reset: n; display: grid; gap: 14px; margin-top: 18px; }
+.num-lista li { counter-increment: n; position: relative; padding-left: 52px; color: var(--apoio); min-height: 36px; }
+.num-lista li::before { content: counter(n); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ambar); color: var(--noite); font: 800 15px var(--f-titulo); }
+.num-lista--chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 clamp(28px, 4vw, 44px); }
+.num-lista--chips li { padding: 0; min-height: 0; }
+.num-lista--chips li::before { display: none; }
+.num-lista--chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--linha); font-weight: 600; font-size: 15px; text-decoration: none; counter-increment: none; }
+.num-lista--chips a:hover { border-color: var(--agua); }
+.num-lista--chips li { counter-increment: n; }
+.num-lista--chips a::before { content: counter(n) '. '; color: var(--agua-escuro); margin-right: 6px; font-weight: 700; }
+
+/* duvidas */
+.faq-grupo__n { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding-inline: 8px; margin-left: 8px; border-radius: 999px; background: rgba(31, 181, 166, 0.14); color: var(--agua-escuro); font: 700 14px var(--f-titulo); vertical-align: middle; }
+.faq__r a, .prosa a { color: var(--agua-escuro); text-underline-offset: 3px; }
+.docs-lista { margin: 26px 0 0; }
+
+/* contato */
+.chegar-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 26px 0 0; }
+.chegar-lista dt { font: 700 1.15rem var(--f-titulo); letter-spacing: -0.01em; }
+.chegar-lista dd { margin: 8px 0 0; color: var(--apoio); }
+
+/* conteudos */
+.artigo { max-width: 46em; margin-top: clamp(36px, 5vw, 60px); padding: clamp(24px, 4vw, 40px); background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); scroll-margin-top: 96px; }
+.artigo h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.artigo__meta { margin-top: 12px; font-size: 14px; color: #566a7d; }
+.artigo p, .artigo ul { margin-top: 16px; color: var(--apoio); font-size: 1.04rem; }
+.artigo b { color: var(--noite); }
+.artigo__nota { padding-top: 16px; border-top: 1px solid var(--linha); font-size: 14px !important; font-weight: 600; color: #566a7d !important; }
+
+/* politica */
+.politica { max-width: 52em; }
+.politica__sec { margin-top: clamp(28px, 4vw, 44px); scroll-margin-top: 96px; }
+.politica__sec h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+.politica__sec p, .politica__sec ul { margin-top: 12px; color: var(--apoio); }
+.politica__sec b { color: var(--noite); }
+
+@media (max-width: 1023px) {
+  .ambientes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chegar-lista { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) { .ambientes { grid-template-columns: minmax(0, 1fr); } }
