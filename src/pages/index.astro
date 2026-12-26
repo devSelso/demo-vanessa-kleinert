@@ -1,14 +1,10 @@
 ---
 import Institucional from '../layouts/Institucional.astro';
-import Topo from '../components/home/Topo.astro';
-import Pe from '../components/home/Pe.astro';
-import { WA, MAPS, artigos, duvidas } from '../data/site';
+import { TITULO, clinicaLd, WA, MAPS, artigos, duvidas } from '../data/site';
 import { formacao, areas, etapas, consultorio } from '../data/home';
+const desc = 'Dra. Vanessa Kleinert, médica clínica em Porto Alegre. Atendimento particular de adultos, com hora marcada, no bairro Rio Branco.';
 ---
-<Institucional>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <Topo />
-  <main id="conteudo">
+<Institucional titulo={TITULO} desc={desc} ld={[clinicaLd]}>
     <section class="heroi">
       <div class="heroi__texto">
         <h1>Dra. Vanessa Kleinert</h1>
@@ -95,16 +91,4 @@ import { formacao, areas, etapas, consultorio } from '../data/home';
         </div>
       </div>
     </section>
-
-    <section class="secao areia final" aria-labelledby="t-agendar">
-      <div class="w final__in">
-        <div>
-          <h2 id="t-agendar">Agendamento</h2>
-          <p>As consultas são marcadas pelo WhatsApp, em horário comercial.</p>
-        </div>
-        <a class="btn" href={WA} data-wa-click="final" target="_blank" rel="noopener">Agendar consulta</a>
-      </div>
-    </section>
-  </main>
-  <Pe />
 </Institucional>

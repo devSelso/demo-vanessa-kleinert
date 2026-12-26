@@ -1,9 +1,7 @@
 ---
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
-import Proximo from '../components/Proximo.astro';
-import { faq, semTags, waPag } from '../data/site';
-const wa = waPag('Dúvidas');
+import { faq, semTags } from '../data/site';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -12,42 +10,36 @@ const faqLd = {
 };
 ---
 <Interna slug="duvidas" ld={[faqLd]}>
-  <CabInterno atual="Dúvidas" selo="Dúvidas" esfera="interrogacao">
-    <h1>Dúvidas comuns</h1>
-    <p class="abertura">As perguntas que aparecem antes de marcar a consulta, por assunto. Se a sua não estiver aqui, chame no WhatsApp.</p>
+  <CabInterno atual="Dúvidas">
+    <h1>Dúvidas frequentes</h1>
+    <p class="abertura">Respostas sobre agendamento, consulta, exames, pagamento, acesso e privacidade.</p>
   </CabInterno>
 
   <section class="sec sec--branco">
-    <div class="w">
+    <div class="w indice-e-texto">
       <nav aria-label="Assuntos">
-        <ul class="faq-idx">
+        <ul class="indice">
           {faq.map((g) => <li><a href={'#' + g.id}>{g.t}</a></li>)}
         </ul>
       </nav>
+      <div>
       {faq.map((g) => (
         <section class="faq-grupo" id={g.id} aria-labelledby={g.id + '-t'}>
-          <h2 id={g.id + '-t'}>{g.t} <span class="faq-grupo__n" aria-hidden="true">{g.itens.length}</span><span class="sr"> ({g.itens.length} perguntas)</span></h2>
+          <h2 id={g.id + '-t'}>{g.t}</h2>
           <div class="faq">
             {g.itens.map(([q, r]) => (
               <details>
                 <summary>{q}</summary>
-                <div class="faq__r"><p set:html={r} /></div>
+                <p set:html={r} />
               </details>
             ))}
           </div>
         </section>
       ))}
       <p class="mais"><a href="/privacidade">Ler a política de privacidade completa</a></p>
+      </div>
     </div>
   </section>
 
-  <section class="sec sec--claro">
-    <div class="w">
-      <h2>Não achou a sua dúvida?</h2>
-      <p class="prosa">Chame no WhatsApp e pergunte como agendar.</p>
-      <p class="contato-botoes"><a class="btn btn--azul" href={wa} data-wa-click="duvidas-bloco" target="_blank" rel="noopener">Agendar consulta pelo WhatsApp</a></p>
-    </div>
-  </section>
 
-  <div class="prox-area"><Proximo slug="duvidas" /></div>
 </Interna>

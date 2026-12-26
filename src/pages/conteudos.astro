@@ -1,7 +1,6 @@
 ---
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
-import Proximo from '../components/Proximo.astro';
 import { artigos } from '../data/site';
 const ld = artigos.map((a) => ({
   '@context': 'https://schema.org',
@@ -17,18 +16,19 @@ const ld = artigos.map((a) => ({
 const [a1, a2, a3] = artigos;
 ---
 <Interna slug="conteudos" ld={ld}>
-  <CabInterno atual="Conteúdos" selo="Conteúdos" esfera="tres">
-    <h1>Orientações gerais, em português</h1>
-    <p class="abertura">Textos curtos para você chegar à consulta mais tranquilo. São informações gerais, escritas para ajudar na conversa com a médica, e não substituem uma avaliação.</p>
+  <CabInterno atual="Orientações">
+    <h1>Orientações gerais</h1>
+    <p class="abertura">Textos sobre o preparo para a consulta, a medida da pressão e o sono. São informações gerais e não substituem uma avaliação médica.</p>
   </CabInterno>
 
-  <section class="sec sec--claro">
-    <div class="w">
+  <section class="sec sec--branco">
+    <div class="w indice-e-texto">
       <nav aria-label="Índice dos artigos">
-        <ol class="num-lista num-lista--chips">
+        <ol class="indice">
           {artigos.map((a) => <li><a href={`#${a.id}`}>{a.titulo.replace(': orientações gerais', '').replace(': o que vale conversar na consulta', '')}</a></li>)}
         </ol>
       </nav>
+      <div>
 
       <article class="artigo" id={a1.id} aria-labelledby={`${a1.id}-t`}>
         <h2 id={`${a1.id}-t`}>{a1.titulo}</h2>
@@ -73,8 +73,8 @@ const [a1, a2, a3] = artigos;
         <p><b>Atenção.</b> Não use remédios para dormir sem orientação médica.</p>
         <p class="artigo__nota">Conteúdo informativo. Não substitui consulta médica.</p>
       </article>
+      </div>
     </div>
   </section>
 
-  <div class="prox-area"><Proximo slug="conteudos" /></div>
 </Interna>

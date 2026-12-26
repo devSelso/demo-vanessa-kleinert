@@ -16,49 +16,17 @@ export const CRED = 'Dra. Vanessa Kleinert · CRM-RS 104385 · Clínica Médica,
 // Paginas internas. Ordem = ordem do menu. "privacidade" fica so no rodape.
 export type Pagina = { slug: string; href: string; nome: string; menu: string; titulo: string; desc: string; noMenu?: boolean };
 export const paginas: Pagina[] = [
-  { slug: 'quando-procurar', href: '/quando-procurar', nome: 'Quando procurar', menu: 'Quando procurar', titulo: 'Quando procurar a clínica médica', desc: 'Motivos de consulta de clínica médica em Porto Alegre e acompanhamento de pressão, diabetes, colesterol e tireoide.' },
+  { slug: 'quando-procurar', href: '/quando-procurar', nome: 'Atendimento', menu: 'Atendimento', titulo: 'Quando procurar a clínica médica', desc: 'Motivos de consulta de clínica médica em Porto Alegre e acompanhamento de pressão, diabetes, colesterol e tireoide.' },
   { slug: 'consulta', href: '/consulta', nome: 'A consulta', menu: 'A consulta', titulo: 'Como é a consulta de clínica médica', desc: 'Como funciona a consulta com a Dra. Vanessa Kleinert: primeira consulta, retorno, o que levar e como é o consultório.' },
   { slug: 'check-up', href: '/check-up', nome: 'Check-up e prevenção', menu: 'Check-up', titulo: 'Check-up e prevenção em Porto Alegre', desc: 'O que costuma ser conversado em um check-up por faixa etária, como agendar e o que levar. Informação geral, sem substituir consulta.' },
   { slug: 'medica', href: '/medica', nome: 'A médica', menu: 'A médica', titulo: 'Dra. Vanessa Kleinert · Clínica Médica, RQE 71204', desc: 'Dra. Vanessa Kleinert, CRM-RS 104385, Clínica Médica, RQE 71204. Formação, trajetória e forma de atender em Porto Alegre.' },
   { slug: 'exames-e-documentos', href: '/exames-e-documentos', nome: 'Exames e documentos', menu: 'Exames', titulo: 'Exames, receitas e recibos', desc: 'Como funcionam exames, receitas, atestados, recibo, reembolso e prontuário no Consultório Kleinert, em Porto Alegre.' },
-  { slug: 'conteudos', href: '/conteudos', nome: 'Conteúdos', menu: 'Conteúdos', titulo: 'Orientações gerais de saúde', desc: 'Textos curtos da Dra. Vanessa Kleinert: preparo para a consulta, pressão em casa e sono. Informação geral.' },
+  { slug: 'conteudos', href: '/conteudos', nome: 'Orientações', menu: 'Orientações', titulo: 'Orientações gerais de saúde', desc: 'Textos curtos da Dra. Vanessa Kleinert: preparo para a consulta, pressão em casa e sono. Informação geral.' },
   { slug: 'duvidas', href: '/duvidas', nome: 'Dúvidas', menu: 'Dúvidas', titulo: 'Dúvidas sobre a consulta', desc: '33 respostas sobre agendamento, consulta, exames, check-up, pagamento, acesso e privacidade no Consultório Kleinert.' },
   { slug: 'contato', href: '/contato', nome: 'Contato', menu: 'Contato', titulo: 'Contato e como chegar', desc: 'Endereço, horário, estacionamento, acessibilidade e como agendar no Consultório Kleinert, em Porto Alegre.' },
   { slug: 'privacidade', href: '/privacidade', nome: 'Privacidade', menu: 'Privacidade', noMenu: true, titulo: 'Política de privacidade', desc: 'Como o Consultório Kleinert trata dados pessoais e de saúde, por quanto tempo guarda e quais são os seus direitos (LGPD).' },
 ];
 export const pag = (slug: string) => paginas.find((p) => p.slug === slug)!;
-
-// Cartao "Proximo" (fluxo de leitura): quem vem depois e a frase aprovada
-export const proximo: Record<string, { slug: string; nome: string; frase: string } | null> = {
-  'quando-procurar': { slug: 'consulta', nome: 'A consulta', frase: ': veja o que acontece, passo a passo.' },
-  consulta: { slug: 'check-up', nome: 'Check-up e prevenção', frase: ': o que se conversa em cada faixa etária.' },
-  'check-up': { slug: 'exames-e-documentos', nome: 'Exames e documentos', frase: ': como funcionam exames, receitas e recibos.' },
-  'exames-e-documentos': { slug: 'medica', nome: 'A médica', frase: ': conheça a Dra. Vanessa.' },
-  medica: { slug: 'conteudos', nome: 'Conteúdos', frase: ': orientações gerais, em português.' },
-  conteudos: { slug: 'duvidas', nome: 'Dúvidas', frase: ': respostas para o que mais perguntam antes de agendar.' },
-  duvidas: { slug: 'contato', nome: 'Contato e onde fica', frase: '.' },
-  contato: null,
-  privacidade: null,
-};
-
-// o menu: paginas de conteudo (sem a de privacidade)
-export const nav = paginas.filter((p) => !p.noMenu).map((p) => [p.href, p.menu] as const);
-
-export const motivos = [
-  ['Sintoma sem endereço', 'Você sente algo e não sabe se é caso de cardiologista, endocrinologista ou outro. A consulta ajuda a organizar isso.'],
-  ['Avaliação geral', 'Conversa sobre o seu momento, histórico e hábitos, com exame físico e solicitação de exames quando fizerem sentido.'],
-  ['Acompanhamento', 'Pressão, glicose, colesterol e outras condições crônicas, com retornos combinados conforme o seu caso.'],
-  ['Exames na mão', 'Você trouxe resultados e quer entender o que eles dizem junto com a sua história.'],
-  ['Receitas e documentos', 'Renovação de receitas, atestados e encaminhamentos, depois de avaliação médica.'],
-  ['Segunda opinião', 'Você já passou por outros médicos e quer rever o conjunto com calma.'],
-] as const;
-
-export const passos = [
-  ['Conversa', 'A Dra. Vanessa ouve sua história: o que sente, desde quando, o que já tentou e que remédios usa.'],
-  ['Exame físico', 'Medida de pressão, ausculta e o exame que fizer sentido para o motivo da consulta.'],
-  ['Exames, se precisar', 'Só quando ajudam a esclarecer o caso. Nem toda consulta termina com pedido de exame.'],
-  ['Combinado final', 'Você sai entendendo o que foi encontrado e quais são os próximos passos, inclusive um encaminhamento, se for o caso.'],
-] as const;
 
 // 3 perguntas da home (as 33 ficam em /duvidas)
 export const duvidas = [
@@ -127,9 +95,6 @@ export const artigos = [
   { id: 'pressao', titulo: 'Medir a pressão em casa: orientações gerais', data: '2026-11-24', dataTxt: '24 de novembro de 2026', min: 4 },
   { id: 'sono', titulo: 'Sono e rotina: o que vale conversar na consulta', data: '2026-12-08', dataTxt: '8 de dezembro de 2026', min: 3 },
 ] as const;
-
-// palavras da peca 3D (so palavras, sem alerta)
-export const queixas = ['cansaço', 'pressão', 'exames', 'receita', 'dor de cabeça'];
 
 // Dados estruturados (Physician e MedicalClinic) para a home e o Contato
 export const clinicaLd = {

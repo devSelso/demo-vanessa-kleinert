@@ -1,10 +1,7 @@
 ---
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
-import Proximo from '../components/Proximo.astro';
-import Mapa from '../components/MapaIlustrativo.astro';
-import { MAPS, waPag, clinicaLd } from '../data/site';
-const wa = waPag('Contato');
+import { MAPS, clinicaLd } from '../data/site';
 const chegar = [
   ['De carro', 'O prédio tem estacionamento pago no subsolo, com vagas rotativas e acesso direto ao elevador. Há estacionamentos pagos nas ruas próximas.'],
   ['De ônibus', 'Há paradas de ônibus a poucos quarteirões, nas avenidas próximas ao bairro. Consulte o aplicativo de transporte da sua preferência.'],
@@ -13,47 +10,40 @@ const chegar = [
 ] as const;
 ---
 <Interna slug="contato" ld={[clinicaLd]}>
-  <CabInterno atual="Contato" selo="Contato" esfera="mapa">
+  <CabInterno atual="Contato">
     <h1>Contato e como chegar</h1>
-    <p class="abertura">Consultório em Porto Alegre, com hora marcada.</p>
+    <p class="abertura">Consultório no bairro Rio Branco, em Porto Alegre.</p>
   </CabInterno>
 
-  <section class="sec sec--claro">
-    <div class="w">
-      <h2>Como agendar, em 3 passos</h2>
-      <ol class="passos3">
-        <li data-revela>Chame no WhatsApp e diga que quer uma consulta.</li>
-        <li data-revela>Receba os horários disponíveis, em horário comercial.</li>
-        <li data-revela>Confirme o horário e leve documento e exames anteriores no dia.</li>
-      </ol>
-      <p class="prosa">Não é preciso contar sintomas na mensagem. Os detalhes ficam para a consulta.</p>
-    </div>
-  </section>
-
   <section class="sec sec--branco">
-    <div class="w contato-grade">
-      <div class="contato-card">
-        <h2>Consultório em Porto Alegre</h2>
-        <dl class="fatos">
-          <dt>Endereço</dt><dd>Rua Felipe Camarão, 380, sala 904, 9º andar, bairro Rio Branco, Porto Alegre, RS. CEP 90035-140.</dd>
-          <dt>Horário de atendimento</dt><dd>Segunda a sexta, 8h às 18h, com hora marcada. Sem atendimento em sábados, domingos e feriados.</dd>
-          <dt>Secretaria (WhatsApp)</dt><dd>Segunda a sexta, 8h às 12h e 13h30 às 18h.</dd>
-          <dt>WhatsApp</dt><dd>(51) 98213-5882 (da Splash)</dd>
+    <div class="w duas-col">
+      <div>
+        <h2>Endereço e horários</h2>
+        <dl class="ficha">
+          <div><dt>Endereço</dt><dd>Rua Felipe Camarão, 380, sala 904, 9º andar, bairro Rio Branco, Porto Alegre, RS. <span class="nb">CEP 90035-140.</span></dd></div>
+          <div><dt>Atendimento</dt><dd>Segunda a sexta, das 8h às 18h, com hora marcada. Sem atendimento em sábados, domingos e feriados.</dd></div>
+          <div><dt>Secretaria</dt><dd>Segunda a sexta, das 8h às 12h e das 13h30 às 18h.</dd></div>
+          <div><dt>WhatsApp</dt><dd>(51) 98213-5882 (da Splash)</dd></div>
         </dl>
-        <div class="contato-botoes">
-          <a class="btn btn--ambar" href={wa} data-wa-click="contato-agendar" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
-          <a class="btn btn--azul" href={MAPS} target="_blank" rel="noopener">Como chegar</a>
-        </div>
+        <p class="depois"><a class="link" href={MAPS} target="_blank" rel="noopener">Ver no mapa</a></p>
       </div>
-      <Mapa />
+      <div>
+        <h2>Como agendar</h2>
+        <ol class="num-lista">
+          <li>Chame no WhatsApp e diga que quer uma consulta.</li>
+          <li>Receba os horários disponíveis, em horário comercial.</li>
+          <li>Confirme o horário e leve documento e exames anteriores no dia.</li>
+        </ol>
+        <p class="prosa depois">Não é preciso contar sintomas na mensagem. Os detalhes ficam para a consulta.</p>
+      </div>
     </div>
   </section>
 
   <section class="sec sec--claro" aria-labelledby="chg-t">
-    <div class="w">
+    <div class="w lado">
       <h2 id="chg-t">Como chegar</h2>
-      <dl class="chegar-lista">
-        {chegar.map(([t, d]) => <div class="cart" data-revela><dt>{t}</dt><dd>{d}</dd></div>)}
+      <dl class="ficha">
+        {chegar.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
       </dl>
     </div>
   </section>
@@ -78,7 +68,7 @@ const chegar = [
         <p class="prosa">O atendimento é particular. O pagamento é feito no dia, por Pix, cartão de débito, cartão de crédito ou dinheiro. O consultório fornece recibo. Os valores não são divulgados no site: pergunte pelo WhatsApp.</p>
       </div>
       <div>
-        <h2>Perguntas rápidas</h2>
+        <h2>Outras informações</h2>
         <ul class="lista-ponto">
           <li>Posso ir com um acompanhante? Pode. Avise ao agendar.</li>
           <li>Tem wi-fi? Sim, na sala de espera.</li>
@@ -87,9 +77,8 @@ const chegar = [
       </div>
     </div>
     <div class="w">
-      <p class="aviso" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
+      <p class="aviso" role="note">Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</p>
     </div>
   </section>
 
-  <div class="prox-area"><Proximo slug="contato" /></div>
 </Interna>

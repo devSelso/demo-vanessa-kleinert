@@ -1,18 +1,17 @@
 ---
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
-import Proximo from '../components/Proximo.astro';
 const passos = [
   ['Conversa', 'A Dra. Vanessa ouve a sua história: o que você sente, desde quando, o que já tentou e que remédios usa. É o momento de contar o que você achar importante, mesmo que pareça pouco.'],
   ['Exame físico', 'Medida de pressão, ausculta e o exame que fizer sentido para o motivo da consulta. Se algo for necessário, ela explica o que vai fazer antes de fazer.'],
-  ['Exames, se precisar', 'Só quando ajudam a esclarecer o caso. Nem toda consulta termina com pedido de exame.'],
-  ['Combinado final', 'Você sai entendendo o que foi encontrado e quais são os próximos passos, inclusive um encaminhamento, se for o caso.'],
+  ['Exames, se necessário', 'Só quando ajudam a esclarecer o caso. Nem toda consulta termina com pedido de exame.'],
+  ['Orientação', 'O paciente sai entendendo o que foi encontrado e quais são os próximos passos, inclusive um encaminhamento, se for o caso.'],
 ] as const;
 const primeira = [
   'Duração: cerca de 50 minutos.',
   'Conversa mais longa, porque a médica precisa conhecer a sua história: queixas, doenças anteriores, cirurgias, remédios, alergias e casos de saúde na família.',
   'Exame físico e, se fizer sentido, pedido de exames.',
-  'No fim, você sai com o combinado: o que foi observado e o que vem depois.',
+  'No fim, a médica explica o que observou e combina os próximos passos.',
   'Traga: documento com foto, exames e laudos anteriores, lista de remédios e suas dúvidas anotadas.',
 ];
 const retorno = [
@@ -22,53 +21,33 @@ const retorno = [
   'Para marcar: pelo WhatsApp, informando que é retorno. As condições do retorno são informadas na hora de agendar.',
   'Traga: os exames pedidos, as anotações que você fez e os remédios em uso.',
 ];
-// [titulo, texto, icone]
 const ambientes = [
-  ['Entrada e recepção', 'Recepção com atendimento por hora marcada. Você é recebido pelo nome, com hora marcada.', 'porta'],
-  ['Sala de espera', 'Oito lugares, água e café, wi-fi e revistas. Poucos pacientes agendados por horário, para a sala não ficar cheia.', 'sofa'],
-  ['Consultório', 'Sala fechada, com mesa de conversa, maca, balança, esfigmomanômetro (aparelho de medir a pressão) e estetoscópio. Tudo higienizado entre uma consulta e outra.', 'mesa'],
-  ['Sala de coleta e procedimentos simples', 'Espaço para medidas e curativos simples. Exames de sangue e imagem são feitos em laboratórios e clínicas de sua escolha.', 'cruz'],
-  ['Privacidade', 'Consulta com a porta fechada. Os prontuários ficam guardados e só a equipe autorizada tem acesso.', 'cadeado'],
-  ['Acessibilidade', 'Elevador do prédio, rampa na entrada, porta ampla, banheiro adaptado e atendimento prioritário para idosos, gestantes e pessoas com mobilidade reduzida.', 'acesso'],
+  ['Entrada e recepção', 'Atendimento com hora marcada.'],
+  ['Sala de espera', 'Oito lugares, água e café, wi-fi e revistas. Poucos pacientes agendados por horário, para a sala não ficar cheia.'],
+  ['Consultório', 'Sala fechada, com mesa de conversa, maca, balança, esfigmomanômetro (aparelho de medir a pressão) e estetoscópio. Tudo higienizado entre uma consulta e outra.'],
+  ['Sala de coleta e procedimentos simples', 'Espaço para medidas e curativos simples. Exames de sangue e imagem são feitos em laboratórios e clínicas de sua escolha.'],
+  ['Privacidade', 'Consulta com a porta fechada. Os prontuários ficam guardados e só a equipe autorizada tem acesso.'],
+  ['Acessibilidade', 'Elevador do prédio, rampa na entrada, porta ampla, banheiro adaptado e atendimento prioritário para idosos, gestantes e pessoas com mobilidade reduzida.'],
 ] as const;
-const ic: Record<string, string> = {
-  porta: 'M6 3h9v18H6zM15 8h3v13M11 12v2',
-  sofa: 'M4 11a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6H4zM6 17v3M18 17v3M4 14h16',
-  mesa: 'M3 9h18M5 9v11M19 9v11M9 5h6',
-  cruz: 'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',
-  cadeado: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z',
-  acesso: 'M12 4a1.6 1.6 0 1 0 0 .01M12 8v6h5l2 5M12 14a5 5 0 1 0 4 8',
-};
 ---
 <Interna slug="consulta">
-  <CabInterno atual="A consulta" selo="A consulta" esfera="linha">
+  <CabInterno atual="A consulta">
     <h1>Como é a consulta</h1>
-    <p class="abertura">Você sabe o que vai acontecer antes de chegar.</p>
-    <p class="abertura">Esta página mostra cada etapa, o que levar e o que acontece depois.</p>
+    <p class="abertura">As etapas da consulta e do retorno, o que levar e como é o consultório.</p>
   </CabInterno>
 
-  <section class="secao escuro dark passos passos--int">
-    <div class="w passos__grade">
-      <div class="passos__texto">
-        <h2>A primeira consulta, passo a passo</h2>
-        <div class="lista-wrap">
-          <span class="trilha" aria-hidden="true"></span>
-          <ol class="lista-passos">
-            {passos.map(([t, d], i) => (
-              <li class="passo is-ativo" data-passo={i}>
-                <span class="passo__n"><b>{i + 1}</b></span>
-                <div><h3>{t}</h3><p>{d}</p></div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+  <section class="sec sec--branco">
+    <div class="w lado">
+      <h2>A primeira consulta</h2>
+      <ol class="num-lista num-lista--h">
+        {passos.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
     </div>
   </section>
 
   <section class="sec sec--claro">
     <div class="w duas-col">
-      <div class="cart" data-revela>
+      <div class="cart">
         <h2>Antes de vir</h2>
         <ul class="lista-ponto lista-check">
           <li>Documento com foto.</li>
@@ -78,7 +57,7 @@ const ic: Record<string, string> = {
           <li>Se quiser, um acompanhante. Pode vir uma pessoa com você; avise ao agendar.</li>
         </ul>
       </div>
-      <div class="cart" data-revela>
+      <div class="cart">
         <h2>Depois da consulta</h2>
         <ul class="lista-ponto">
           <li>Receita ou pedido de exames, quando a médica entender que fazem sentido para o seu caso.</li>
@@ -90,14 +69,14 @@ const ic: Record<string, string> = {
   </section>
 
   <section class="sec sec--branco" id="primeira-e-retorno" aria-labelledby="pr-t">
-    <div class="w">
-      <h2 id="pr-t">Primeira consulta e retorno</h2>
-      <div class="duas-col pr">
-        <article class="cart" data-revela>
+    <div class="w lado">
+      <h2 id="pr-t">Duração e retorno</h2>
+      <div class="itens">
+        <article class="cart">
           <h3>Primeira consulta</h3>
           <ul class="lista-ponto">{primeira.map((t) => <li>{t}</li>)}</ul>
         </article>
-        <article class="cart" data-revela>
+        <article class="cart">
           <h3>Retorno</h3>
           <ul class="lista-ponto">{retorno.map((t) => <li>{t}</li>)}</ul>
         </article>
@@ -107,13 +86,12 @@ const ic: Record<string, string> = {
   </section>
 
   <section class="sec sec--claro" id="consultorio" aria-labelledby="cons-t">
-    <div class="w">
-      <h2 id="cons-t">Como é o consultório</h2>
+    <div class="w lado">
+      <h2 id="cons-t">O consultório</h2>
       <p class="prosa">O consultório fica no 9º andar de um prédio comercial no bairro Rio Branco, em Porto Alegre. Foi organizado para o atendimento ser calmo e privado.</p>
-      <ul class="ambientes">
-        {ambientes.map(([t, d, i]) => (
-          <li class="cart" data-revela>
-            <svg class="ambientes__ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d={ic[i]} /></svg>
+      <ul class="itens">
+        {ambientes.map(([t, d]) => (
+          <li class="cart">
             <h3>{t}</h3>
             <p>{d}</p>
           </li>
@@ -124,11 +102,10 @@ const ic: Record<string, string> = {
   </section>
 
   <section class="sec sec--branco">
-    <div class="w">
+    <div class="w lado">
       <h2>Pagamento e recibo</h2>
       <p class="prosa">O atendimento é particular. O pagamento é feito no dia, por Pix, cartão de débito, cartão de crédito ou dinheiro. O consultório fornece recibo. Os valores não são divulgados no site: pergunte pelo WhatsApp. Veja mais em <a href="/exames-e-documentos">Exames e documentos</a>.</p>
     </div>
   </section>
 
-  <div class="prox-area"><Proximo slug="consulta" /></div>
 </Interna>

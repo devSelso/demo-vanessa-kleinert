@@ -1,8 +1,6 @@
 ---
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
-import Proximo from '../components/Proximo.astro';
-import Retrato from '../components/Retrato.astro';
 const marcos = [
   ['2005', 'Início da graduação em Medicina', 'Entra na faculdade de Medicina, no Rio Grande do Sul.'],
   ['2011', 'Formatura', 'Conclui o curso e recebe o registro no Conselho Regional de Medicina do RS (CRM-RS 104385).'],
@@ -16,39 +14,36 @@ const marcos = [
 ] as const;
 ---
 <Interna slug="medica">
-  <CabInterno atual="A médica" selo="A médica" esfera="monograma">
+  <CabInterno atual="A médica">
     <h1>Dra. Vanessa Kleinert</h1>
-    <p class="cred-int">CRM-RS 104385 · Clínica Médica, RQE 71204</p>
-    <p class="abertura">Médica clínica, com 14 anos de prática. Atende adultos, com tempo para ouvir e explicar em linguagem simples.</p>
+    <p class="abertura">Médica clínica, com residência em Clínica Médica e 14 anos de prática entre hospital e consultório.</p>
   </CabInterno>
 
   <section class="sec sec--claro">
     <div class="w id-medica">
-      <Retrato eager={true} />
+      <img class="retrato" src="/medica-retrato.webp" width="800" height="1000" alt="Dra. Vanessa Kleinert à mesa do consultório" fetchpriority="high" decoding="async" />
       <div>
-        <ul class="registro">
-          <li><b>CRM-RS 104385</b></li>
-          <li><b>Clínica Médica · RQE 71204</b></li>
-        </ul>
-        <dl class="fatos">
-          <dt>Formação</dt><dd>Medicina em faculdade do Rio Grande do Sul, concluída em 2011. Residência em Clínica Médica em hospital de ensino de Porto Alegre, de 2012 a 2014.</dd>
-          <dt>Título de especialista</dt><dd>Clínica Médica, RQE 71204.</dd>
-          <dt>Experiência</dt><dd>14 anos de prática, entre enfermaria hospitalar e consultório particular.</dd>
-          <dt>Idiomas</dt><dd>Português, inglês e espanhol.</dd>
-          <dt>Atualização</dt><dd>Participa de cursos e congressos de atualização em clínica médica, hipertensão e diabetes.</dd>
+        <h2>Formação e experiência</h2>
+        <dl class="ficha">
+          <div><dt>Formação</dt><dd>Medicina em faculdade do Rio Grande do Sul, concluída em 2011. Residência em Clínica Médica em hospital de ensino de Porto Alegre, de 2012 a 2014.</dd></div>
+          
+          <div><dt>Experiência</dt><dd>14 anos de prática, entre enfermaria hospitalar e consultório particular.</dd></div>
+          <div><dt>Idiomas</dt><dd>Português, inglês e espanhol.</dd></div>
+          <div><dt>Atualização</dt><dd>Participa de cursos e congressos de atualização em clínica médica, hipertensão e diabetes.</dd></div>
+          <div><dt>Registro</dt><dd>CRM-RS 104385. Clínica Médica, RQE 71204. Diretora técnica do consultório.</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
   <section class="sec sec--branco" aria-labelledby="traj-t">
-    <div class="w">
+    <div class="w lado">
       <h2 id="traj-t">Trajetória</h2>
       <ol class="linha-tempo">
         {marcos.map(([ano, t, d]) => (
-          <li data-revela>
+          <li>
             <span class="linha-tempo__ano">{ano}</span>
-            <div class="linha-tempo__cartao"><h3>{t}</h3><p>{d}</p></div>
+            <div><h3>{t}</h3><p>{d}</p></div>
           </li>
         ))}
       </ol>
@@ -56,30 +51,20 @@ const marcos = [
   </section>
 
   <section class="sec sec--claro">
-    <div class="w">
-      <h2>Como ela atende</h2>
-      <div class="grid-cartoes grid-cartoes--3">
-        <article class="cart" data-revela><h3>Ouve primeiro.</h3><p>A consulta começa pela sua história.</p></article>
-        <article class="cart" data-revela><h3>Explica com calma.</h3><p>Termos técnicos vêm com explicação em português, na mesma frase.</p></article>
-        <article class="cart" data-revela><h3>Combina o próximo passo com você.</h3><p>Exames, retornos e encaminhamentos são conversados, e não apenas entregues.</p></article>
+    <div class="w lado">
+      <h2>Como é o atendimento</h2>
+      <div class="itens">
+        <article class="cart"><h3>Escuta</h3><p>A consulta começa pela história do paciente.</p></article>
+        <article class="cart"><h3>Explicação</h3><p>Os termos técnicos vêm acompanhados de uma explicação simples.</p></article>
+        <article class="cart"><h3>Próximos passos</h3><p>Exames, retornos e encaminhamentos são conversados com o paciente.</p></article>
       </div>
     </div>
   </section>
 
   <section class="sec sec--branco">
-    <div class="w">
+    <div class="w lado">
       <h2>Para quem é o atendimento</h2>
-      <p class="prosa">Adultos que querem uma avaliação geral, acompanhar uma condição de longa duração, rever exames e receitas ou ter um primeiro passo quando não sabem qual especialista procurar. Para crianças, a indicação é o pediatra.</p>
+      <p class="prosa">Adultos que buscam avaliação geral, acompanhamento de uma condição de longa duração, revisão de exames e receitas ou orientação sobre qual especialista procurar. Para crianças, a indicação é o pediatra.</p>
     </div>
   </section>
-
-  <section class="sec sec--claro">
-    <div class="w">
-      <h2>Em uma frase</h2>
-      <blockquote class="citacao">“Boa consulta é a que termina com você entendendo o que fazer depois.”</blockquote>
-      <p class="nota-int" role="note">Informações profissionais: Dra. Vanessa Kleinert, CRM-RS 104385, Clínica Médica, RQE 71204. Diretora técnica do consultório.</p>
-    </div>
-  </section>
-
-  <div class="prox-area"><Proximo slug="medica" /></div>
 </Interna>

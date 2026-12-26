@@ -1,16 +1,17 @@
 ---
-import { WA } from '../../data/site';
 import { menuHome } from '../../data/home';
+interface Props { atual?: string; wa: string; rotulo: string }
+const { atual, wa, rotulo } = Astro.props;
 ---
 <div class="tarja"><div class="w"><span>Rua Felipe Camarão, 380, Rio Branco, Porto Alegre</span><span>Segunda a sexta, das 8h às 18h</span></div></div>
 <header class="topo" data-topo data-desk="1080">
   <div class="w topo__in">
-    <a class="marca" href="#conteudo" aria-label="Dra. Vanessa Kleinert, início"><b>Dra. Vanessa Kleinert</b><span>Clínica médica</span></a>
+    <a class="marca" href={atual ? '/' : '#conteudo'} aria-label="Dra. Vanessa Kleinert, início"><b>Dra. Vanessa Kleinert</b><span>Clínica médica</span></a>
     <nav class="nav" id="menu" aria-label="Principal">
-      {menuHome.map(([h, t]) => <a href={h}>{t}</a>)}
-      <a class="btn nav__cta" href={WA} data-wa-click="menu" target="_blank" rel="noopener">Agendar consulta</a>
+      {menuHome.map(([h, t]) => <a href={h} aria-current={atual === h ? 'page' : undefined}>{t}</a>)}
+      <a class="btn nav__cta" href={wa} data-wa-click={`menu-${rotulo}`} target="_blank" rel="noopener">Agendar consulta</a>
     </nav>
-    <a class="btn btn--linha topo__cta" href={WA} data-wa-click="cabecalho" target="_blank" rel="noopener">Agendar consulta</a>
+    <a class="btn btn--linha topo__cta" href={wa} data-wa-click={`cabecalho-${rotulo}`} target="_blank" rel="noopener">Agendar consulta</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
   </div>
 </header>

@@ -1,7 +1,6 @@
 ---
 import Interna from '../layouts/Interna.astro';
 import CabInterno from '../components/CabInterno.astro';
-import Proximo from '../components/Proximo.astro';
 const faixas = [
   ['18 a 29 anos', [
     'Hábitos: sono, alimentação, atividade física, uso de álcool e tabaco.',
@@ -34,26 +33,25 @@ const faixas = [
   ]],
 ] as const;
 ---
-<Interna slug="check-up" ctaTitulo="Quer conversar sobre o seu check-up?">
-  <CabInterno atual="Check-up e prevenção" selo="Check-up e prevenção" esfera="orbita">
+<Interna slug="check-up">
+  <CabInterno atual="Check-up e prevenção">
     <h1>Check-up e prevenção</h1>
-    <p class="abertura">Cuidar da saúde também é conversar antes de sentir alguma coisa. Esta página mostra, de forma geral, o que costuma ser abordado em cada fase da vida. Quem decide o que faz sentido para você é a médica, na consulta.</p>
+    <p class="abertura">O que costuma ser abordado em cada fase da vida, de forma geral. Quem decide o que faz sentido para cada paciente é a médica, na consulta.</p>
   </CabInterno>
 
   <section class="sec sec--claro" aria-labelledby="oq-t">
-    <div class="w">
+    <div class="w lado">
       <h2 id="oq-t">O que é um <span class="nb">check-up</span></h2>
       <p class="prosa">Check-up é uma consulta para olhar o conjunto da sua saúde. Ela inclui conversa sobre a sua história, hábitos e histórico da família, exame físico e, quando fizer sentido, exames. Não existe um check-up igual para todos: o que entra depende da sua idade, do seu histórico e do que você já faz.</p>
     </div>
   </section>
 
   <section class="sec sec--branco" aria-labelledby="faixa-t">
-    <div class="w">
-      <h2 id="faixa-t">O que costuma ser conversado em cada faixa etária</h2>
-      <div class="grid-cartoes faixas">
-        {faixas.map(([t, itens], i) => (
-          <article class="cart" data-revela>
-            <span class="cart__n">{String(i + 1).padStart(2, '0')}</span>
+    <div class="w lado">
+      <h2 id="faixa-t">Temas por faixa etária</h2>
+      <div class="itens">
+        {faixas.map(([t, itens]) => (
+          <article class="cart">
             <h3>{t}</h3>
             <ul class="lista-ponto">{itens.map((x) => <li>{x}</li>)}</ul>
           </article>
@@ -66,7 +64,7 @@ const faixas = [
   <section class="sec sec--claro" aria-labelledby="como-t">
     <div class="w duas-col">
       <div>
-        <h2 id="como-t">Como funciona o <span class="nb">check-up</span> no consultório</h2>
+        <h2 id="como-t">Como funciona</h2>
         <ol class="num-lista">
           <li>Você agenda uma consulta, pelo WhatsApp, e diz que quer um check-up.</li>
           <li>Traz os exames e documentos que já tem.</li>
@@ -88,16 +86,15 @@ const faixas = [
   </section>
 
   <section class="sec sec--branco" aria-labelledby="nao-t">
-    <div class="w">
-      <h2 id="nao-t">O que um <span class="nb">check-up</span> não é</h2>
+    <div class="w lado">
+      <h2 id="nao-t">Limites do <span class="nb">check-up</span></h2>
       <ul class="lista-ponto">
         <li>Não é uma garantia de que está tudo bem para sempre.</li>
         <li>Não é uma lista fixa de exames para todos.</li>
         <li>Não substitui o pronto atendimento quando há sintomas de urgência.</li>
       </ul>
-      <p class="aviso" role="note"><b aria-hidden="true">!</b><span>Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</span></p>
+      <p class="aviso" role="note">Procure um pronto atendimento, e não esta página, se tiver dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo, dificuldade para falar ou febre alta que não cede. Em emergência, ligue 192 (SAMU).</p>
     </div>
   </section>
 
-  <div class="prox-area"><Proximo slug="check-up" /></div>
 </Interna>
