@@ -1,0 +1,25 @@
+---
+import { paginas } from '../../data/site';
+---
+<footer class="rodape">
+  <div class="w">
+    <div class="rodape__topo">
+      <div>
+        <p class="rodape__nome">Dra. Vanessa Kleinert</p>
+        <p>Médica, CRM-RS 104385<br />Clínica Médica, RQE 71204<br />Diretora técnica do consultório</p>
+      </div>
+      <div>
+        <p>Rua Felipe Camarão, 380, sala 904<br />Rio Branco, Porto Alegre, RS<br />CEP 90035-140</p>
+      </div>
+      <nav aria-label="Páginas do site">
+        <ul>
+          {paginas.map((p) => <li><a href={p.href}>{p.noMenu ? 'Política de privacidade' : p.nome}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="rodape__legal">
+      <p>Este site é informativo e não substitui consulta médica. Não usa cookies, não tem formulário e não coleta dados de saúde. Ao clicar no WhatsApp, você fala com a Splash Sistemas, que criou este site, e a conversa segue a política do WhatsApp.</p>
+      <p>Site criado pela <a href="https://splashsistemas.com.br">Splash Sistemas</a>.</p>
+    </div>
+  </div>
+</footer>

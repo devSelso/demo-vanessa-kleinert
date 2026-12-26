@@ -1,0 +1,31 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-sans-3';
+import '../styles/institucional.css';
+import { TITULO, clinicaLd } from '../data/site';
+const desc = 'Dra. Vanessa Kleinert, médica clínica em Porto Alegre. Atendimento particular de adultos, com hora marcada, no bairro Rio Branco.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{TITULO}</title>
+    <meta name="description" content={desc} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={TITULO} />
+    <meta property="og:description" content={desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(clinicaLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { iniciaMenu } from '../scripts/menu.js';
+      iniciaMenu();
+    </script>
+  </body>
+</html>

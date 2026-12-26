@@ -1,41 +1,110 @@
 ---
-import Base from '../layouts/Base.astro';
-import Cabecalho from '../components/Cabecalho.astro';
-import Heroi from '../components/Heroi.astro';
-import Faixa from '../components/Faixa.astro';
-import Motivos from '../components/Motivos.astro';
-import Passos from '../components/Passos.astro';
-import Medica from '../components/Medica.astro';
-import Duvidas from '../components/Duvidas.astro';
-import Onde from '../components/Onde.astro';
-import Consultorio from '../components/Consultorio.astro';
-import CheckupHome from '../components/CheckupHome.astro';
-import ConteudosHome from '../components/ConteudosHome.astro';
-import Documentos from '../components/Documentos.astro';
-import CtaFinal from '../components/CtaFinal.astro';
-import Rodape from '../components/Rodape.astro';
-import { WA } from '../data/site';
+import Institucional from '../layouts/Institucional.astro';
+import Topo from '../components/home/Topo.astro';
+import Pe from '../components/home/Pe.astro';
+import { WA, MAPS, artigos, duvidas } from '../data/site';
+import { formacao, areas, etapas, consultorio } from '../data/home';
 ---
-<Base>
+<Institucional>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <div class="progresso" aria-hidden="true"></div>
-  <Cabecalho />
+  <Topo />
   <main id="conteudo">
-    <Heroi />
-    <Faixa />
-    <Motivos />
-    <Passos />
-    <Medica />
-    <Duvidas />
-    <Onde />
-    <Consultorio />
-    <CheckupHome />
-    <ConteudosHome />
-    <Documentos />
-    <CtaFinal />
+    <section class="heroi">
+      <div class="heroi__texto">
+        <h1>Dra. Vanessa Kleinert</h1>
+        <p class="heroi__esp">Clínica médica em Porto Alegre</p>
+        <p class="lead">Médica clínica, com residência em Clínica Médica e 14 anos de prática. Atende adultos em consultório particular, no bairro Rio&nbsp;Branco.</p>
+        <p class="acoes">
+          <a class="btn" href={WA} data-wa-click="heroi" target="_blank" rel="noopener">Agendar consulta</a>
+          <a class="link" href="#medica">Conhecer a médica</a>
+        </p>
+      </div>
+      <div class="heroi__foto">
+        <img src="/medica-retrato.webp" width="800" height="1000" alt="Dra. Vanessa Kleinert sentada à mesa do consultório, de jaleco branco" fetchpriority="high" decoding="async" />
+      </div>
+    </section>
+
+    <section class="secao" id="medica" aria-labelledby="t-medica">
+      <div class="w duas">
+        <div class="texto">
+          <h2 id="t-medica">Sobre a médica</h2>
+          <p>A Dra. Vanessa Kleinert trabalhou na equipe de clínica médica de um hospital de Porto Alegre, com pacientes internados e de ambulatório. Em 2018, abriu o consultório no bairro Rio Branco, onde atende adultos.</p>
+          <p>Na consulta, ela ouve primeiro, explica com calma e em linguagem simples, e combina com o paciente os próximos passos.</p>
+          <p><a class="link" href="/medica">Ver a trajetória completa</a></p>
+        </div>
+        <dl class="ficha">
+          {formacao.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="secao areia" aria-labelledby="t-areas">
+      <div class="w">
+        <div class="cab">
+          <h2 id="t-areas">Áreas de atendimento</h2>
+          <p>A clínica médica cuida da saúde do adulto de forma ampla e acompanha o paciente ao longo do tempo.</p>
+        </div>
+        <ul class="areas">
+          {areas.map(([t, d, h]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}
+        </ul>
+        <p class="aviso" role="note"><b>Em caso de emergência</b>, como dor forte no peito, falta de ar intensa, desmaio ou dificuldade para falar, procure um pronto atendimento ou ligue 192 (SAMU).</p>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="t-consulta">
+      <div class="w">
+        <div class="cab">
+          <h2 id="t-consulta">Como é a consulta</h2>
+          <p>A primeira consulta leva cerca de 50 minutos, e o retorno, cerca de 30.</p>
+        </div>
+        <ol class="etapas">
+          {etapas.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+        <p class="levar"><b>O que levar:</b> documento, exames e laudos anteriores e a lista dos remédios em uso. <a class="link" href="/consulta">Saiba mais sobre a consulta</a></p>
+      </div>
+    </section>
+
+    <section class="secao verde" aria-labelledby="t-cons">
+      <div class="w duas">
+        <div class="texto">
+          <h2 id="t-cons">O consultório</h2>
+          <p>Sala de espera tranquila, consultório com privacidade e poucos pacientes por horário.</p>
+          <p><a class="link" href={MAPS} target="_blank" rel="noopener">Ver no mapa</a></p>
+        </div>
+        <dl class="ficha">
+          {consultorio.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="secao" aria-label="Dúvidas e orientações">
+      <div class="w duas duas--iguais">
+        <div>
+          <h2>Dúvidas frequentes</h2>
+          <div class="faq">
+            {duvidas.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}
+          </div>
+          <p><a class="link" href="/duvidas">Ver todas as dúvidas</a></p>
+        </div>
+        <div>
+          <h2>Orientações gerais</h2>
+          <ul class="artigos">
+            {artigos.map((a) => <li><a href={`/conteudos#${a.id}`}>{a.titulo}</a><time datetime={a.data}>{a.dataTxt}</time></li>)}
+          </ul>
+          <p><a class="link" href="/conteudos">Ver todas as orientações</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao areia final" aria-labelledby="t-agendar">
+      <div class="w final__in">
+        <div>
+          <h2 id="t-agendar">Agendamento</h2>
+          <p>As consultas são marcadas pelo WhatsApp, em horário comercial.</p>
+        </div>
+        <a class="btn" href={WA} data-wa-click="final" target="_blank" rel="noopener">Agendar consulta</a>
+      </div>
+    </section>
   </main>
-  <Rodape />
-  <div class="barra-wa"><a class="btn btn--ambar" href={WA} data-wa-click="barra" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
-  <div class="slot-canto" data-slot="canto" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor__pt"></span><span class="cursor__anel"><i></i></span></div>
-</Base>
+  <Pe />
+</Institucional>
