@@ -1,37 +1,40 @@
 ---
-import Santos from '../layouts/Santos.astro';
-import Foto from '../components/santos/Foto.astro';
-import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equipe, visita, duvidas } from '../data/santos';
+import Firenze from '../layouts/Firenze.astro';
+import Foto from '../components/firenze/Foto.astro';
+import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equipe, visita, duvidas } from '../data/firenze';
 ---
-<Santos titulo={TITULO} desc={DESC} ld={[clinicaLd]}>
-  <section class="visita" data-visita aria-label="Uma visita ao consultório">
+<Firenze titulo={TITULO} desc={DESC} ld={[clinicaLd]}>
+  <section class="visita" data-visita aria-label="Uma visita à clínica">
     <div class="palco">
       {cenas.map((c, i) => (
         <figure class={`cena cena--${c.id}`} data-cena data-porta={c.porta.join(',')}>
           <Foto nome={c.id} alt={c.alt} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" prioridade={i === 0} />
-          {i > 0 && <figcaption><h2>{c.t}</h2><p>{c.d}</p></figcaption>}
+          {i > 0 && <figcaption><div><h2>{c.t}</h2><p>{c.d}</p></div></figcaption>}
         </figure>
       ))}
+      <div class="luz" data-luz aria-hidden="true"></div>
+      <div class="sombra" aria-hidden="true"></div>
       <div class="abre" data-abre>
-        <h1>Consultório Santos</h1>
+        <h1>Clínica Firenze</h1>
         <p>Clínica médica, cardiologia, dermatologia e ortopedia no mesmo endereço, em Porto Alegre, desde 1994.</p>
         <p class="acoes"><a class="btn btn--claro" href={WA} data-wa-click="heroi" target="_blank" rel="noopener">Agendar consulta</a><span class="dica">Role a página para entrar</span></p>
       </div>
-      <ol class="mapa" data-mapa aria-label="Ambientes do consultório">
-        {cenas.map((c, i) => <li><button type="button" data-ir={i}>{c.nome}</button></li>)}
+      <ol class="mapa" data-mapa aria-label="Ambientes da clínica">
+        {cenas.map((c, i) => <li><button type="button" data-ir={i}><i></i>{c.nome}</button></li>)}
       </ol>
+      <div class="claro" data-claro aria-hidden="true"></div>
     </div>
   </section>
 
   <section class="w sobre" aria-labelledby="t-sobre">
     <h2 id="t-sobre">Quatro especialidades que conversam entre si.</h2>
     <div>
-      <p>O Consultório Santos atende adultos no bairro Rio Branco há mais de três décadas. Começou com um cardiologista e hoje reúne quatro médicos, que trocam informações sobre o paciente quando o caso pede.</p>
+      <p>A Clínica Firenze atende adultos no bairro Rio Branco há mais de três décadas. Começou com um cardiologista e hoje reúne quatro médicos, que trocam informações sobre o paciente quando o caso pede.</p>
       <p>Consultas, exames do coração e pequenos procedimentos acontecem no mesmo prédio, com hora marcada.</p>
     </div>
   </section>
 
-  <section class="historia" id="historia" aria-labelledby="t-hist">
+  <section class="historia" id="historia" data-fundo="ceu" aria-labelledby="t-hist">
     <div class="w historia__cab">
       <h2 id="t-hist">Nossa história</h2>
       <div class="anos" role="group" aria-label="Escolher o ano">{historia.map((h, i) => <button type="button" data-ano={i} aria-pressed={i === 0 ? 'true' : 'false'}>{h.ano}</button>)}</div>
@@ -46,7 +49,7 @@ import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equ
     </ol>
   </section>
 
-  <section class="esp" id="especialidades" aria-labelledby="t-esp">
+  <section class="esp" id="especialidades" data-fundo="branco" aria-labelledby="t-esp">
     <div class="w esp__in">
       <h2 id="t-esp">Especialidades e procedimentos</h2>
       <div class="esp__fotos" aria-hidden="true">{especialidades.map((e, i) => <div class:list={['esp__foto', i === 0 && 'on']} data-foto={i}><Foto nome={e.img} alt="" sizes="(max-width: 900px) 100vw, 46vw" /></div>)}</div>
@@ -64,7 +67,7 @@ import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equ
     </div>
   </section>
 
-  <section class="equipe" id="equipe" aria-labelledby="t-eq">
+  <section class="equipe" id="equipe" data-fundo="tinta" aria-labelledby="t-eq">
     <div class="w"><h2 id="t-eq">Quem atende</h2></div>
     <ul class="w medicos">
       {equipe.map((m) => (
@@ -77,10 +80,10 @@ import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equ
   </section>
 
   <section class="visite" id="visite" aria-labelledby="t-vis">
-    <div class="visite__foto" data-desliza><Foto nome="fachada" alt="Fachada do consultório, em concreto e madeira" sizes="100vw" /></div>
-    <div class="w visite__in">
+    <div class="visite__foto" data-desliza><Foto nome="fachada" alt="Fachada da clínica, em concreto e madeira" sizes="100vw" /></div>
+    <div class="w visite__in" data-fundo="branco">
       <div>
-        <h2 id="t-vis">Venha ao consultório</h2>
+        <h2 id="t-vis">Venha à clínica</h2>
         <dl>{visita.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         <p class="acoes"><a class="btn" href={WA} data-wa-click="visite" target="_blank" rel="noopener">Agendar consulta</a><a class="link" href={MAPS} target="_blank" rel="noopener">Ver no mapa</a></p>
       </div>
@@ -91,4 +94,4 @@ import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equ
       </div>
     </div>
   </section>
-</Santos>
+</Firenze>

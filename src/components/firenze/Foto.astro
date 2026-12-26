@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 interface Props { nome: string; alt: string; sizes: string; larguras?: number[]; prioridade?: boolean; class?: string }
 const { nome, alt, sizes, larguras = [480, 800, 1200, 1600], prioridade = false, class: c } = Astro.props;
-const todas = import.meta.glob<{ default: ImageMetadata }>('/src/assets/santos/*.{png,jpg,webp}', { eager: true });
+const todas = import.meta.glob<{ default: ImageMetadata }>('/src/assets/firenze/*.{png,jpg,webp}', { eager: true });
 const src = Object.entries(todas).find(([k]) => k.split('/').pop()!.split('.')[0] === nome)?.[1].default;
 if (!src) throw new Error(`Falta a foto ${nome}`);
 ---

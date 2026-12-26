@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/onest';
-import '../styles/santos.css';
-import { NOME, WA, menu, RUA } from '../data/santos';
+import '../styles/firenze.css';
+import { NOME, WA, menu, RUA } from '../data/firenze';
 interface Props { titulo: string; desc: string; ld?: object[] }
 const { titulo, desc, ld = [] } = Astro.props;
 ---
@@ -46,7 +46,7 @@ const { titulo, desc, ld = [] } = Astro.props;
     </footer>
     <script>
       import { iniciaMenu } from '../scripts/menu.js';
-      import { inicia } from '../scripts/santos.js';
+      import { inicia } from '../scripts/firenze.js';
       iniciaMenu();
       inicia();
     </script>
