@@ -43,8 +43,9 @@
 .num-lista--h li { grid-template-columns: 56px 4fr 8fr; gap: 0 20px; padding: 24px 0; }
 .num-lista--h p { color: var(--apoio); }
 .nota-int { max-width: 44em; color: var(--apoio); font-size: 17px; }
-.sec .aviso { padding: 20px 0 0; margin: 0; border-top: 1px solid #cfd3cb; max-width: 48em; }
-.sec > .w + .w { margin-top: 48px; }
+.sec .aviso { padding: 20px 0 0; border-top: 1px solid #cfd3cb; max-width: 48em; }
+.sec > .w + .w { margin-top: 28px; }
+.sec > .w > .aviso { margin-top: 26px; }
 .sec--claro { background: #fff; }
 
 /* a medica */
