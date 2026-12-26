@@ -17,7 +17,7 @@ export const detalhes = {
     abre: 'O Dr. Olavo Brandt Santos cuida do coração e da circulação. O eletrocardiograma, o Holter e o MAPA são feitos aqui mesmo, sem ir a outro endereço.',
     quando: ['Você tem pressão alta ou casos de doença do coração na família', 'Sente palpitação, falta de ar ao esforço ou inchaço nas pernas', 'Vai fazer uma cirurgia ou começar um treino intenso', 'Já teve infarto, arritmia ou outro problema cardíaco'],
     procs: [
-      ['Eletrocardiograma', 'Registra a atividade elétrica do coração em poucos minutos, com eletrodos sobre a pele. Não dói e não pede jejum.'],
+      ['Eletrocardiograma', 'Registra a atividade elétrica do coração em poucos minutos, com eletrodos sobre a pele. Não pede jejum.'],
       ['Holter de 24 horas', 'Um aparelho pequeno grava os batimentos enquanto você segue a rotina. Venha de banho tomado, porque ele não pode molhar.'],
       ['MAPA', 'Uma braçadeira mede a pressão várias vezes ao longo de 24 horas, inclusive durante o sono. Ela aperta o braço por alguns segundos em cada medida.'],
       ['Avaliação cardiológica antes de cirurgia', 'O médico analisa o seu risco e escreve um parecer para o cirurgião. Traga o pedido e os exames que você já fez.'],
@@ -29,7 +29,7 @@ export const detalhes = {
     abre: 'A Dra. Lívia Brandt Santos atende pele, cabelo e unhas. Os pequenos procedimentos acontecem em uma sala própria, no mesmo andar.',
     quando: ['Uma pinta mudou de cor, de tamanho ou de formato', 'Uma ferida não cicatriza há mais de quatro semanas', 'Você tem acne, manchas, coceira ou queda de cabelo que não passa', 'Toma muito sol ou tem casos de câncer de pele na família'],
     procs: [
-      ['Exame de pintas com dermatoscópio', 'Uma lente com luz própria mostra detalhes da pinta que não aparecem a olho nu. Não dói.'],
+      ['Exame de pintas com dermatoscópio', 'Uma lente com luz própria mostra detalhes da pinta que não aparecem a olho nu.'],
       ['Biópsia de pele', 'Com anestesia local, a médica retira um pequeno fragmento, que vai para análise em laboratório. Fica uma marca pequena no lugar.'],
       ['Crioterapia', 'Aplicação de nitrogênio líquido em lesões selecionadas. O local pode arder, formar bolha e mudar de cor.'],
       ['Retirada de lesões', 'Pequena cirurgia com anestesia local, quando há indicação. Toda retirada deixa cicatriz, e há risco de sangramento e infecção. A médica explica tudo antes.'],

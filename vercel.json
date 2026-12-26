@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/medica", "destination": "/equipe", "permanent": true },
+    { "source": "/consulta", "destination": "/clinica-medica", "permanent": true },
+    { "source": "/check-up", "destination": "/clinica-medica", "permanent": true },
+    { "source": "/quando-procurar", "destination": "/clinica-medica", "permanent": true },
+    { "source": "/exames-e-documentos", "destination": "/duvidas", "permanent": true },
+    { "source": "/conteudos", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/((?!favicon\\.svg$).*)",

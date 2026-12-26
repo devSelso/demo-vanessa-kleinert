@@ -38,7 +38,7 @@ const { titulo, desc, ld = [] } = Astro.props;
     <main id="conteudo"><slot /></main>
     <footer class="rodape">
       <div class="w rodape__in">
-        <div><b>{NOME}</b><p>{RUA}, RS<br />CEP 90035-140</p></div>
+        <div><b>{NOME}</b><p>{RUA}, RS<br />CEP 90035-140<br />Registro no CRM-RS 104900</p></div>
         <p>Diretor técnico: Dr. Olavo Brandt Santos<br />Médico, CRM-RS 104112<br />Cardiologia, RQE 71033</p>
         <ul>{especialidades.map((e) => <li><a href={e.url}>{e.nome}</a></li>)}</ul>
         <ul>{menu.filter(([h]) => h !== "/#especialidades").map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href="/privacidade">Política de privacidade</a></li></ul>
