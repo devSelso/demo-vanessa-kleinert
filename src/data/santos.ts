@@ -25,17 +25,17 @@ export const cenas = [
 ];
 
 export const historia = [
-  { ano: '1994', img: 'casa94', alt: 'Fotografia antiga de uma casa térrea com jardim na frente', t: 'Uma casa e um médico', d: 'O cardiologista Olavo Brandt Santos abre o consultório em uma casa do bairro Rio Branco. Atende sozinho, com uma secretária.' },
-  { ano: '2008', img: 'sala08', alt: 'Sala de atendimento da casa antiga, com mesa e maca', t: 'Os exames na mesma casa', d: 'Uma sala nova passa a receber o eletrocardiograma, o Holter e o MAPA. O paciente não precisa mais ir a outro endereço para fazê-los.' },
-  { ano: '2018', img: 'jardim', alt: 'Casa reformada, com paredes brancas e porta de madeira', t: 'Chegam outras especialidades', d: 'A dermatologista Lívia Brandt Santos, filha do Dr. Olavo, e a médica clínica Vanessa Kleinert começam a atender no consultório.' },
+  { ano: '1994', img: 'casa94', alt: 'Fotografia antiga da casa branca, com porta azul e vasos na entrada', t: 'Uma casa e um médico', d: 'O cardiologista Olavo Brandt Santos abre o consultório em uma casa do bairro Rio Branco. Atende sozinho, com uma secretária.' },
+  { ano: '2008', img: 'sala08', alt: 'Sala antiga de parede verde, com mesa de madeira perto da janela', t: 'Os exames na mesma casa', d: 'Uma sala nova passa a receber o eletrocardiograma, o Holter e o MAPA. O paciente não precisa mais ir a outro endereço para fazê-los.' },
+  { ano: '2018', img: 'jardim', alt: 'Entrada da casa reformada, com paredes brancas e portas claras', t: 'Chegam outras especialidades', d: 'A dermatologista Lívia Brandt Santos, filha do Dr. Olavo, e a médica clínica Vanessa Kleinert começam a atender no consultório.' },
   { ano: '2023', img: 'sede', alt: 'Prédio atual do consultório, em concreto e madeira', t: 'O prédio novo', d: 'O consultório muda para a sede atual, na mesma rua, com sala de procedimentos. O ortopedista Henrique Vasconi completa a equipe.' },
 ];
 
 export const especialidades = [
-  { id: 'clinica', nome: 'Clínica médica', medico: 'Dra. Vanessa Kleinert', img: 'estet', alt: 'Estetoscópio sobre uma mesa de madeira', d: 'Olha a saúde do adulto como um todo e acompanha o paciente ao longo dos anos.', itens: ['Consulta e avaliação geral', 'Check-up conforme idade e histórico', 'Acompanhamento de pressão, diabetes e colesterol', 'Leitura de exames e encaminhamento'] },
-  { id: 'cardio', nome: 'Cardiologia', medico: 'Dr. Olavo Brandt Santos', img: 'ecg', alt: 'Traçado de eletrocardiograma em papel', d: 'Avalia o coração e a circulação, com exames feitos no próprio consultório.', itens: ['Eletrocardiograma', 'Holter de 24 horas', 'MAPA, a medida da pressão por 24 horas', 'Avaliação cardiológica antes de cirurgia'] },
-  { id: 'dermato', nome: 'Dermatologia', medico: 'Dra. Lívia Brandt Santos', img: 'lupa', alt: 'Bandeja com lupa de exame da pele', d: 'Cuida da pele, do cabelo e das unhas, da consulta ao pequeno procedimento.', itens: ['Exame de pintas com dermatoscópio', 'Biópsia de pele', 'Crioterapia', 'Retirada de lesões, quando indicada'] },
-  { id: 'orto', nome: 'Ortopedia', medico: 'Dr. Henrique Vasconi', img: 'osso', alt: 'Modelo anatômico de joelho sobre a mesa', d: 'Avalia dores e lesões em ossos, músculos e articulações.', itens: ['Avaliação de joelho, ombro e coluna', 'Lesões do esporte', 'Infiltração articular, quando indicada', 'Imobilização'] },
+  { id: 'clinica', nome: 'Clínica médica', medico: 'Dra. Vanessa Kleinert', img: 'sala2', alt: 'Sala de atendimento com mesa de madeira, cadeiras e janelas altas', d: 'Olha a saúde do adulto como um todo e acompanha o paciente ao longo dos anos.', itens: ['Consulta e avaliação geral', 'Check-up conforme idade e histórico', 'Acompanhamento de pressão, diabetes e colesterol', 'Leitura de exames e encaminhamento'] },
+  { id: 'cardio', nome: 'Cardiologia', medico: 'Dr. Olavo Brandt Santos', img: 'sala3', alt: 'Sala de atendimento clara, com mesa e armário de madeira', d: 'Avalia o coração e a circulação, com exames feitos no próprio consultório.', itens: ['Eletrocardiograma', 'Holter de 24 horas', 'MAPA, a medida da pressão por 24 horas', 'Avaliação cardiológica antes de cirurgia'] },
+  { id: 'dermato', nome: 'Dermatologia', medico: 'Dra. Lívia Brandt Santos', img: 'proced', alt: 'Sala de procedimentos com maca e armários de madeira', d: 'Cuida da pele, do cabelo e das unhas, da consulta ao pequeno procedimento.', itens: ['Exame de pintas com dermatoscópio', 'Biópsia de pele', 'Crioterapia', 'Retirada de lesões, quando indicada'] },
+  { id: 'orto', nome: 'Ortopedia', medico: 'Dr. Henrique Vasconi', img: 'proced2', alt: 'Sala de avaliação com maca, pia e armários de madeira', d: 'Avalia dores e lesões em ossos, músculos e articulações.', itens: ['Avaliação de joelho, ombro e coluna', 'Lesões do esporte', 'Infiltração articular, quando indicada', 'Imobilização'] },
 ];
 
 export const equipe = [

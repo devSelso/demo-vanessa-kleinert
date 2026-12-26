@@ -173,7 +173,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .nav__cta { display: inline-flex; margin-top: 26px; }
   .menu-on, .menu-on body { overflow: hidden; }
   .palco { grid-template-columns: 1fr; }
-  .mapa button { padding: 0; height: 28px; font-size: 0; }
+  .mapa button { padding: 0; height: 44px; font-size: 0; }
   .anda .mapa { gap: 6px; inset-block-end: 8px; }
   .anda .abre { padding-bottom: 60px; }
   .anda .cena figcaption { padding-bottom: 64px; }
