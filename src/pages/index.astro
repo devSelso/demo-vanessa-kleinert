@@ -1,94 +1,94 @@
 ---
-import Institucional from '../layouts/Institucional.astro';
-import { TITULO, clinicaLd, WA, MAPS, artigos, duvidas } from '../data/site';
-import { formacao, areas, etapas, consultorio } from '../data/home';
-const desc = 'Dra. Vanessa Kleinert, médica clínica em Porto Alegre. Atendimento particular de adultos, com hora marcada, no bairro Rio Branco.';
+import Santos from '../layouts/Santos.astro';
+import Foto from '../components/santos/Foto.astro';
+import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equipe, visita, duvidas } from '../data/santos';
 ---
-<Institucional titulo={TITULO} desc={desc} ld={[clinicaLd]}>
-    <section class="heroi">
-      <div class="heroi__texto">
-        <h1>Dra. Vanessa Kleinert</h1>
-        <p class="heroi__esp">Clínica médica em Porto Alegre</p>
-        <p class="lead">Médica clínica, com residência em Clínica Médica e 14 anos de prática. Atende adultos em consultório particular, no bairro Rio&nbsp;Branco.</p>
-        <p class="acoes">
-          <a class="btn" href={WA} data-wa-click="heroi" target="_blank" rel="noopener">Agendar consulta</a>
-          <a class="link" href="#medica">Conhecer a médica</a>
-        </p>
+<Santos titulo={TITULO} desc={DESC} ld={[clinicaLd]}>
+  <section class="visita" data-visita aria-label="Uma visita ao consultório">
+    <div class="palco">
+      {cenas.map((c, i) => (
+        <figure class={`cena cena--${c.id}`} data-cena data-porta={c.porta.join(',')}>
+          <Foto nome={c.id} alt={c.alt} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" prioridade={i === 0} />
+          {i > 0 && <figcaption><h2>{c.t}</h2><p>{c.d}</p></figcaption>}
+        </figure>
+      ))}
+      <div class="abre" data-abre>
+        <h1>Consultório Santos</h1>
+        <p>Clínica médica, cardiologia, dermatologia e ortopedia no mesmo endereço, em Porto Alegre, desde 1994.</p>
+        <p class="acoes"><a class="btn btn--claro" href={WA} data-wa-click="heroi" target="_blank" rel="noopener">Agendar consulta</a><span class="dica">Role a página para entrar</span></p>
       </div>
-      <div class="heroi__foto">
-        <img src="/medica-retrato.webp" width="800" height="1000" alt="Dra. Vanessa Kleinert sentada à mesa do consultório, de jaleco branco" fetchpriority="high" decoding="async" />
-      </div>
-    </section>
+      <ol class="mapa" data-mapa aria-label="Ambientes do consultório">
+        {cenas.map((c, i) => <li><button type="button" data-ir={i}>{c.nome}</button></li>)}
+      </ol>
+    </div>
+  </section>
 
-    <section class="secao" id="medica" aria-labelledby="t-medica">
-      <div class="w duas">
-        <div class="texto">
-          <h2 id="t-medica">Sobre a médica</h2>
-          <p>A Dra. Vanessa Kleinert trabalhou na equipe de clínica médica de um hospital de Porto Alegre, com pacientes internados e de ambulatório. Em 2018, abriu o consultório no bairro Rio Branco, onde atende adultos.</p>
-          <p>Na consulta, ela ouve primeiro, explica com calma e em linguagem simples, e combina com o paciente os próximos passos.</p>
-          <p><a class="link" href="/medica">Ver a trajetória completa</a></p>
-        </div>
-        <dl class="ficha">
-          {formacao.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
-        </dl>
-      </div>
-    </section>
+  <section class="w sobre" aria-labelledby="t-sobre">
+    <h2 id="t-sobre">Quatro especialidades que conversam entre si.</h2>
+    <div>
+      <p>O Consultório Santos atende adultos no bairro Rio Branco há mais de três décadas. Começou com um cardiologista e hoje reúne quatro médicos, que trocam informações sobre o paciente quando o caso pede.</p>
+      <p>Consultas, exames do coração e pequenos procedimentos acontecem no mesmo prédio, com hora marcada.</p>
+    </div>
+  </section>
 
-    <section class="secao areia" aria-labelledby="t-areas">
-      <div class="w">
-        <div class="cab">
-          <h2 id="t-areas">Atendimento</h2>
-          <p>A clínica médica cuida da saúde do adulto de forma ampla e acompanha o paciente ao longo do tempo.</p>
-        </div>
-        <ul class="areas">
-          {areas.map(([t, d, h]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}
-        </ul>
-        <p class="aviso" role="note"><b>Em caso de emergência</b>, como dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo ou dificuldade para falar, procure um pronto atendimento ou ligue 192 (SAMU).</p>
-      </div>
-    </section>
+  <section class="historia" id="historia" aria-labelledby="t-hist">
+    <div class="w historia__cab">
+      <h2 id="t-hist">Nossa história</h2>
+      <div class="anos" role="group" aria-label="Escolher o ano">{historia.map((h, i) => <button type="button" data-ano={i} aria-pressed={i === 0 ? 'true' : 'false'}>{h.ano}</button>)}</div>
+    </div>
+    <ol class="trilho" data-trilho tabindex="0" aria-label="Linha do tempo. Arraste para o lado para ver os anos.">
+      {historia.map((h) => (
+        <li class="passo">
+          <div class="passo__foto"><Foto nome={h.img} alt={h.alt} sizes="(max-width: 700px) 86vw, 62vw" /><b>{h.ano}</b></div>
+          <h3>{h.t}</h3><p>{h.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-    <section class="secao" aria-labelledby="t-consulta">
-      <div class="w">
-        <div class="cab">
-          <h2 id="t-consulta">Como é a consulta</h2>
-          <p>A primeira consulta leva cerca de 50 minutos, e o retorno, cerca de 30.</p>
-        </div>
-        <ol class="etapas">
-          {etapas.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
-        </ol>
-        <p class="levar"><b>O que levar:</b> documento, exames e laudos anteriores e a lista dos remédios em uso. <a class="link" href="/consulta">Saiba mais sobre a consulta</a></p>
+  <section class="esp" id="especialidades" aria-labelledby="t-esp">
+    <div class="w esp__in">
+      <h2 id="t-esp">Especialidades e procedimentos</h2>
+      <div class="esp__fotos" aria-hidden="true">{especialidades.map((e, i) => <div class:list={['esp__foto', i === 0 && 'on']} data-foto={i}><Foto nome={e.img} alt="" sizes="(max-width: 900px) 100vw, 46vw" /></div>)}</div>
+      <div class="esp__lista">
+        {especialidades.map((e, i) => (
+          <article data-esp={i}>
+            <h3>{e.nome}</h3>
+            <p class="esp__d">{e.d}</p>
+            <ul>{e.itens.map((x) => <li>{x}</li>)}</ul>
+            <p class="esp__m">Com {e.medico}</p>
+          </article>
+        ))}
+        <p class="nota">Exames e procedimentos dependem de avaliação médica. Todo procedimento tem riscos, explicados na consulta.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="secao verde" aria-labelledby="t-cons">
-      <div class="w duas">
-        <div class="texto">
-          <h2 id="t-cons">O consultório</h2>
-          <p>Sala de espera tranquila, consultório com privacidade e poucos pacientes por horário.</p>
-          <p><a class="link" href={MAPS} target="_blank" rel="noopener">Ver no mapa</a></p>
-        </div>
-        <dl class="ficha">
-          {consultorio.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
-        </dl>
-      </div>
-    </section>
+  <section class="equipe" id="equipe" aria-labelledby="t-eq">
+    <div class="w"><h2 id="t-eq">Quem atende</h2></div>
+    <ul class="w medicos">
+      {equipe.map((m) => (
+        <li>
+          <div class="medicos__foto"><Foto nome={m.id} alt={`Retrato: ${m.nome}`} sizes="(max-width: 900px) 70vw, 34vw" larguras={[400, 640]} /></div>
+          <h3>{m.nome}</h3><p class="medicos__esp">{m.esp}</p><p>{m.d}</p><p class="medicos__reg">{m.reg}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-    <section class="secao" aria-label="Dúvidas e orientações">
-      <div class="w duas duas--iguais">
-        <div>
-          <h2>Dúvidas frequentes</h2>
-          <div class="faq">
-            {duvidas.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}
-          </div>
-          <p><a class="link" href="/duvidas">Ver todas as dúvidas</a></p>
-        </div>
-        <div>
-          <h2>Orientações gerais</h2>
-          <ul class="artigos">
-            {artigos.map((a) => <li><a href={`/conteudos#${a.id}`}>{a.titulo}</a><time datetime={a.data}>{a.dataTxt}</time></li>)}
-          </ul>
-          <p><a class="link" href="/conteudos">Ver todas as orientações</a></p>
-        </div>
+  <section class="visite" id="visite" aria-labelledby="t-vis">
+    <div class="visite__foto" data-desliza><Foto nome="proced" alt="Sala de procedimentos do consultório, com maca e armários de madeira" sizes="100vw" /></div>
+    <div class="w visite__in">
+      <div>
+        <h2 id="t-vis">Venha ao consultório</h2>
+        <dl>{visita.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <p class="acoes"><a class="btn" href={WA} data-wa-click="visite" target="_blank" rel="noopener">Agendar consulta</a><a class="link" href={MAPS} target="_blank" rel="noopener">Ver no mapa</a></p>
       </div>
-    </section>
-</Institucional>
+      <div class="faq">
+        <h2>Antes de marcar</h2>
+        {duvidas.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}
+        <p class="nota"><b>Em caso de emergência</b>, como dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo ou dificuldade para falar, procure um pronto atendimento ou ligue 192 (SAMU).</p>
+      </div>
+    </div>
+  </section>
+</Santos>

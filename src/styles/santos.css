@@ -1,0 +1,193 @@
+/* Consultório Santos. Azul-petroleo, ceu claro e branco; a madeira e a luz vem das fotos. */
+:root { --tinta: #0b2b38; --texto: #3a525c; --ceu: #d9e8ee; --linha: #c5d5dc; --branco: #fff; --lado: clamp(20px, 4.4vw, 72px); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--branco); color: var(--texto); font: 400 17px/1.6 'Onest Variable', 'Segoe UI', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, b, dt { color: var(--tinta); }
+h2 { font-size: clamp(32px, 4.3vw, 60px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; font-weight: 600; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #2f8fb3; outline-offset: 3px; }
+.w { width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: var(--lado); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 60; padding: 12px 18px; background: #fff; color: var(--tinta); }
+.skip:focus { top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 99px; background: var(--tinta); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; transition: background .2s, color .2s; }
+.btn:hover { background: #17495d; }
+.btn--claro { background: #fff; color: var(--tinta); }
+.btn--claro:hover { background: var(--ceu); }
+.link { color: var(--tinta); font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.nota { font-size: 15px; }
+
+/* topo */
+.topo { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 32px; height: 76px; padding-inline: var(--lado); color: #fff; transition: background .3s, color .3s; }
+.topo.solido, .topo.menu-aberto { background: #fff; color: var(--tinta); }
+.topo.solido { box-shadow: 0 1px 0 var(--linha); }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 19px; letter-spacing: -.02em; }
+.marca b { color: inherit; font-weight: 600; white-space: nowrap; }
+.nav { display: flex; gap: 30px; margin-left: auto; }
+.nav a:not(.btn) { padding: 12px 0; text-decoration: none; font-weight: 500; font-size: 16px; }
+.nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 7px; }
+.nav__cta, .menu-btn { display: none; }
+.topo__cta { min-height: 44px; background: #fff; color: var(--tinta); }
+.topo.solido .topo__cta { background: var(--tinta); color: #fff; }
+
+/* visita: sem movimento, vira uma capa e uma grade de fotos */
+.visita { position: relative; background: var(--tinta); color: #fff; }
+.palco { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cena { position: relative; }
+.cena img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
+.cena--fachada { grid-column: 1 / -1; height: 100svh; }
+.cena h2, .abre h1 { color: #fff; }
+.cena figcaption { padding: 24px var(--lado) 40px; }
+.cena h2 { font-size: clamp(30px, 3.6vw, 52px); }
+.cena figcaption p { max-width: 32em; margin-top: 8px; }
+.abre { position: absolute; left: 0; right: 0; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 0 var(--lado) clamp(72px, 11svh, 120px); background: linear-gradient(to top, rgb(6 28 38 / .82), rgb(6 28 38 / .35) 46%, transparent 72%), linear-gradient(to bottom, rgb(6 28 38 / .5), transparent 22%); }
+.abre h1 { font-size: clamp(46px, 9vw, 148px); line-height: .92; letter-spacing: -.055em; font-weight: 600; }
+.abre > p:not(.acoes) { max-width: 33em; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; }
+.dica, .mapa { display: none; }
+.anda .palco { position: sticky; top: 0; display: block; height: 100svh; overflow: hidden; }
+.anda .visita { height: 620svh; }
+.anda .cena { position: absolute; inset: 0; height: auto; }
+.anda .cena img { position: absolute; inset: 0; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; max-width: none; }
+/* sombra fixa: menu e nomes das salas legiveis em qualquer momento da travessia */
+.anda .palco::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgb(6 28 38 / .62), transparent 150px), linear-gradient(to top, rgb(6 28 38 / .72), transparent 150px); }
+.anda .abre, .anda .mapa { z-index: 2; }
+.anda .cena.fora { visibility: hidden; }
+.anda .cena figcaption { z-index: 1; position: absolute; inset: auto 0 0; padding: 30svh var(--lado) clamp(92px, 14svh, 140px); background: linear-gradient(to top, rgb(6 28 38 / .84), rgb(6 28 38 / .5) 45%, transparent); opacity: 0; transition: opacity .35s; }
+.anda .cena figcaption > * { transform: translateY(18px); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.anda .cena.fala figcaption { opacity: 1; }
+.anda .cena.fala figcaption > * { transform: none; }
+.anda .abre { transition: opacity .35s, visibility .35s; }
+.anda .abre.some { opacity: 0; visibility: hidden; }
+.anda .dica { display: inline; font-weight: 500; }
+.anda .mapa { position: absolute; inset: auto var(--lado) 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.mapa button { width: 100%; padding: 12px 0; border-top: 2px solid rgb(255 255 255 / .38); color: rgb(255 255 255 / .82); text-align: left; font-size: 15px; font-weight: 500; transition: border-color .3s, color .3s; }
+.mapa button[aria-current] { border-color: #fff; color: #fff; }
+
+/* sobre */
+.sobre { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px clamp(40px, 7vw, 130px); padding-block: clamp(84px, 11vw, 170px); align-items: end; }
+.sobre h2 { font-size: clamp(38px, 5.8vw, 88px); letter-spacing: -.045em; line-height: .98; }
+.sobre p + p { margin-top: 16px; }
+.sobre p { font-size: clamp(17px, 1.3vw, 20px); }
+
+/* historia */
+.historia { background: var(--ceu); padding-block: clamp(64px, 8vw, 120px) clamp(48px, 7vw, 100px); overflow: hidden; }
+.historia__cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 22px 40px; margin-bottom: 38px; }
+.anos { display: flex; gap: 6px; }
+.anos button { min-height: 44px; padding: 0 16px; border-radius: 99px; font-weight: 600; color: var(--tinta); transition: background .25s, color .25s; }
+.anos button:hover { background: #c3dae3; }
+.anos button[aria-pressed='true'] { background: var(--tinta); color: #fff; }
+.trilho { display: flex; gap: clamp(18px, 2.4vw, 40px); overflow-x: auto; padding-inline: max(var(--lado), calc((100vw - 1480px) / 2 + var(--lado))); scroll-padding-inline: max(var(--lado), calc((100vw - 1480px) / 2 + var(--lado))); scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; user-select: none; }
+.trilho::-webkit-scrollbar { display: none; }
+.trilho.pega { scroll-snap-type: none; cursor: grabbing; }
+.passo { flex: 0 0 min(62vw, 960px); scroll-snap-align: start; }
+.passo__foto { position: relative; overflow: hidden; border-radius: 6px; margin-bottom: 22px; }
+.passo__foto img { width: 100%; height: min(54svh, 620px); object-fit: cover; pointer-events: none; }
+.passo__foto::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgb(6 28 38 / .7), transparent); }
+.passo__foto b { position: absolute; z-index: 1; left: 22px; bottom: 12px; color: #fff; font-size: clamp(56px, 9vw, 150px); line-height: .9; letter-spacing: -.06em; font-weight: 600; }
+.passo p { max-width: 36em; margin-top: 8px; }
+
+/* especialidades */
+.esp__in { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(40px, 6vw, 110px); padding-top: clamp(76px, 9vw, 140px); }
+.esp__in > h2 { grid-column: 1 / -1; max-width: 12em; }
+.esp__fotos { position: sticky; top: calc(50svh - min(36svh, 340px) + 24px); height: min(72svh, 680px); margin-block: 48px clamp(76px, 9vw, 140px); border-radius: 6px; overflow: hidden; align-self: start; }
+.esp__foto { position: absolute; inset: 0; clip-path: inset(100% 0 0); transition: clip-path .8s cubic-bezier(.65, 0, .2, 1); }
+.esp__foto.on { clip-path: inset(0); }
+.esp__foto img { width: 100%; height: 100%; object-fit: cover; }
+.esp__lista { padding-bottom: clamp(76px, 9vw, 140px); }
+.esp__lista article { min-height: 74svh; display: flex; flex-direction: column; justify-content: center; }
+.esp__lista h3 { font-size: clamp(34px, 3.7vw, 54px); letter-spacing: -.035em; line-height: 1.05; }
+.esp__d { margin: 14px 0 22px; font-size: 19px; max-width: 30em; }
+.esp__lista li { padding: 13px 0; border-top: 1px solid var(--linha); color: var(--tinta); font-weight: 500; }
+.esp__lista li:last-child { border-bottom: 1px solid var(--linha); }
+.esp__m { margin-top: 18px; }
+
+/* equipe */
+.equipe { padding-block: clamp(64px, 7vw, 110px) clamp(72px, 9vw, 140px); background: var(--tinta); color: #c6d9e1; }
+.equipe h2, .equipe h3 { color: #fff; }
+.medicos { display: flex; gap: clamp(14px, 1.6vw, 26px); margin-top: 44px; }
+.medicos li { flex: 1 1 0; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
+.medicos__foto { height: clamp(380px, 40vw, 580px); overflow: hidden; border-radius: 6px; margin-bottom: 20px; }
+.medicos__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.medicos h3 { font-size: 22px; }
+.medicos__esp { color: #fff; margin-bottom: 10px; }
+.medicos p { font-size: 16px; }
+.medicos__reg.medicos__reg { margin-top: 10px; font-size: 14px; }
+
+/* visite */
+.visite__foto { height: clamp(320px, 62svh, 640px); overflow: hidden; }
+.visite__foto img { width: 100%; height: 100%; object-fit: cover; }
+.visite__in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px clamp(40px, 7vw, 130px); padding-block: clamp(64px, 8vw, 120px); }
+.visite dl { margin: 34px 0; }
+.visite dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--linha); }
+.visite dt { font-weight: 600; }
+.faq h2 { margin-bottom: 34px; }
+.faq details { border-top: 1px solid var(--linha); }
+.faq details:last-of-type { border-bottom: 1px solid var(--linha); }
+.faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; color: var(--tinta); font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: 6px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.faq [open] summary::after { transform: translateY(5px) rotate(225deg); }
+.faq details p { padding: 0 32px 20px 0; }
+.faq .nota { margin-top: 24px; }
+
+.rodape { background: var(--tinta); color: #c6d9e1; padding-block: 56px 32px; font-size: 16px; }
+.rodape__in { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px 48px; }
+.rodape b { color: #fff; font-size: 24px; letter-spacing: -.03em; font-weight: 600; }
+.rodape__in ul a { display: inline-block; padding: 5px 0; text-decoration: none; }
+.rodape__in ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.legal { margin-top: 44px; font-size: 14px; }
+
+/* o que surge na rolagem (so com movimento permitido) */
+.surge { opacity: 0; transform: translateY(46px); transition: opacity .7s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.surge.veio { opacity: 1; transform: none; }
+
+/* no celular a foto e cortada nas laterais: mantem a porta dentro do quadro */
+@media (max-aspect-ratio: 1/1) {
+  .cena--fachada img { object-position: 78% 50%; }
+  .cena--recepcao img { object-position: 44% 50%; }
+  .cena--espera img { object-position: 4% 50%; }
+  .cena--corredor img { object-position: 30% 50%; }
+  .cena--sala img { object-position: 42% 50%; }
+}
+@media (hover: hover) and (min-width: 900px) {
+  .medicos li:hover { flex-grow: 1.45; }
+  .medicos li:hover img { transform: scale(1.05); }
+}
+@media (max-width: 899px) {
+  .topo { height: 68px; }
+  .topo__cta { display: none; }
+  .menu-btn { display: grid; place-content: center; gap: 7px; width: 48px; height: 48px; margin: 0 -10px 0 auto; }
+  .menu-btn i { width: 26px; height: 2px; background: currentColor; transition: transform .2s; }
+  .menu-btn[aria-expanded='true'] i:nth-of-type(1) { transform: translateY(4.5px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] i:nth-of-type(2) { transform: translateY(-4.5px) rotate(-45deg); }
+  .nav { position: fixed; inset: 68px 0 0; display: none; flex-direction: column; gap: 0; padding: 20px var(--lado) 32px; background: #fff; overflow-y: auto; }
+  .nav.is-aberto { display: flex; }
+  .nav a:not(.btn) { padding: 18px 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; border-bottom: 1px solid var(--linha); }
+  .nav__cta { display: inline-flex; margin-top: 26px; }
+  .menu-on, .menu-on body { overflow: hidden; }
+  .palco { grid-template-columns: 1fr; }
+  .mapa button { padding: 0; height: 28px; font-size: 0; }
+  .anda .mapa { gap: 6px; inset-block-end: 8px; }
+  .anda .abre { padding-bottom: 60px; }
+  .anda .cena figcaption { padding-bottom: 64px; }
+  .sobre, .visite__in, .rodape__in { grid-template-columns: 1fr; }
+  .passo { flex-basis: 86vw; }
+  .passo__foto img { height: 46svh; }
+  .passo__foto b { left: 16px; }
+  .esp__in { grid-template-columns: 1fr; padding-inline: 0; }
+  .esp__in > h2, .esp__lista { padding-inline: var(--lado); }
+  .esp__fotos { top: 68px; height: 38svh; margin-block: 30px 0; border-radius: 0; z-index: 2; }
+  .esp__lista article { min-height: 58svh; justify-content: flex-start; padding-block: 34px; }
+  .medicos { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--lado); scrollbar-width: none; }
+  .medicos li { flex: 0 0 72vw; scroll-snap-align: start; }
+  .medicos__foto { height: 92vw; }
+}
+@media (max-width: 480px) { .visite dl > div { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

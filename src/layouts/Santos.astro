@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/onest';
+import '../styles/santos.css';
+import { NOME, WA, menu, RUA } from '../data/santos';
+interface Props { titulo: string; desc: string; ld?: object[] }
+const { titulo, desc, ld = [] } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={desc} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0B2B38" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo" data-topo data-desk="900">
+      <a class="marca" href="#conteudo" aria-label={`${NOME}, início`}>
+        <svg viewBox="0 0 28 32" width="28" height="32" aria-hidden="true"><path d="M1.5 30.5V14a12.5 12.5 0 0 1 25 0v16.5z" fill="none" stroke="currentColor" stroke-width="3" /><path d="M9 30.5V15.5a5 5 0 0 1 10 0v15z" fill="currentColor" /></svg>
+        <b>{NOME}</b>
+      </a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        {menu.map(([h, t]) => <a href={h}>{t}</a>)}
+        <a class="btn nav__cta" href={WA} data-wa-click="menu" target="_blank" rel="noopener">Agendar consulta</a>
+      </nav>
+      <a class="btn topo__cta" href={WA} data-wa-click="cabecalho" target="_blank" rel="noopener">Agendar consulta</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer class="rodape">
+      <div class="w rodape__in">
+        <div><b>{NOME}</b><p>{RUA}, RS<br />CEP 90035-140</p></div>
+        <p>Diretor técnico: Dr. Olavo Brandt Santos<br />Médico, CRM-RS 104112<br />Cardiologia, RQE 71033</p>
+        <ul>{menu.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href="/privacidade">Política de privacidade</a></li></ul>
+      </div>
+      <p class="w legal">Este site é informativo e não substitui consulta médica. Não usa cookies e não tem formulário. Ao clicar no WhatsApp, você fala com a Splash Sistemas, que criou este site. <a href="https://splashsistemas.com.br">Splash Sistemas</a></p>
+    </footer>
+    <script>
+      import { iniciaMenu } from '../scripts/menu.js';
+      import { inicia } from '../scripts/santos.js';
+      iniciaMenu();
+      inicia();
+    </script>
+  </body>
+</html>
