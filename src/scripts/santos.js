@@ -49,10 +49,13 @@ function visita() {
       const g = 1 + (ABRE - 1) * peso;
       const cx = tx + s * a.cx + (vw / 2 - tx - s * a.cx) * peso, cy = ty + s * a.cy + (vh / 2 - ty - s * a.cy) * peso;
       const mw = Math.max((a.w * s * g) / 2, (vw / 2) * peso * 1.001), mh = Math.max((a.h * s * g) / 2, (vh / 2) * peso * 1.001);
-      b.el.style.clipPath = `inset(${Math.max(0, cy - mh)}px ${Math.max(0, vw - cx - mw)}px ${Math.max(0, vh - cy - mh)}px ${Math.max(0, cx - mw)}px)`;
+      const L = Math.max(0, cx - mw), R = Math.min(vw, cx + mw), T = Math.max(0, cy - mh), B = Math.min(vh, cy + mh);
+      b.el.style.clipPath = `inset(${T}px ${vw - R}px ${vh - B}px ${L}px)`;
       b.el.style.opacity = limita(e / 0.12);
-      const m = Math.max((mw * 2) / vw, (mh * 2) / vh, 0.42 + 0.58 * peso);
-      b.img.style.transform = `translate(${cx - (m * vw) / 2}px, ${cy - (m * vh) / 2}px) scale(${m})`;
+      // a sala cresce junto com a porta e termina no tamanho certo, sem passar dele
+      const m = Math.max((R - L) / vw, (B - T) / vh, 0.42 + 0.58 * peso);
+      const bx = limita(cx - (m * vw) / 2, R - m * vw, L), by = limita(cy - (m * vh) / 2, B - m * vh, T);
+      b.img.style.transform = `translate(${bx}px, ${by}px) scale(${m})`;
     }
     const nova = p - k > 0.7 ? Math.min(k + 1, n - 1) : k;
     const legenda = p - k > 0.965 ? k + 1 : p - k < 0.44 || k === n - 1 ? k : -1;
