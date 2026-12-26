@@ -10,8 +10,6 @@
   },
   "dependencies": {
     "@fontsource-variable/onest": "^6.0.0",
-    "@fontsource-variable/source-sans-3": "^6.0.0",
-    "@fontsource-variable/source-serif-4": "^6.0.0",
     "astro": "^7.4.14"
   }
 }

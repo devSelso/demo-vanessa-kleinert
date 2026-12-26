@@ -1,16 +1,15 @@
 ---
-import Interna from '../layouts/Interna.astro';
-import CabInterno from '../components/CabInterno.astro';
+import Firenze from '../layouts/Firenze.astro';
+import { NOME } from '../data/firenze';
 const indice = ['Quem somos', 'Que dados tratamos', 'Para que usamos', 'Base legal', 'Com quem compartilhamos', 'Por quanto tempo guardamos', 'Como protegemos', 'Seus direitos', 'Cookies', 'Crianças e adolescentes', 'Mudanças', 'Contato do encarregado'];
 ---
-<Interna slug="privacidade">
-  <CabInterno atual="Privacidade">
-    <h1>Política de privacidade</h1>
-    <p class="cred-int">Atualizada em 26 de dezembro de 2026</p>
-    <p class="abertura">Este texto explica, em português, que dados este site e o consultório tratam, por quê, por quanto tempo e quais são os seus direitos. A política segue a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
-  </CabInterno>
+<Firenze titulo={`Política de privacidade | ${NOME}`} desc="Como a Clínica Firenze e este site tratam dados pessoais.">
+  <header class="cab cab--so"><div class="w cab__in">
+    <h1>Privacidade</h1>
+    <div><p>Este texto explica, em português, que dados este site e a clínica tratam, por quê, por quanto tempo e quais são os seus direitos. A política segue a Lei Geral de Proteção de Dados (Lei 13.709/2018). Atualizada em 26 de dezembro de 2026.</p></div>
+  </div></header>
 
-  <section class="sec sec--branco">
+  <section>
     <div class="w indice-e-texto">
       <nav aria-label="Índice da política">
         <ol class="indice">
@@ -20,7 +19,7 @@ const indice = ['Quem somos', 'Que dados tratamos', 'Para que usamos', 'Base leg
       <div class="politica">
 
       <section id="p1" class="politica__sec"><h2>1. Quem somos</h2>
-        <p>O controlador dos dados é o Consultório Kleinert, da Dra. Vanessa Kleinert (CRM-RS 104385), com endereço na Rua Felipe Camarão, 380, sala 904, Rio Branco, Porto Alegre, RS, CNPJ 00.000.000/0001-00. O número de WhatsApp deste site é atendido pela Splash Sistemas, empresa que criou o site. As mensagens enviadas a esse número são tratadas pela Splash, que responde por esse tratamento. O responsável na Splash é Selso Pacheco dos Santos Júnior (Splash Sistemas), e a <a href="https://splashsistemas.com.br/privacidade">política de privacidade da Splash</a> vale para esse atendimento.</p></section>
+        <p>O controlador dos dados é a Clínica Firenze, com endereço na Rua Felipe Camarão, 380, Rio Branco, Porto Alegre, RS, CNPJ 00.000.000/0001-00. O número de WhatsApp deste site é atendido pela Splash Sistemas, empresa que criou o site. As mensagens enviadas a esse número são tratadas pela Splash, que responde por esse tratamento. O responsável na Splash é Selso Pacheco dos Santos Júnior (Splash Sistemas), e a <a href="https://splashsistemas.com.br/privacidade">política de privacidade da Splash</a> vale para esse atendimento.</p></section>
 
       <section id="p2" class="politica__sec"><h2>2. Que dados tratamos</h2>
         <ul class="lista-ponto">
@@ -70,7 +69,7 @@ const indice = ['Quem somos', 'Que dados tratamos', 'Para que usamos', 'Base leg
         <p>Este site <b>não usa cookies</b> e não tem banner de cookies. Não há formulário e não instalamos ferramenta de medição de visitas. O provedor de hospedagem pode guardar registros técnicos de acesso, como explicado no item 2.</p></section>
 
       <section id="p10" class="politica__sec"><h2>10. Crianças e adolescentes</h2>
-        <p>O consultório atende adultos. O site não é dirigido a crianças e não coleta dados de menores de forma intencional.</p></section>
+        <p>A clínica atende adultos. O site não é dirigido a crianças e não coleta dados de menores de forma intencional.</p></section>
 
       <section id="p11" class="politica__sec"><h2>11. Mudanças</h2>
         <p>Podemos atualizar esta política. A data da última atualização fica no topo da página.</p></section>
@@ -81,4 +80,4 @@ const indice = ['Quem somos', 'Que dados tratamos', 'Para que usamos', 'Base leg
     </div>
   </section>
 
-</Interna>
+</Firenze>

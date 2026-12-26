@@ -1,0 +1,54 @@
+---
+import Firenze from '../layouts/Firenze.astro';
+import Foto from '../components/firenze/Foto.astro';
+import Chamada from '../components/firenze/Chamada.astro';
+import { especialidades, equipe, NOME, WA } from '../data/firenze';
+import { detalhes } from '../data/firenze-paginas';
+export function getStaticPaths() {
+  return especialidades.map((e) => ({ params: { esp: e.url.slice(1) }, props: { e } }));
+}
+const { e } = Astro.props;
+const d = detalhes[e.id as keyof typeof detalhes];
+const m = equipe.find((x) => x.id === d.medico)!;
+const outras = especialidades.filter((x) => x.id !== e.id);
+---
+<Firenze titulo={`${d.titulo} | ${NOME}`} desc={d.abre}>
+  <header class="cab">
+    <div class="w cab__in">
+      <h1>{e.nome}</h1>
+      <div><p>{d.abre}</p><p class="acoes"><a class="btn" href={WA} data-wa-click={e.id} target="_blank" rel="noopener">Agendar consulta</a></p></div>
+    </div>
+    <div class="cab__foto" data-expande><Foto nome={e.img} alt={e.alt} sizes="100vw" prioridade /></div>
+  </header>
+
+  <section class="w duas" aria-labelledby="t-quando">
+    <h2 id="t-quando">Quando procurar</h2>
+    <ul class="linhas">{d.quando.map((q) => <li>{q}</li>)}</ul>
+  </section>
+
+  <section class="faixa" data-fundo="ceu" aria-labelledby="t-proc">
+    <div class="w">
+      <h2 id="t-proc">O que é feito aqui</h2>
+      <dl class="procs">{d.procs.map(([t, x]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
+      <p class="nota">Exames e procedimentos dependem de avaliação médica. Todo procedimento tem riscos, explicados na consulta.</p>
+    </div>
+  </section>
+
+  <section class="w medico" data-fundo="branco" aria-labelledby="t-med">
+    <div class="medico__foto"><Foto nome={m.id} alt={`Retrato: ${m.nome}`} sizes="(max-width: 900px) 90vw, 40vw" larguras={[400, 640]} /></div>
+    <div>
+      <h2 id="t-med">{m.nome}</h2>
+      <p>{m.d}</p>
+      <h3>O que levar</h3>
+      <p>{d.leve}</p>
+      <p class="nota">{m.reg}</p>
+      <p><a class="link" href={`/equipe#${m.id}`}>Conhecer a equipe</a></p>
+    </div>
+  </section>
+
+  <nav class="w outras" aria-label="Outras especialidades">
+    <h2>Outras especialidades</h2>
+    <ul>{outras.map((o) => <li><a href={o.url}><span class="outras__foto"><Foto nome={o.img} alt="" sizes="(max-width: 900px) 90vw, 30vw" larguras={[480, 800]} /></span><b>{o.nome}</b></a></li>)}</ul>
+  </nav>
+  <Chamada local={`${e.id}-fim`} />
+</Firenze>

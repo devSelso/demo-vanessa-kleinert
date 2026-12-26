@@ -1,0 +1,14 @@
+---
+import { WA } from '../../data/firenze';
+const { titulo = 'Vamos marcar a sua consulta?', local = 'chamada' } = Astro.props;
+---
+<section class="chamada" data-fundo="tinta">
+  <div class="w chamada__in">
+    <h2>{titulo}</h2>
+    <div>
+      <p>A recepção responde de segunda a sexta, das 8h às 18h.</p>
+      <p class="acoes"><a class="btn btn--claro" href={WA} data-wa-click={local} target="_blank" rel="noopener">Agendar consulta</a></p>
+      <p class="nota">Em caso de emergência, como dor forte no peito, falta de ar intensa ou desmaio, procure um pronto atendimento ou ligue 192 (SAMU).</p>
+    </div>
+  </div>
+</section>

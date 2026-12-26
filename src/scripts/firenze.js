@@ -173,6 +173,21 @@ function especialidades() {
   itens.forEach((a) => io.observe(a));
 }
 
+// Paginas internas: a foto do topo comeca recuada e se abre ate as bordas conforme a pessoa rola.
+function expande() {
+  const el = document.querySelector('[data-expande]'), img = el?.querySelector('img');
+  if (!el) return;
+  let pedido = false;
+  const f = () => {
+    pedido = false;
+    const t = suave((innerHeight - el.getBoundingClientRect().top) / (innerHeight * 0.85));
+    el.style.setProperty('--recuo', `${(1 - t) * 4.4}vw`);
+    img.style.transform = `scale(${1.12 - 0.12 * t})`;
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(f); } }, { passive: true });
+  f();
+}
+
 export function inicia() {
   const html = document.documentElement, topo = document.querySelector('[data-topo]'), sec = document.querySelector('[data-visita]');
   historia();
@@ -183,8 +198,9 @@ export function inicia() {
     html.classList.add('anda');
     visita();
     fundos();
+    expande();
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('veio'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.sobre > *, .historia__cab > *, .passo, .esp__in > h2, .esp__lista > article > *, .equipe h2, .medicos > li, .visite__in > *, .visite__foto img').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('surge'); io.observe(el); } });
+    $$('.sobre > *, .historia__cab > *, .passo, .esp__in > h2, .esp__lista > article > *, .equipe h2, .medicos > li, .visite__in > *, .visite__foto img, .duas > *, .faixa h2, .procs > div, .medico > *, .outras h2, .outras li, .perfil > *, .grupo > *, .chamada__in > *').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('surge'); io.observe(el); } });
   }
   cor();
 }

@@ -59,7 +59,7 @@ import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equ
             <h3>{e.nome}</h3>
             <p class="esp__d">{e.d}</p>
             <ul>{e.itens.map((x) => <li>{x}</li>)}</ul>
-            <p class="esp__m">Com {e.medico}</p>
+            <p class="esp__m">Com {e.medico}. <a class="link" href={e.url}>Ver a página</a></p>
           </article>
         ))}
         <p class="nota">Exames e procedimentos dependem de avaliação médica. Todo procedimento tem riscos, explicados na consulta.</p>
@@ -77,11 +77,12 @@ import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equ
         </li>
       ))}
     </ul>
+    <p class="w equipe__mais"><a class="link" href="/equipe">Conhecer a equipe e os dias de atendimento</a></p>
   </section>
 
-  <section class="visite" id="visite" aria-labelledby="t-vis">
+  <section class="visite" id="visite" data-fundo="branco" aria-labelledby="t-vis">
     <div class="visite__foto" data-desliza><Foto nome="fachada" alt="Fachada da clínica, em concreto e madeira" sizes="100vw" /></div>
-    <div class="w visite__in" data-fundo="branco">
+    <div class="w visite__in">
       <div>
         <h2 id="t-vis">Venha à clínica</h2>
         <dl>{visita.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
@@ -90,6 +91,7 @@ import { TITULO, DESC, WA, MAPS, clinicaLd, cenas, historia, especialidades, equ
       <div class="faq">
         <h2>Antes de marcar</h2>
         {duvidas.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}
+        <p><a class="link" href="/duvidas">Ver todas as dúvidas</a></p>
         <p class="nota"><b>Em caso de emergência</b>, como dor forte no peito, falta de ar intensa, desmaio, fraqueza de um lado do corpo ou dificuldade para falar, procure um pronto atendimento ou ligue 192 (SAMU).</p>
       </div>
     </div>

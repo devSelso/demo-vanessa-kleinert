@@ -1,0 +1,35 @@
+---
+import Firenze from '../layouts/Firenze.astro';
+import Foto from '../components/firenze/Foto.astro';
+import Chamada from '../components/firenze/Chamada.astro';
+import { especialidades, equipe, NOME } from '../data/firenze';
+import { detalhes, perfis } from '../data/firenze-paginas';
+const doMedico = (id: string) => especialidades.find((e) => detalhes[e.id as keyof typeof detalhes].medico === id)!;
+---
+<Firenze titulo={`Equipe médica | ${NOME}`} desc="Conheça os quatro médicos da Clínica Firenze: cardiologia, clínica médica, dermatologia e ortopedia, em Porto Alegre.">
+  <header class="cab cab--so">
+    <div class="w cab__in">
+      <h1>Quatro médicos</h1>
+      <div><p>Eles dividem o mesmo andar e conversam sobre o caso quando você passa por mais de um. Veja quem é quem e em que dias atendem.</p></div>
+    </div>
+  </header>
+  <div class="w perfis">
+    {equipe.map((m, i) => {
+      const p = perfis[m.id as keyof typeof perfis], e = doMedico(m.id);
+      return (
+        <article class="perfil" id={m.id}>
+          <div class="perfil__foto"><Foto nome={m.id} alt={`Retrato: ${m.nome}`} sizes="(max-width: 900px) 90vw, 42vw" larguras={[400, 640]} prioridade={i === 0} /></div>
+          <div class="perfil__txt">
+            <h2>{m.nome}</h2>
+            <p class="perfil__esp">{m.esp}</p>
+            <p>{p.bio}</p>
+            <dl><div><dt>Atende</dt><dd>{p.dias}</dd></div></dl>
+            <p><a class="link" href={e.url}>Ver {e.nome.toLowerCase()}</a></p>
+            <p class="nota">{m.reg}</p>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <Chamada local="equipe" />
+</Firenze>

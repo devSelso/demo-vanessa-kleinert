@@ -9,10 +9,11 @@ export const RUA = 'Rua Felipe Camarão, 380, Rio Branco, Porto Alegre';
 export const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rua Felipe Camarão, 380, Rio Branco, Porto Alegre, RS');
 
 export const menu = [
-  ['#historia', 'História'],
-  ['#especialidades', 'Especialidades'],
-  ['#equipe', 'Equipe'],
-  ['#visite', 'Endereço'],
+  ['/#historia', 'História'],
+  ['/#especialidades', 'Especialidades'],
+  ['/equipe', 'Equipe'],
+  ['/duvidas', 'Dúvidas'],
+  ['/contato', 'Contato'],
 ] as const;
 
 // porta = onde fica a passagem para a proxima cena, em fracao da foto [x, y, largura, altura]
@@ -32,14 +33,14 @@ export const historia = [
 ];
 
 export const especialidades = [
-  { id: 'clinica', nome: 'Clínica médica', medico: 'Dra. Vanessa Kleinert', img: 'sala2', alt: 'Sala de atendimento com mesa de madeira, cadeiras e janelas altas', d: 'Olha a saúde do adulto como um todo e acompanha o paciente ao longo dos anos.', itens: ['Consulta e avaliação geral', 'Check-up conforme idade e histórico', 'Acompanhamento de pressão, diabetes e colesterol', 'Leitura de exames e encaminhamento'] },
-  { id: 'cardio', nome: 'Cardiologia', medico: 'Dr. Olavo Brandt Santos', img: 'sala3', alt: 'Sala de atendimento clara, com mesa e armário de madeira', d: 'Avalia o coração e a circulação, com exames feitos na própria clínica.', itens: ['Eletrocardiograma', 'Holter de 24 horas', 'MAPA, a medida da pressão por 24 horas', 'Avaliação cardiológica antes de cirurgia'] },
-  { id: 'dermato', nome: 'Dermatologia', medico: 'Dra. Lívia Brandt Santos', img: 'proced', alt: 'Sala de procedimentos com maca e armários de madeira', d: 'Cuida da pele, do cabelo e das unhas, da consulta ao pequeno procedimento.', itens: ['Exame de pintas com dermatoscópio', 'Biópsia de pele', 'Crioterapia', 'Retirada de lesões, quando indicada'] },
-  { id: 'orto', nome: 'Ortopedia', medico: 'Dr. Henrique Vasconi', img: 'proced2', alt: 'Sala de avaliação com maca, pia e armários de madeira', d: 'Avalia dores e lesões em ossos, músculos e articulações.', itens: ['Avaliação de joelho, ombro e coluna', 'Lesões do esporte', 'Infiltração articular, quando indicada', 'Imobilização'] },
+  { id: 'clinica', url: '/clinica-medica', nome: 'Clínica médica', medico: 'Dra. Vanessa Kleinert', img: 'sala2', alt: 'Sala de atendimento com mesa de madeira, cadeiras e janelas altas', d: 'Olha a saúde do adulto como um todo e acompanha o paciente ao longo dos anos.', itens: ['Consulta e avaliação geral', 'Check-up conforme idade e histórico', 'Acompanhamento de pressão, diabetes e colesterol', 'Leitura de exames e encaminhamento'] },
+  { id: 'cardio', url: '/cardiologia', nome: 'Cardiologia', medico: 'Dr. Olavo Brandt Santos', img: 'sala3', alt: 'Sala de atendimento clara, com mesa e armário de madeira', d: 'Avalia o coração e a circulação, com exames feitos na própria clínica.', itens: ['Eletrocardiograma', 'Holter de 24 horas', 'MAPA, a medida da pressão por 24 horas', 'Avaliação cardiológica antes de cirurgia'] },
+  { id: 'dermato', url: '/dermatologia', nome: 'Dermatologia', medico: 'Dra. Lívia Brandt Santos', img: 'proced', alt: 'Sala de procedimentos com maca e armários de madeira', d: 'Cuida da pele, do cabelo e das unhas, da consulta ao pequeno procedimento.', itens: ['Exame de pintas com dermatoscópio', 'Biópsia de pele', 'Crioterapia', 'Retirada de lesões, quando indicada'] },
+  { id: 'orto', url: '/ortopedia', nome: 'Ortopedia', medico: 'Dr. Henrique Vasconi', img: 'proced2', alt: 'Sala de avaliação com maca, pia e armários de madeira', d: 'Avalia dores e lesões em ossos, músculos e articulações.', itens: ['Avaliação de joelho, ombro e coluna', 'Lesões do esporte', 'Infiltração articular, quando indicada', 'Imobilização'] },
 ];
 
 export const equipe = [
-  { id: 'olavo', nome: 'Dr. Olavo Brandt Santos', esp: 'Cardiologia', reg: 'Médico, CRM-RS 104112, RQE 71033', d: 'Fundou o consultório em 1994 e é o diretor técnico.' },
+  { id: 'olavo', nome: 'Dr. Olavo Brandt Santos', esp: 'Cardiologia', reg: 'Médico, CRM-RS 104112, RQE 71033', d: 'Fundou a clínica em 1994 e é o diretor técnico.' },
   { id: 'vanessa', nome: 'Dra. Vanessa Kleinert', esp: 'Clínica médica', reg: 'Médica, CRM-RS 104385, RQE 71204', d: 'Trabalhou em enfermaria hospitalar antes de entrar na equipe, em 2018.' },
   { id: 'livia', nome: 'Dra. Lívia Brandt Santos', esp: 'Dermatologia', reg: 'Médica, CRM-RS 104618, RQE 71390', d: 'Atende consultas e faz os pequenos procedimentos de pele desde 2018.' },
   { id: 'henrique', nome: 'Dr. Henrique Vasconi', esp: 'Ortopedia e traumatologia', reg: 'Médico, CRM-RS 104507, RQE 71285', d: 'Entrou na equipe em 2023, com a mudança para o prédio novo.' },
@@ -56,7 +57,7 @@ export const visita = [
 export const duvidas = [
   ['Não sei qual especialista procurar. O que faço?', 'Marque com a clínica médica. A Dra. Vanessa avalia o caso e, se for preciso, encaminha para outro médico da equipe ou de fora dela.'],
   ['Os exames e procedimentos são feitos no mesmo dia?', 'Depende do caso. O médico avalia primeiro e combina a data com você. Alguns pedem preparo.'],
-  ['O consultório atende plano de saúde?', 'O atendimento é particular. O recibo serve para pedir reembolso, e quem define se há devolução é o plano.'],
+  ['A clínica atende plano de saúde?', 'O atendimento é particular. O recibo serve para pedir reembolso, e quem define se há devolução é o plano.'],
   ['O que levo na primeira consulta?', 'Documento com foto, exames anteriores e a lista dos remédios que você usa.'],
 ] as const;
 

@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/onest';
 import '../styles/firenze.css';
-import { NOME, WA, menu, RUA } from '../data/firenze';
+import { NOME, WA, menu, RUA, especialidades } from '../data/firenze';
 interface Props { titulo: string; desc: string; ld?: object[] }
 const { titulo, desc, ld = [] } = Astro.props;
 ---
@@ -23,8 +23,8 @@ const { titulo, desc, ld = [] } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-    <header class="topo" data-topo data-desk="900">
-      <a class="marca" href="#conteudo" aria-label={`${NOME}, início`}>
+    <header class:list={["topo", Astro.url.pathname !== "/" && "solido"]} data-topo data-desk="900">
+      <a class="marca" href="/" aria-label={`${NOME}, início`}>
         <svg viewBox="0 0 28 32" width="28" height="32" aria-hidden="true"><path d="M1.5 30.5V14a12.5 12.5 0 0 1 25 0v16.5z" fill="none" stroke="currentColor" stroke-width="3" /><path d="M9 30.5V15.5a5 5 0 0 1 10 0v15z" fill="currentColor" /></svg>
         <b>{NOME}</b>
       </a>
@@ -40,7 +40,8 @@ const { titulo, desc, ld = [] } = Astro.props;
       <div class="w rodape__in">
         <div><b>{NOME}</b><p>{RUA}, RS<br />CEP 90035-140</p></div>
         <p>Diretor técnico: Dr. Olavo Brandt Santos<br />Médico, CRM-RS 104112<br />Cardiologia, RQE 71033</p>
-        <ul>{menu.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href="/privacidade">Política de privacidade</a></li></ul>
+        <ul>{especialidades.map((e) => <li><a href={e.url}>{e.nome}</a></li>)}</ul>
+        <ul>{menu.filter(([h]) => h !== "/#especialidades").map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href="/privacidade">Política de privacidade</a></li></ul>
       </div>
       <p class="w legal">Este site é informativo e não substitui consulta médica. Não usa cookies e não tem formulário. Ao clicar no WhatsApp, você fala com a Splash Sistemas, que criou este site. <a href="https://splashsistemas.com.br">Splash Sistemas</a></p>
     </footer>

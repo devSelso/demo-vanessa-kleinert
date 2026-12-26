@@ -1,45 +1,19 @@
 ---
-import Interna from '../layouts/Interna.astro';
-import CabInterno from '../components/CabInterno.astro';
-import { faq, semTags } from '../data/site';
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  inLanguage: 'pt-BR',
-  mainEntity: faq.flatMap((g) => g.itens.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: semTags(r) } }))),
-};
+import Firenze from '../layouts/Firenze.astro';
+import Chamada from '../components/firenze/Chamada.astro';
+import { NOME } from '../data/firenze';
+import { perguntas } from '../data/firenze-paginas';
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'pt-BR', mainEntity: perguntas.flatMap((g) => g.itens.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } }))) };
 ---
-<Interna slug="duvidas" ld={[faqLd]}>
-  <CabInterno atual="Dúvidas">
-    <h1>Dúvidas frequentes</h1>
-    <p class="abertura">Respostas sobre agendamento, consulta, exames, pagamento, acesso e privacidade.</p>
-  </CabInterno>
-
-  <section class="sec sec--branco">
-    <div class="w indice-e-texto">
-      <nav aria-label="Assuntos">
-        <ul class="indice">
-          {faq.map((g) => <li><a href={'#' + g.id}>{g.t}</a></li>)}
-        </ul>
-      </nav>
-      <div>
-      {faq.map((g) => (
-        <section class="faq-grupo" id={g.id} aria-labelledby={g.id + '-t'}>
-          <h2 id={g.id + '-t'}>{g.t}</h2>
-          <div class="faq">
-            {g.itens.map(([q, r]) => (
-              <details>
-                <summary>{q}</summary>
-                <p set:html={r} />
-              </details>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p class="mais"><a href="/privacidade">Ler a política de privacidade completa</a></p>
-      </div>
-    </div>
-  </section>
-
-
-</Interna>
+<Firenze titulo={`Dúvidas frequentes | ${NOME}`} desc="Respostas sobre agendamento, consulta, exames e pagamento na Clínica Firenze, em Porto Alegre." ld={[ld]}>
+  <header class="cab cab--so"><div class="w cab__in"><h1>Dúvidas</h1><div><p>O que as pessoas mais perguntam antes de marcar. Se a sua não estiver aqui, mande pelo WhatsApp.</p></div></div></header>
+  <div class="w grupos">
+    {perguntas.map((g) => (
+      <section class="faq grupo" id={g.id} aria-labelledby={`t-${g.id}`}>
+        <h2 id={`t-${g.id}`}>{g.t}</h2>
+        <div>{g.itens.map(([q, r]) => <details><summary>{q}</summary><p>{r}</p></details>)}</div>
+      </section>
+    ))}
+  </div>
+  <Chamada titulo="Ficou alguma dúvida?" local="duvidas" />
+</Firenze>
